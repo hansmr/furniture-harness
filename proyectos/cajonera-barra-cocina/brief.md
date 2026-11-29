@@ -54,7 +54,7 @@
   - El piso bajo la barra es de baldosa, con un perfil de transición a piso de madera.
 
 ## Supuestos y pendientes
-- `tolerancia_general` en `config/proyecto.yaml` = PENDIENTE (bloquea modelado y planos, no el brief).
+- `tolerancia_general` = 1 mm, aplicado como ±1 mm. El proveedor dijo "posiblemente": conviene confirmarlo.
 - El color olmo no es el mismo de los muebles de cocina existentes. El usuario aceptó el
   material del catálogo.
 - `NIV-516`: la ficha no publica el rango de regulación. Se diseña con margen y se mide al

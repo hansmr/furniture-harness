@@ -1,6 +1,6 @@
 # Fuente de verdad del harness. "PENDIENTE" = bloquea la fase que lo usa.
 unidades: mm
-tolerancia_general: PENDIENTE   # depende del corte del proveedor
+tolerancia_general: 1   # mm, se aplica como ±1 mm; el proveedor dijo "posiblemente 1 mm" (2026-11-28), por confirmar
 pais_mercado: Colombia
 moneda: COP
 # Recomendación aceptada por delegación del usuario (punto 7): ISO 128 + ISO 5456-2 primer diedro.

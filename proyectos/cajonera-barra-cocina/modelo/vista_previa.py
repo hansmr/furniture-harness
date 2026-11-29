@@ -189,13 +189,13 @@ planta(ax, (-60, 1610), (-90, 470),
         "REL-01": (0, -45), "REL-03": (-10, -45), "PATA": (0, 0)}, "")
 ax.text(780, -75, "LADO COCINA: los cajones abren hacia acá", ha="center", fontsize=9, color="#1565c0")
 ax.text(330, 450, "LADO SALA: parte trasera a la vista", ha="center", fontsize=9, color="#1565c0")
-ax.set_title(f"PLANTA vista desde arriba, cortada a {Z_CORTE} mm de altura (cocina abajo, sala arriba). "
+ax.set_title(f"PLANTA vista desde arriba, cortada a {Z_CORTE} mm de altura (cocina abajo, sala arriba; SEP, más arriba, se dibuja igual). "
              "Naranja = tapas de relleno REL; café = tacos TAC; crema = cajones; FON-01 = trasera única", fontsize=10)
 
 planta(fig.add_subplot(gs[1, 0]), (-30, 170), (-60, 440),
        {"PARED": (-14, 120), "REL-03": (-22, -40), "TAC-03": (-40, 30), "LAT-04": (35, 60), "FRE-02": (40, -40), "SEP-01": (-25, 95), "SEP-05": (40, 25),
         "FON-01": (-20, 25)},
-       "Ampliación junto a la pared (SEP: separador de anclaje, Z 715-815)", tam=7)
+       "Ampliación junto a la pared (SEP: separador de anclaje, Z 615-815)", tam=7)
 planta(fig.add_subplot(gs[1, 2]), (1095, 1285), (-60, 440),
        {"REL-01": (0, -40), "FON-01": (0, 40), "TAC-01": (-45, 25), "TAC-02": (45, 25), "LAT-03": (-45, 0), "LAT-02": (45, 0), "PATA": (0, 0)},
        "Ampliación en la pata", tam=7)

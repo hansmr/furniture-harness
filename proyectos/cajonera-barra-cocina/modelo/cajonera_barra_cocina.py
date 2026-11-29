@@ -103,9 +103,9 @@ PARAMETROS = [
     # Separador de anclaje al muro (antivuelco de respaldo, usuario 2026-11-29)
     ("sep_capas", "5", "u", "PROPUESTA: 5 capas de retazo de 15 pegadas y atornilladas (75)"),
     ("sep_fondo", "150", "mm", "PROPUESTA: fondo del separador (Y), caben 2 anclajes en la capa del muro"),
-    ("sep_alto", "100", "mm", "PROPUESTA: alto del separador (Z)"),
-    ("sep_y", "115", "mm", "PROPUESTA: a media profundidad, libre de TAC-03 (Y 20-70) y FON-01 (Y 380)"),
-    ("sep_z", "z_tope - esp - 5 - sep_alto", "mm", "PROPUESTA: arriba, bajo el nivel de TEC-02 (715); por encima de los rieles de la fila 1"),
+    ("sep_alto", "200", "mm", "Opción A de la 2.ª revisión (usuario 2026-11-29): alto 200, chazos uno sobre otro"),
+    ("sep_y", "y_fon - 5 - sep_fondo", "mm", "Opción A (usuario 2026-11-29): atrás, junto a FON-01 (Y 225-375): más brazo contra el vuelco"),
+    ("sep_z", "z_tope - esp - 5 - sep_alto", "mm", "arriba, bajo el nivel de TEC-02 (615-815); por encima de los rieles de la fila 1"),
     ("calza_sep", "x_md - sep_capas * esp", "mm", "calza en obra entre SEP-05 y LAT-04 (3,5); absorbe muro fuera de plomo"),
     ("largo_taco", "alto_div", "mm", "PROPUESTA: taco de alto interior (780)"),
     # Correderas y cajones (catalogos/herrajes.yaml COR-350-CL)
@@ -288,8 +288,11 @@ def construir():
     ga.Label = "Anclaje"
     for k in range(1, int(VALS["sep_capas"]) + 1):
         caja(doc, ga, f"SEP-{k:02d}", f"{k - 1} * esp", "sep_y", "sep_z", "esp", "sep_fondo", "sep_alto",
-             nota=("capa contra el muro, 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo" if k == 1 else
-                   "capa de retazo pegada y atornillada a la anterior con TOR-AGL-7x158")
+             nota=("capa contra el muro, 2 anclajes uno sobre otro (~130 entre ejes): CHZ-COL-516x2 + TOR-MAD-12x312 "
+                   "si el muro es hueco, CHZ-14x278 si es concreto o macizo" if k == 1 else
+                   "capa de retazo pegada (PEG-CARPINCOL-1KG, melamina lijada) y atornillada a SEP-01 con TOR-AGL-6x1 "
+                   "(el 7x1-5/8 llegaría al muro)" if k == 2 else
+                   "capa de retazo pegada (PEG-CARPINCOL-1KG, melamina lijada) y atornillada a la anterior con TOR-AGL-7x158")
              + ("; LAT-04 se atornilla a ella desde dentro del cajón MD-B con TOR-AGL-7x158 (con calza)"
                 if k == int(VALS["sep_capas"]) else ""))
     caja(doc, g, "TAC-03", "x_md - esp", "y_frente + esp_frente", "z_casco + esp", "esp", "ancho_taco", "largo_taco",

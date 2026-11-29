@@ -71,7 +71,7 @@ todos los cajones: 320. Ancho interior: MD-A 485,5; MD-B 417 (rev. B); MI 218.
 - Todos los cajones llevan `COR-350-CL` (cierre lento) y manija `MAN-192`.
 - Espacio frente a los cajones: 1100 mm hasta la nevera. Abiertos, quedan ~750 mm para estar de pie.
 
-## 4. Antivuelco sin anclaje a la pared
+## 4. Antivuelco (acuñado + anclaje a muro)
 1. **Acuñado contra el granito.** Con los niveladores se sube el mueble hasta que la tapa
    superior (`TEC`) quede apretada contra la cara inferior del granito. Así el mueble queda
    trabado entre el piso y la barra y no puede inclinarse hacia adelante. Para esto se usa la
@@ -80,8 +80,11 @@ todos los cajones: 320. Ancho interior: MD-A 485,5; MD-B 417 (rev. B); MI 218.
    pieza de 1466,5 mm. La pata de acero queda encerrada entre los dos y limita además cualquier
    desplazamiento lateral.
 3. **Respaldo (OBLIGATORIO desde la revisión del 2026-11-29; el usuario eligió el anclaje a muro):** fijar al muro el costado del MD junto a la pared (`LAT-04`). Con la
-   rev. B queda a 78,5 mm del muro, así que haría falta un separador. El brief lo deja
-   aprobado como alternativa. Los tacos y tornillos de muro aún no están en catálogo.
+   rev. B queda a 78,5 mm del muro: separador `SEP-01..05` (5 capas de retazo, 200 × 150, atrás y arriba:
+   Y 225–375, Z 615–815, opción A de la 2.ª revisión). Anclajes: `CHZ-COL-516x2` + `TOR-MAD-12x312` (muro hueco)
+   o `CHZ-14x278` (concreto o macizo). La carga de los chazos no está publicada: el acuñado sigue siendo el
+   sistema principal y el anclaje, el respaldo.
+   - Orden: anclar SEP, meter los módulos, nivelar y acuñar, calzar, atornillar LAT-04 → SEP y, al final, FON-01.
 
 La verificación numérica del vuelco (cajones abiertos con carga) se hace en `/revision-diseno`
 con el peso del modelo. El tablero pesa 47 kg por plancha de 1830×2440 (catálogo), unos 10,5 kg/m².
@@ -89,8 +92,8 @@ con el peso del modelo. El tablero pesa 47 kg por plancha de 1830×2440 (catálo
 ## 5. Alturas
 - Alto de casco H = 810 (parámetro).
 - Niveladores `NIV-516` atornillados en tuercas `TUE-516` bajo el piso del casco.
-  - Altura bajo el piso: unos 15 a 35 mm según cuánto se desenrosque. **Estimado: la ficha no
-    publica el rango.**
+  - Altura bajo el piso: 15 a 38 mm según cuánto se desenrosque (**estimado** a partir de la ficha; usuario,
+    2026-11-29).
   - Total ≈ 825–845, que cubre los 840 hasta el granito.
   - **Antes de cortar se mide el rango real y, si hace falta, se ajusta H.**
 - Frentes sobrepuestos de altura completa, con juntas de 3 mm (parámetro, ≥ tolerancia ±1).
@@ -109,7 +112,7 @@ Medidas nominales. Las cotas finales se leerán del modelo.
 | DIV-01 | Divisor central MD | 1 | 780 × 358 | entre TEC-02 y PIS-02 |
 | FON-01 | Trasera única a la vista (MD + pata + MI + hueco a la pared) | 1 | 1542 × 810 | sobrepuesta a los cantos traseros, al final del montaje |
 | REL-01 | Tapa de la zona de la pata (lado cocina) | 1 | 97 × 810 | a LAT-03 y LAT-02 con los tacos TAC-01/02 (`TOR-AGL-6x1` taco–costado) |
-| SEP-01..05 | Separador de anclaje al muro (5 capas de retazo, 150 × 100) | 5 | 150 × 100 | SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; LAT-04 a SEP-05 con `TOR-AGL-7x158` |
+| SEP-01..05 | Separador de anclaje al muro (5 capas de retazo, 200 × 150) | 5 | 200 × 150 | SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; LAT-04 a SEP-05 con `TOR-AGL-7x158` |
 | REL-03 | Tapa del hueco junto a la pared (lado cocina) | 1 | 74 × 810 | a `LAT-04` con el taco `TAC-03` |
 | FRE-01..09 | Frentes de cajón (01–03 MD-B, 04–06 MD-A, 07–09 MI, de izq. a der. desde la cocina) | 9 | MD-B 493,5; MD-A 562; MI 302 de ancho; alto 315 / 243 / 243 | `TOR-AGL-6x1` desde el cajón (15 + 15; el 7x1-5/8 asomaría) |
 | CAJ-01..09 | Cajones: 2 costados + delantera + trasera + fondo, 15 mm | 9 | largo 350; ancho = vano − 27 (MD-B 447, MD-A 515,5, MI 248); alto por fila | `TOR-AGL-7x158` |
@@ -119,7 +122,10 @@ Herrajes:
 - 9 manijas `MAN-192`
 - 10 niveladores `NIV-516` (4 en MI, 6 en MD), es decir 3 paquetes de 4
 - 10 tuercas `TUE-516`, es decir 5 paquetes de 2
-- Tornillos `TOR-AGL-7x158`: la cantidad sale del modelo
+- Tornillos `TOR-AGL-7x158` (casco) y `TOR-AGL-6x1` (uniones cara contra cara 15 + 15): la cantidad sale del modelo
+- Anclaje al muro: 2 `CHZ-COL-516x2` + 2 `TOR-MAD-12x312` (muro hueco) o 2 `CHZ-14x278` (concreto o macizo)
+- Pegante `PEG-CARPINCOL-1KG` para las capas de SEP (lijar la melamina)
+- Calza de 3,5 entre SEP-05 y LAT-04: material PENDIENTE
 
 ## 7. Decisiones del usuario (2026-11-28)
 1. Opción A: retranqueo de 5 mm delante y atrás, correderas `COR-350-CL`. Cambia el retranqueo

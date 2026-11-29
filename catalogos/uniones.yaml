@@ -45,7 +45,7 @@ items:
     precio_cop: 5400          # página: "$5.400und" y "$900,00 UNIDAD" (6 x 900 = 5.400); confirmar en tienda
     proveedor: Homecenter Colombia
     fuente: https://www.homecenter.com.co/homecenter-co/product/76314/chazo-concreto-impacto-nylon-1-4x1-5-8-6-und-fixser/76314/
-    nota: Aportado por el usuario el 2026-11-29 para anclar el separador SEP al muro (concreto o ladrillo)
+    nota: Aportado por el usuario el 2026-11-29. Reemplazado por CHZ-14x278 para SEP (quedaba corto con 15 mm de pieza)
   # Aprobados por el usuario el 2026-11-29 (camino A: colapsible si el muro es hueco, CHZ-14x158 si es concreto o macizo)
   - codigo: CHZ-COL-516x2              # muro hueco o macizo; tornillo: ver nota
     descripcion: Chazo colapsible nylon 5/16" x 2" para mampostería hueca o sólida
@@ -56,7 +56,7 @@ items:
     material: nylon                    # ficha "Nylon"; característica "Anclaje colapsible en poliamida"
     base_apta: mampostería hueca o sólida   # página: "paredes de mampostería, ya sean huecas o sólidas" / "materiales huecos o sólidos de mampostería"; CONCRETO no se menciona
     incluye_tornillo: false            # no se indica; la página sugiere complementarlo con "tornillos para madera"
-    tornillo_recomendado: PENDIENTE    # Fixser no publica diámetro ni largo; se propone TOR-MAD-10x212 (sin confirmar compatibilidad)
+    tornillo_recomendado: TOR-MAD-12x312   # aprobado por el usuario 2026-11-29; Fixser no publica el compatible (sin confirmar)
     broca_mm: PENDIENTE
     espesor_max_fijacion_mm: PENDIENTE
     carga_kg: PENDIENTE

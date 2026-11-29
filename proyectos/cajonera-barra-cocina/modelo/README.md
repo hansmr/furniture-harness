@@ -11,7 +11,7 @@
 | `cajonera_barra_cocina.py` | Script paramétrico. Crea el modelo, lo guarda, exporta el STEP e imprime las verificaciones y la tabla de piezas. |
 | `cajonera-barra-cocina.FCStd` | Modelo FreeCAD generado por el script. |
 | `vista_previa.py` | Lee el `.FCStd` y dibuja las vistas PNG (matplotlib incluido en FreeCAD). |
-| `../salidas/cajonera-barra-cocina.step` | STEP con 109 sólidos con nombre: piezas, herrajes y pata. No incluye el granito ni la olla. |
+| `../salidas/cajonera-barra-cocina.step` | STEP con 112 sólidos con nombre: piezas, herrajes y pata. No incluye el granito ni la olla. |
 | `../salidas/vista-cocina.png` | Isométrica desde la cocina y alzado frontal con códigos. La olla va en rojo discontinuo. |
 | `../salidas/vista-sala.png` | Isométrica desde la sala y alzado trasero con códigos. |
 | `../salidas/vista-codigos.png` | Planta, ampliaciones y alzado con la ubicación de cada código de pieza. |
@@ -27,11 +27,11 @@ Comandos (Windows, desde esta carpeta):
 - **Hoja `Parametros`.** Lleva alias, valor o fórmula, unidad y fuente de cada parámetro.
   - Cada tablero es un `Part::Box` y sus medidas y posición son expresiones sobre esos alias.
   - Si se cambia una celda (por ejemplo `alto_casco`) y se recalcula, el modelo se actualiza. Se probó
-    con `alto_casco` = 800: LAT pasa a 800, FRE fila 1 a 308 y TEC baja 10, sin errores.
+    con `alto_casco` = 800: LAT pasa a 800, FRE fila 1 a 305 y TEC baja 10 (valor de antes de la rev. B; no se repitió la prueba), sin errores.
   - Las manijas y la olla son `Part::Feature`: se regeneran al volver a correr el script.
 - **Grupos:** `Casco_MI`, `Casco_MD`, `Rellenos`, `Frentes`, `Cajones` (un subgrupo `CAJ-nn` por cajón), `Herrajes`, `Referencia`.
 - **Propiedades de cada objeto:** `Material`, `Grosor`, `Categoria` (`pieza` / `herraje` / `referencia`), `CodigoCatalogo`, `Nota` y `EnBOM`.
-  - Herrajes y referencias llevan `EnBOM = False`. `scripts/freecad/extraer_bom.py` ya los excluye: salen 69 tableros.
+  - Herrajes y referencias llevan `EnBOM = False`. `scripts/freecad/extraer_bom.py` ya los excluye: salen 74 tableros.
 - **Ejes:** X de izquierda a derecha visto desde la cocina: pared en X = 0, extremo libre de la barra en X = 1550.
   Y desde el canto del granito del lado cocina (los cajones abren hacia −Y). Z desde el piso.
   En el brief, "extremo izquierdo" y "pared de la derecha" están vistos desde la sala.
@@ -84,7 +84,7 @@ Cada cajón tiene 5 piezas: `CAJ-nn-CI` (costado izq.), `-CD` (costado der.), `-
 | TAC-01, 02 | 2 | 780 × 50 × 15 | tacos de retazo en la cara exterior de LAT-03 (01) y LAT-02 (02), para REL-01 |
 | REL-03 | 1 | 810 × 74 × 15 | tapa del hueco junto a la pared, lado cocina, X 3–77, Y 5–20 (junta 3 a la pared y a FRE-01..03; ajustar en obra) |
 | TAC-03 | 1 | 780 × 50 × 15 | taco de retazo en la cara exterior de LAT-04, para REL-03 |
-| SEP-01..05 | 5 | 150 × 100 × 15 | separador de anclaje al muro (grupo `Anclaje`), de retazo: X 0–75, Y 115–265, Z 715–815. SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; capas pegadas y atornilladas; LAT-04 a SEP-05 desde dentro con `TOR-AGL-7x158` y calza de 3,5. Medidas PROPUESTA |
+| SEP-01..05 | 5 | 200 × 150 × 15 | separador de anclaje al muro (grupo `Anclaje`), de retazo: X 0–75, Y 225–375, Z 615–815 (opción A de la 2.ª revisión, elegida por el usuario). SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; capas pegadas y atornilladas; LAT-04 a SEP-05 desde dentro con `TOR-AGL-7x158` y calza de 3,5. Medidas PROPUESTA |
 | FRE-01 | 1 | 493,5 × 315 × 15 | MD-B fila 1 |
 | FRE-02, 03 | 2 | 493,5 × 243 × 15 | MD-B filas 2 y 3 |
 | FRE-04 | 1 | 562 × 315 × 15 | MD-A fila 1 |
@@ -169,8 +169,14 @@ Se modeló como una envolvente de 440 × 240 × 240, con el mango hacia el costa
 - `OLLA-REF` no interfiere con ninguna pieza. **Cabe.**
 
 ## Supuestos y pendientes
-- **Rango de regulación de `NIV-516` no publicado.** Por eso `alto_casco` = 810 y `altura_niveladores` = 25 son
-  provisionales. Hay que medir el rango con `TUE-516` montada antes de cortar y ajustar H si hace falta.
+- **Rango de regulación de `NIV-516`: ESTIMADO 15–38** (`niv_min`/`niv_max`, dato del usuario a partir de la ficha). Con
+  `alto_casco` = 810 se usan 25 al montar y 30 acuñado. Hay que comprobarlo con una pieza y `TUE-516` antes de cortar.
+  - La rosca de 35 sobresale sobre PIS: bajo DIV-01 (NIV-09/10) la punta pincharía su canto (revisión 2, N2). Pendiente de decidir.
+- **Anclaje al muro (SEP-01..05, opción A):** tipo de muro sin confirmar (camino A). Carga, broca y espesor de fijación de
+  `CHZ-COL-516x2` y `CHZ-14x278` sin publicar; largo real de `TOR-MAD-12x312` (3" o 3-1/2"); si el chazo de impacto trae puntilla;
+  `apto_melamina` del pegante; material de la calza de 3,5; número de tornillos LAT-04 → SEP (PROPUESTA: 4) y de FON-01.
+  - Orden de montaje obligatorio: anclar SEP, meter los módulos, nivelar y acuñar, calzar, atornillar LAT-04 → SEP y,
+    al final, FON-01.
   - Falta el diámetro de la brida de `TUE-516` y la broca. Puede limitar la posición de los niveladores
     (`inset_niv` = 40 es PROPUESTA).
 - **Holgura superior.** El modelo deja 5 mm al granito (25 + 810 = 835). El brief hablaba de unos 10 mm y un alto máximo de
@@ -201,4 +207,4 @@ Se modeló como una envolvente de 440 × 240 × 240, con el mango hacia el costa
 - **Granito:** el espesor no es dato; el de `GRANITO-REF` (20) es solo visual y no se usa en ninguna medida.
 - **Vistas PNG:** son renders de matplotlib. En la isométrica puede haber pequeños defectos de orden de pintado (por ejemplo,
   la pata asoma junto a la base de REL-01). La geometría correcta está en el `.FCStd` y el `.step`.
-- **Tornillería** `TOR-AGL-7x158` y `TAP-OLMO-12`: no están modeladas; las cantidades se calculan en `/lista-materiales`.
+- **Tornillería y anclajes** (`TOR-AGL-7x158`, `TOR-AGL-6x1`, `TOR-MAD-12x312`, chazos, `TAP-OLMO-12`) y pegante: no están modelados; las cantidades se calculan en `/lista-materiales`.

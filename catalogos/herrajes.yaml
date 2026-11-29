@@ -39,7 +39,11 @@ items:
     material_base: polietileno
     llave_mm: 12
     carga_max_kg: 200
-    rango_regulacion_mm: PENDIENTE   # no publicado; medir con la tuerca TUE-516 montada
+    rango_regulacion_mm: [15, 38]    # ESTIMADO (usuario 2026-11-29, derivado de la ficha, no medido): mínimo ~12-15
+                                     # (base + cuello hexagonal ~12-15), máximo útil ~38-42 dejando 8-10 mm de rosca
+                                     # dentro. Se usan los extremos conservadores. Verificar con una pieza y TUE-516.
+    altura_base_cuello_mm: [12, 15]  # ESTIMADO (usuario 2026-11-29)
+    rosca_minima_enganchada_mm: [8, 10]  # criterio del usuario 2026-11-29
     incluye_tuerca: no
     unidades_paquete: 4
     precio_cop: 10900       # por paquete de 4

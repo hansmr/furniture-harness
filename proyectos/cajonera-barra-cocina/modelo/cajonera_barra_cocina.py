@@ -14,7 +14,7 @@ Todos los parámetros están en PARAMETROS (abajo) y se copian a la hoja `Parame
 Cada tablero es un Part::Box cuyas medidas y posición son expresiones que leen esas celdas:
 si se cambia una celda en FreeCAD y se recalcula, el modelo se actualiza.
 Herrajes y geometría de referencia van en grupos aparte, con EnBOM = False.
-Fuentes: brief.md y diseno.md (aprobados 2026-11-28), catalogos/*.yaml, config/proyecto.yaml.
+Fuentes: brief.md y diseno.md (aprobados 2026-11-28; rev. B aprobada 2026-11-29), catalogos/*.yaml, config/proyecto.yaml.
 Valores marcados PROPUESTA son decisiones de modelado que no están en esos archivos (ver README).
 """
 import os
@@ -48,8 +48,10 @@ PARAMETROS = [
     # Tablero y holguras (catálogo / diseño)
     ("esp", "15", "mm", "catalogos/tableros.yaml MDP-RH-OLMO-15 grosor_mm"),
     ("retranqueo", "5", "mm", "brief/diseno §7.1: frentes y trasera 5 mm; extremo libre = s (diseno, por confirmar)"),
-    ("alto_casco", "810", "mm", "diseno §5: H = 810 PROVISIONAL (rango de NIV-516 no publicado)"),
-    ("altura_niveladores", "25", "mm", "diseno: casco a ~25 del piso (rango por medir)"),
+    ("alto_casco", "810", "mm", "diseno §5: H = 810 (rango de NIV-516 ESTIMADO 15-38; verificar con pieza real)"),
+    ("altura_niveladores", "25", "mm", "diseno: casco a ~25 del piso; acuñado a 30"),
+    ("niv_min", "15", "mm", "catalogos/herrajes.yaml NIV-516 rango_regulacion_mm (ESTIMADO, extremo conservador)"),
+    ("niv_max", "38", "mm", "catalogos/herrajes.yaml NIV-516 rango_regulacion_mm (ESTIMADO, deja 8-10 de rosca)"),
     ("esp_frente", "esp", "mm", "diseno §2: frente sobrepuesto 15"),
     ("holgura_frente", "2", "mm", "diseno §2: holgura frente-casco 2"),
     ("junta", "3", "mm", "diseno §5: juntas 3 mm (>= tolerancia ±1)"),
@@ -70,7 +72,7 @@ PARAMETROS = [
     ("x_mi", "pata_x_ini + pata_diam + holgura_pata", "mm", "inicio MI, lado pata (1240)"),
     ("x_mi_fin", "ancho_espacio - retranqueo", "mm", "fin MI, extremo libre (1545)"),
     ("ancho_mi", "x_mi_fin - x_mi", "mm", "ancho MI (305)"),
-    ("ancho_md", "x_md_fin - x_md", "mm", "ancho MD (1130)"),
+    ("ancho_md", "x_md_fin - x_md", "mm", "ancho MD (1061,5)"),
     ("int_mi", "ancho_mi - 2 * esp", "mm", "ancho interior MI (275)"),
     ("int_md", "ancho_md - 2 * esp", "mm", "ancho interior MD (1031,5)"),
     ("vano_mda", "542.5", "mm", "vano MD-A (olla) igual al diseño aprobado; solo se angosta MD-B (usuario 2026-11-29)"),
@@ -80,7 +82,8 @@ PARAMETROS = [
     # Frentes (diseno §3)
     ("alto_fila2", "243", "mm", "diseno §3: fila 2 = 243"),
     ("alto_fila3", "243", "mm", "diseno §3: fila 3 = 243"),
-    ("alto_fila1", "alto_casco - alto_fila2 - alto_fila3 - 2 * junta", "mm", "diseno §3: fila 1 = 318 (resto)"),
+    ("alto_fila1", "alto_casco - alto_fila2 - alto_fila3 - 3 * junta", "mm",
+     "diseno §3: fila 1 = resto (315); junta de 3 arriba para no rozar el granito al acuñar (revisión 2026-11-29, usuario)"),
     ("z_fila3", "z_casco", "mm", "base fila 3"),
     ("z_fila2", "z_fila3 + alto_fila3 + junta", "mm", "base fila 2 (271)"),
     ("z_fila1", "z_fila2 + alto_fila2 + junta", "mm", "base fila 1 (517)"),
@@ -97,6 +100,13 @@ PARAMETROS = [
     ("ancho_rel3", "x_fre_mdb - junta - x_rel3", "mm", "REL-03 tapa del hueco a la pared (usuario 2026-11-29), junta 3 con FRE-01..03 (74)"),
     ("ancho_fon", "x_mi_fin - x_rel3", "mm", "FON-01 trasera única (usuario 2026-11-29): de la pared (3) al extremo libre (1542)"),
     ("ancho_taco", "50", "mm", "PROPUESTA: taco de retazo 15 x 50"),
+    # Separador de anclaje al muro (antivuelco de respaldo, usuario 2026-11-29)
+    ("sep_capas", "5", "u", "PROPUESTA: 5 capas de retazo de 15 pegadas y atornilladas (75)"),
+    ("sep_fondo", "150", "mm", "PROPUESTA: fondo del separador (Y), caben 2 anclajes en la capa del muro"),
+    ("sep_alto", "100", "mm", "PROPUESTA: alto del separador (Z)"),
+    ("sep_y", "115", "mm", "PROPUESTA: a media profundidad, libre de TAC-03 (Y 20-70) y FON-01 (Y 380)"),
+    ("sep_z", "z_tope - esp - 5 - sep_alto", "mm", "PROPUESTA: arriba, bajo el nivel de TEC-02 (715); por encima de los rieles de la fila 1"),
+    ("calza_sep", "x_md - sep_capas * esp", "mm", "calza en obra entre SEP-05 y LAT-04 (3,5); absorbe muro fuera de plomo"),
     ("largo_taco", "alto_div", "mm", "PROPUESTA: taco de alto interior (780)"),
     # Correderas y cajones (catalogos/herrajes.yaml COR-350-CL)
     ("largo_corredera", "350", "mm", "COR-350-CL largo_mm"),
@@ -274,6 +284,14 @@ def construir():
          nota="taco de retazo en LAT-02 para REL-01")
     caja(doc, g, "REL-03", "x_rel3", "y_frente", "z_casco", "ancho_rel3", "esp_frente", "alto_casco",
          nota="tapa del hueco junto a la pared (lado cocina), en el plano de los frentes")
+    ga = doc.addObject("App::DocumentObjectGroup", "Anclaje")
+    ga.Label = "Anclaje"
+    for k in range(1, int(VALS["sep_capas"]) + 1):
+        caja(doc, ga, f"SEP-{k:02d}", f"{k - 1} * esp", "sep_y", "sep_z", "esp", "sep_fondo", "sep_alto",
+             nota=("capa contra el muro, 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo" if k == 1 else
+                   "capa de retazo pegada y atornillada a la anterior con TOR-AGL-7x158")
+             + ("; LAT-04 se atornilla a ella desde dentro del cajón MD-B con TOR-AGL-7x158 (con calza)"
+                if k == int(VALS["sep_capas"]) else ""))
     caja(doc, g, "TAC-03", "x_md - esp", "y_frente + esp_frente", "z_casco + esp", "esp", "ancho_taco", "largo_taco",
          nota="taco de retazo en LAT-04 para REL-03")
 
@@ -367,15 +385,31 @@ def verificaciones(doc):
     medida("FON-01", (1542, 15, 810))
     for n, (col, fila) in mapa_cajones().items():
         af = {"MI": 302, "MD-A": 562, "MD-B": 493.5}[col[0]]
-        hf = {1: 318, 2: 243, 3: 243}[fila[0]]
+        hf = {1: 315, 2: 243, 3: 243}[fila[0]]
         medida(f"FRE-{n:02d}", (af, 15, hf))
         ac = {"MI": 248, "MD-A": 515.5, "MD-B": 447}[col[0]]
         hl = 270 if fila[0] == 1 else 195
         medida(f"CAJ-{n:02d}-PI", (ac, 350, 15))
         medida(f"CAJ-{n:02d}-CI", (15, 350, hl))
         medida(f"CAJ-{n:02d}-DE", (ac - 30, 15, hl))
-    chk(True, f"REL-01 {dims(obj(doc, 'REL-01'))}: diseño decía ~130 de ancho; ajustado para no chocar con "
-              f"los frentes (INFORMATIVO)")
+    chk(True, f"REL-01 {dims(obj(doc, 'REL-01'))} (INFORMATIVO)")
+    sep = [obj(doc, f"SEP-{k:02d}").Shape.BoundBox for k in range(1, int(VALS["sep_capas"]) + 1)]
+    calza = VALS["x_md"] - max(b.XMax for b in sep)
+    rieles = [o.Shape.BoundBox for o in solidos(doc) if o.Label.startswith("COR-0") and o.Label.endswith("-I")
+              and o.Label[4:6] in ("01", "02", "03")]
+    zr = max(b.ZMax for b in rieles if b.ZMax < VALS["z_tope"])
+    chk(abs(min(b.XMin for b in sep)) < 1e-6 and 0 <= calza <= 5,
+        f"Separador SEP-01..{len(sep):02d}: del muro (X 0) a {max(b.XMax for b in sep):.1f}; calza {calza:.1f} hasta LAT-04")
+    chk(min(b.ZMin for b in sep) > zr,
+        f"Tornillos LAT-04 -> SEP por encima del riel más alto de MD-B (Z {zr:.0f}); SEP en Z "
+        f"{min(b.ZMin for b in sep):.0f}-{max(b.ZMax for b in sep):.0f}")
+    zfre = max(obj(doc, f"FRE-{n:02d}").Shape.BoundBox.ZMax for n in (1, 4, 7))
+    acunar = VALS["z_granito"] - VALS["z_tope"]
+    chk(zfre + acunar < VALS["z_granito"],
+        f"Frentes fila 1 acuñados: canto a {zfre + acunar:.1f}, {VALS['z_granito'] - zfre - acunar:.1f} mm bajo el granito")
+    chk(VALS["niv_min"] <= VALS["altura_niveladores"] and VALS["altura_niveladores"] + acunar <= VALS["niv_max"],
+        f"Niveladores: {VALS['altura_niveladores']:.0f} al montar y {VALS['altura_niveladores'] + acunar:.0f} acuñado, "
+        f"dentro del rango estimado {VALS['niv_min']:.0f}-{VALS['niv_max']:.0f}")
 
     piezas = [o for o in solidos(doc) if o.Categoria == "pieza"]
     mueble = [o for o in solidos(doc) if o.Categoria in ("pieza", "herraje")]

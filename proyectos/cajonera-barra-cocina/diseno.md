@@ -42,7 +42,7 @@ tapas de relleno al frente y atrás, y una vez instalados funcionan como un solo
 El espacio útil de fondo es 400 − 2·s, donde s es el retranqueo delante y atrás. Se descuentan:
 - frente de cajón (sobrepuesto): 15
 - holgura frente-casco: 2
-- trasera embutida a la vista: 15
+- trasera a la vista: 15 (sobrepuesta desde la rev. B)
 
 | Opción | Retranqueo s | Fondo interior | Corredera | Largo cajón |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ todos los cajones: 320. Ancho interior: MD-A 485,5; MD-B 417 (rev. B); MI 218.
 
 | Fila | Frente | Z aprox. | Alto interior cajón | Contenido |
 |---|---|---|---|---|
-| 1 (arriba) | 318 | 517–835 | ~270 | **MD-A1: olla a presión y ollas grandes.** MD-B1 y MI-1: uso diario |
+| 1 (arriba) | 315 (junta de 3 arriba) | 517–832 | ~270 | **MD-A1: olla a presión y ollas grandes.** MD-B1 y MI-1: uso diario |
 | 2 | 243 | 271–514 | ~195 | ollas medianas, alimentos de 1 kg |
 | 3 (abajo) | 243 | 25–268 | ~195 | solo cosas livianas y de poco uso |
 
@@ -79,7 +79,7 @@ todos los cajones: 320. Ancho interior: MD-A 485,5; MD-B 417 (rev. B); MI 218.
 2. **Módulos unidos.** `REL-01` y la trasera única `FON-01` atornillados a ambos módulos los convierten en una sola
    pieza de 1466,5 mm. La pata de acero queda encerrada entre los dos y limita además cualquier
    desplazamiento lateral.
-3. **Respaldo (opcional):** fijar al muro el costado del MD junto a la pared (`LAT-04`). Con la
+3. **Respaldo (OBLIGATORIO desde la revisión del 2026-11-29; el usuario eligió el anclaje a muro):** fijar al muro el costado del MD junto a la pared (`LAT-04`). Con la
    rev. B queda a 78,5 mm del muro, así que haría falta un separador. El brief lo deja
    aprobado como alternativa. Los tacos y tornillos de muro aún no están en catálogo.
 
@@ -108,9 +108,10 @@ Medidas nominales. Las cotas finales se leerán del modelo.
 | PIS-02 | Piso MD | 1 | 1031,5 × 358 | ídem |
 | DIV-01 | Divisor central MD | 1 | 780 × 358 | entre TEC-02 y PIS-02 |
 | FON-01 | Trasera única a la vista (MD + pata + MI + hueco a la pared) | 1 | 1542 × 810 | sobrepuesta a los cantos traseros, al final del montaje |
-| REL-01 | Tapa de la zona de la pata (lado cocina) | 1 | 97 × 810 | a LAT-03 y LAT-02 con los tacos TAC-01/02 |
+| REL-01 | Tapa de la zona de la pata (lado cocina) | 1 | 97 × 810 | a LAT-03 y LAT-02 con los tacos TAC-01/02 (`TOR-AGL-6x1` taco–costado) |
+| SEP-01..05 | Separador de anclaje al muro (5 capas de retazo, 150 × 100) | 5 | 150 × 100 | SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; LAT-04 a SEP-05 con `TOR-AGL-7x158` |
 | REL-03 | Tapa del hueco junto a la pared (lado cocina) | 1 | 74 × 810 | a `LAT-04` con el taco `TAC-03` |
-| FRE-01..09 | Frentes de cajón (01–03 MD-B, 04–06 MD-A, 07–09 MI, de izq. a der. desde la cocina) | 9 | MD-B 493,5; MD-A 562; MI 302 de ancho; alto 318 / 243 / 243 | tornillo desde el cajón |
+| FRE-01..09 | Frentes de cajón (01–03 MD-B, 04–06 MD-A, 07–09 MI, de izq. a der. desde la cocina) | 9 | MD-B 493,5; MD-A 562; MI 302 de ancho; alto 315 / 243 / 243 | `TOR-AGL-6x1` desde el cajón (15 + 15; el 7x1-5/8 asomaría) |
 | CAJ-01..09 | Cajones: 2 costados + delantera + trasera + fondo, 15 mm | 9 | largo 350; ancho = vano − 27 (MD-B 447, MD-A 515,5, MI 248); alto por fila | `TOR-AGL-7x158` |
 
 Herrajes:
@@ -147,8 +148,8 @@ Herrajes:
     holgura al granito (se cierra al acuñar) y manijas que sobresalen ~32 mm del canto del granito.
 
 ## Supuestos y pendientes
-- Rango de regulación de `NIV-516`: no publicado. El alto H = 810 es provisional y se mide antes
-  de cortar.
+- Rango de regulación de `NIV-516`: ESTIMADO 15–38 a partir de la ficha (usuario, 2026-11-29). H = 810 lo cumple:
+  25 al montar y 30 acuñado. Verificar con una pieza real antes de cortar.
 - Retranqueo del extremo libre de la barra: lo tomo igual a s (5 mm), por coherencia con el frente y el
   fondo. Por confirmar.
 - Holguras de 10 mm a la pata: valores de diseño propuestos, ajustables.

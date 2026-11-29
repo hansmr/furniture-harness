@@ -24,6 +24,8 @@ No se pasa de fase sin aprobación explícita del usuario.
 - `scripts/freecad/` – utilidades Python ejecutadas con `freecadcmd` (sin interfaz).
 - `proyectos/<id>/` – un mueble por carpeta; copiar `proyectos/_plantilla/`.
 - `.claude/agents/` – subagentes por especialidad. `.claude/skills/` – procedimientos reutilizables.
+  - `investigador-materiales` busca referencias en proveedores y deja propuestas en `catalogos/_propuestas/`.
+    Pasan a `catalogos/` solo con aprobación del usuario.
 
 ## Convenciones
 - Idioma de salidas: español. Unidades: ver `config/proyecto.yaml`.

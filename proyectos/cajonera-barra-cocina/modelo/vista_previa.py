@@ -139,10 +139,10 @@ from matplotlib.patches import Circle, Rectangle  # noqa: E402
 
 Z_CORTE = 400
 PIEZAS = [o for o in SOLIDOS if getattr(o, "Categoria", "") == "pieza"]
-CORTE = [o for o in PIEZAS if o.Shape.BoundBox.ZMin < Z_CORTE < o.Shape.BoundBox.ZMax]
+CORTE = [o for o in PIEZAS if o.Shape.BoundBox.ZMin < Z_CORTE < o.Shape.BoundBox.ZMax or o.Label.startswith("SEP")]
 PATA = doc.getObjectsByLabel("PATA-REF")[0].Shape.BoundBox
 GRAN = doc.getObjectsByLabel("GRANITO-REF")[0].Shape.BoundBox
-RESALTE = {"REL": "#e65100", "TAC": "#6d4c41"}
+RESALTE = {"REL": "#e65100", "TAC": "#6d4c41", "SEP": "#2e7d32"}
 
 
 def color_pieza(lab):
@@ -193,16 +193,16 @@ ax.set_title(f"PLANTA vista desde arriba, cortada a {Z_CORTE} mm de altura (coci
              "Naranja = tapas de relleno REL; café = tacos TAC; crema = cajones; FON-01 = trasera única", fontsize=10)
 
 planta(fig.add_subplot(gs[1, 0]), (-30, 170), (-60, 440),
-       {"PARED": (-14, 120), "REL-03": (-22, -40), "TAC-03": (-40, 30), "LAT-04": (35, 60), "FRE-02": (40, -40),
+       {"PARED": (-14, 120), "REL-03": (-22, -40), "TAC-03": (-40, 30), "LAT-04": (35, 60), "FRE-02": (40, -40), "SEP-01": (-25, 95), "SEP-05": (40, 25),
         "FON-01": (-20, 25)},
-       "Ampliación junto a la pared", tam=7)
+       "Ampliación junto a la pared (SEP: separador de anclaje, Z 715-815)", tam=7)
 planta(fig.add_subplot(gs[1, 2]), (1095, 1285), (-60, 440),
        {"REL-01": (0, -40), "FON-01": (0, 40), "TAC-01": (-45, 25), "TAC-02": (45, 25), "LAT-03": (-45, 0), "LAT-02": (45, 0), "PATA": (0, 0)},
        "Ampliación en la pata", tam=7)
 
 ax = fig.add_subplot(gs[1, 1])
 for o in PIEZAS:
-    if o.Label[:3] in ("FRE", "REL") and o.Label != "REL-02":
+    if o.Label[:3] in ("FRE", "REL"):
         b = o.Shape.BoundBox
         ax.add_patch(Rectangle((b.XMin, b.ZMin), b.XLength, b.ZLength, fc=color_pieza(o.Label), ec="#3e2723", lw=0.6,
                                alpha=0.9 if o.Label.startswith("REL") else 1))

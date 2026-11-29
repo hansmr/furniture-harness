@@ -14,6 +14,7 @@
 | `../salidas/cajonera-barra-cocina.step` | STEP con 109 sólidos con nombre: piezas, herrajes y pata. No incluye el granito ni la olla. |
 | `../salidas/vista-cocina.png` | Isométrica desde la cocina y alzado frontal con códigos. La olla va en rojo discontinuo. |
 | `../salidas/vista-sala.png` | Isométrica desde la sala y alzado trasero con códigos. |
+| `../salidas/vista-codigos.png` | Planta, ampliaciones y alzado con la ubicación de cada código de pieza. |
 
 Comandos (Windows, desde esta carpeta):
 ```
@@ -48,7 +49,7 @@ Comandos (Windows, desde esta carpeta):
 | `altura_niveladores` | 25 | diseno (casco a ~25 del piso) |
 | `holgura_frente` / `junta` | 2 / 3 | diseno §2 / §5 |
 | `holgura_pata` | 10 | diseno §1 |
-| `alto_fila2` / `alto_fila3` / `alto_fila1` | 243 / 243 / 318 (= resto) | diseno §3 |
+| `alto_fila2` / `alto_fila3` / `alto_fila1` | 243 / 243 / 315 (= resto, con junta de 3 arriba) | diseno §3 |
 | `largo_corredera` / `descuento_corredera` / `alto_corredera` | 350 / 27 / 45 | `COR-350-CL` |
 | `alto_lado_f1` / `alto_lado_f23` | 270 / 195 | diseno §3: alto interior ~270 / ~195 |
 | `cc_manija` | 192 | `MAN-192` |
@@ -62,7 +63,7 @@ MD de X 78,5 a 1140, DIV-01 en X 567,5–582,5, MI de X 1240 a 1545. Casco de Z 
 FRE-nn y CAJ-nn usan el mismo número. Las columnas van de izquierda a derecha vistas desde la cocina
 y en cada columna se numera de arriba a abajo.
 
-| Columna (frente) | Fila 1 (Z 517–835) | Fila 2 (Z 271–514) | Fila 3 (Z 25–268) |
+| Columna (frente) | Fila 1 (Z 517–832) | Fila 2 (Z 271–514) | Fila 3 (Z 25–268) |
 |---|---|---|---|
 | MD-B, junto a la pared (X 80–573,5) | FRE/CAJ-01 | FRE/CAJ-02 | FRE/CAJ-03 |
 | MD-A, junto a la pata (X 576,5–1138,5) | FRE/CAJ-04 (olla) | FRE/CAJ-05 | FRE/CAJ-06 |
@@ -83,11 +84,12 @@ Cada cajón tiene 5 piezas: `CAJ-nn-CI` (costado izq.), `-CD` (costado der.), `-
 | TAC-01, 02 | 2 | 780 × 50 × 15 | tacos de retazo en la cara exterior de LAT-03 (01) y LAT-02 (02), para REL-01 |
 | REL-03 | 1 | 810 × 74 × 15 | tapa del hueco junto a la pared, lado cocina, X 3–77, Y 5–20 (junta 3 a la pared y a FRE-01..03; ajustar en obra) |
 | TAC-03 | 1 | 780 × 50 × 15 | taco de retazo en la cara exterior de LAT-04, para REL-03 |
-| FRE-01 | 1 | 493,5 × 318 × 15 | MD-B fila 1 |
+| SEP-01..05 | 5 | 150 × 100 × 15 | separador de anclaje al muro (grupo `Anclaje`), de retazo: X 0–75, Y 115–265, Z 715–815. SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; capas pegadas y atornilladas; LAT-04 a SEP-05 desde dentro con `TOR-AGL-7x158` y calza de 3,5. Medidas PROPUESTA |
+| FRE-01 | 1 | 493,5 × 315 × 15 | MD-B fila 1 |
 | FRE-02, 03 | 2 | 493,5 × 243 × 15 | MD-B filas 2 y 3 |
-| FRE-04 | 1 | 562 × 318 × 15 | MD-A fila 1 |
+| FRE-04 | 1 | 562 × 315 × 15 | MD-A fila 1 |
 | FRE-05, 06 | 2 | 562 × 243 × 15 | MD-A filas 2 y 3 |
-| FRE-07 | 1 | 318 × 302 × 15 | MI fila 1 |
+| FRE-07 | 1 | 315 × 302 × 15 | MI fila 1 |
 | FRE-08, 09 | 2 | 302 × 243 × 15 | MI filas 2 y 3 |
 | CAJ-01/04/07-CI/CD | 6 | 350 × 270 × 15 | costados, cajones de la fila 1 |
 | CAJ-02/03/05/06/08/09-CI/CD | 12 | 350 × 195 × 15 | costados, cajones de las filas 2 y 3 |
@@ -101,7 +103,7 @@ Cada cajón tiene 5 piezas: `CAJ-nn-CI` (costado izq.), `-CD` (costado der.), `-
 | CAJ-04..06-PI | 3 | 515,5 × 350 × 15 | fondos MD-A |
 | CAJ-07..09-PI | 3 | 350 × 248 × 15 | fondos MI |
 
-Total: 69 tableros (109 sólidos con herrajes y referencias; validación: 0 errores).
+Total: 74 tableros (114 sólidos con herrajes y referencias; validación: 0 errores).
 `../salidas/vista-codigos.png` muestra en planta y en alzado dónde va cada código. Interior de cajón: MD-B 417 × 320; MD-A 485,5 × 320; MI 218 × 320.
 Alto interior 270 en la fila 1 y 195 en las filas 2–3.
 
@@ -134,12 +136,12 @@ Referencias (grupo `Referencia`): `PATA-REF` (Ø80, de piso a granito), `GRANITO
    - Fila 3: 10 sobre PIS.
    - Holguras por columna (techo / c1-c2 / c2-c3 / piso): 10 / 34 / 21 / 10.
 
-## Resultados de validación (2026-11-28)
+## Resultados de validación (2026-11-29, rev. B)
 - `cajonera_barra_cocina.py`: **0 verificaciones con FALTA.**
-  - Todas las medidas de diseno §6 coinciden, salvo REL-01/02 (ver arriba).
-  - Retranqueos: 5 a la izquierda, 5 al frente y 5 atrás (Y máx. 395).
+  - Todas las medidas de diseno §6 coinciden.
+  - Retranqueos: 5 al extremo libre (X máx. 1545), 5 al frente y 5 atrás (Y máx. 395). 80 de la pared a FRE-01..03.
   - Fondo interior 358 ≥ 350.
-- `scripts/freecad/validar.py`: **111 piezas, 0 errores.** Todos los sólidos son válidos y no hay interferencias,
+- `scripts/freecad/validar.py`: **114 piezas, 0 errores.** Todos los sólidos son válidos y no hay interferencias,
   incluida la pata, el granito y la olla.
 - Prueba paramétrica: cambiar `alto_casco` en la hoja actualiza las piezas, sin objetos en error.
 

@@ -1,0 +1,121 @@
+# PROPUESTA (no aprobada). Proyecto: cajonera-barra-cocina. Investigación 2026-11-29.
+# Destino: catalogos/uniones.yaml (mismo esquema). Los pegantes no tienen catálogo propio:
+# se proponen en uniones.yaml como sección aparte, o en un catálogo nuevo si el usuario lo decide.
+# Todas las fuentes se consultaron el 2026-11-29 en homecenter.com.co (o en el sitio del fabricante, cuando se indica).
+# Las "conversiones" son cálculos (1" = 25,4 mm), no datos publicados.
+#
+# REQUISITO DEL DISEÑO (dado por el agente principal, NO es un dato verificado):
+#   anclar SEP-01 (MDP 15 mm, 150x100) al muro con 2 anclajes; carga principalmente en cortante,
+#   del orden de 50 kgf en total en el peor caso, más un margen; base desconocida: concreto,
+#   ladrillo macizo o ladrillo hueco; espesor de fijación >= 15 mm.
+
+items:
+  # ---------------- ANCLAJE A MURO ----------------
+  - codigo: CHZ-COL-516x2              # RECOMENDADA (con TOR-MAD-10x212)
+    descripcion: Chazo colapsible nylon 5/16" x 2" para mampostería hueca o sólida
+    sku_proveedor: "76307"             # presentación 6 und; la de 100 und es 37151
+    marca: Fixser
+    diametro_pulg: 0.3125              # ficha "5/16 pulgadas"; ~7,94 mm (conversión)
+    largo_pulg: 2                      # título "5/16X2" y ficha "5/16 pulgadas x 2 pulgadas" (pág. 100 und); ~50,8 mm (conversión); la página no lo rotula como "largo"
+    material: nylon                    # ficha "Nylon"; característica "Anclaje colapsible en poliamida"
+    base_apta: mampostería hueca o sólida   # página: "paredes de mampostería, ya sean huecas o sólidas" / "materiales huecos o sólidos de mampostería"; CONCRETO no se menciona
+    incluye_tornillo: false            # no se indica; la página sugiere complementarlo con "tornillos para madera"
+    tornillo_recomendado: PENDIENTE    # Fixser no publica diámetro ni largo; se propone TOR-MAD-10x212 (sin confirmar compatibilidad)
+    broca_mm: PENDIENTE
+    espesor_max_fijacion_mm: PENDIENTE
+    carga_kg: PENDIENTE
+    unidades_paquete: 6                # también en presentación de 100 (código 37151, $39.900, "$399,00 UNIDAD")
+    precio_cop: 5700                   # por paquete de 6 ("$950" por unidad)
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/76307/
+    fuente_2: https://www.homecenter.com.co/homecenter-co/product/76307/chazo-colapsible-nylon-bloque-hueco-5-16x2-100-und-fixser/37151/
+    nota: "La página de 100 und dice '6 Und' en la descripción (inconsistencia). Confirmar en tienda/empaque: broca, tornillo, carga y si sirve en concreto."
+
+  - codigo: TOR-MAD-10x212             # tornillo propuesto para CHZ-COL-516x2
+    descripcion: Tornillo madera avellanado irizado 10 x 2-1/2" cabeza trompeta
+    sku_proveedor: "50772"             # la URL también muestra 99968
+    marca: Fixser
+    diametro_pulg: 0.190               # ficha; ~4,83 mm (conversión)
+    largo_pulg: 2.5                    # ficha "2-1/2 pulgadas"; 63,5 mm (conversión)
+    cabeza: trompeta                   # ficha "Trompeta" (el nombre dice "avellanado")
+    punta: aguda
+    material: acero irizado
+    unidades_paquete: 100              # ficha "100 unidad(es)"; la descripción dice "Cada paquete contiene 10 unidades"; confirmar en tienda
+    precio_cop: 12900                  # por paquete según la página ("$129,00 UNIDAD"); confirmar en tienda
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/99968/tornillo-madera-avellanado-irizado-10x2-1-2-100-und-fixser/50772/
+    nota: "Largo: 63,5 mm < 50,8 (chazo) + 15 (SEP) = 65,8 mm (conversión). La punta no llega al fondo del chazo; Fixser no publica si el colapsible lo requiere. PENDIENTE confirmar o buscar un largo mayor (no se encontró 10x3 en Homecenter)."
+
+  - codigo: CHZ-SUP-516-T10x2          # ALTERNATIVA B (solo hueco; se combina con CHZ-14x158 para concreto/macizo)
+    descripcion: Chazo supra ("cocodrilo") 5/16" con tornillo drywall 10 x 2, para ladrillo hueco
+    sku_proveedor: "696996"
+    marca: Plasticos Y Afines
+    diametro_pulg: 0.3125              # ficha "5/16 pulgadas"; ~7,94 mm (conversión)
+    largo_mm: PENDIENTE                # ficha "Medidas: 40 mm", sin decir a qué corresponde
+    material: PENDIENTE                # ficha "Metal"; descripción "fabricado 100 porciento en nylon"; confirmar en tienda
+    base_apta: ladrillo hueco          # página: "ladrillo hueco, paredes huecas de hormigon, drywall y superboard"; concreto y macizo NO
+    incluye_tornillo: true             # solo por el nombre: "Con Tornillo Drywall 10 X 2"
+    tornillo_incluido: "drywall 10 x 2 (según el nombre; 2\" = 50,8 mm, conversión)"
+    broca_mm: PENDIENTE
+    espesor_max_fijacion_mm: PENDIENTE
+    carga_kg: PENDIENTE
+    unidades_paquete: 30
+    precio_cop: 21900                  # por paquete ("$730,00 UNIDAD"; 30 x 730 = 21.900)
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/696996/
+    nota: "Tornillo de drywall de 2\" con chazo de ~40 mm (si 'Medidas' es el largo) y 15 mm de SEP: probablemente corto. Uso para muebles: la página lo indica para 'instalaciones livianas'."
+
+  - codigo: CHZ-UX8x50                 # ALTERNATIVA C (referencia técnica; NO encontrado en Homecenter Colombia)
+    descripcion: Chazo universal fischer UX 8 x 50 (nylon, expande en macizo y anuda en hueco)
+    sku_proveedor: PENDIENTE           # art. fischer 062760 / 077869; sin proveedor en Colombia encontrado
+    marca: fischer
+    diametro_broca_mm: 8               # tabla del fabricante, "Drill Ø d0 8 mm"
+    largo_mm: 50                       # tabla del fabricante
+    base_apta: concreto, ladrillo macizo, ladrillo perforado vertical, bloque hueco de concreto liviano   # lista del fabricante: "Concrete", "Solid brick", "Vertically perforated brick", "Hollow blocks made from lightweight concrete"
+    incluye_tornillo: false
+    tornillo_recomendado: "madera/aglomerado 4,5-6,0 mm (art. 062760/077869); largo = largo chazo + espesor de fijación + diámetro del tornillo (regla del fabricante)"
+    espesor_max_fijacion_mm: PENDIENTE # la tabla del fabricante deja tfix en blanco
+    carga_kg: PENDIENTE                # el fabricante remite a un PDF de cargas recomendadas que no se leyó
+    unidades_paquete: PENDIENTE
+    precio_cop: PENDIENTE
+    proveedor: PENDIENTE               # no aparece en búsquedas de homecenter.com.co ("fischer chazo")
+    fuente: https://www.fischer-international.com/en/products/standard-fixings/plastic-fixings/universal-plug-ux
+    nota: "Con SEP 15 mm y tornillo 5 mm: 50 + 15 + 5 = 70 mm de tornillo (cálculo con la regla del fabricante)."
+
+  # ---------------- PEGANTE ----------------
+  - codigo: PEG-CARPINCOL-1KG          # RECOMENDADA
+    descripcion: Pegante Carpincol para madera (PVA, cola fría), 1 kg
+    sku_proveedor: "203374"            # misma línea en 250 g (203373, $18.900) y 4 kg (60579, $79.900)
+    marca: Afix
+    tipo: cola fría PVA                # "adhesivo a base de poliacetato de vinilo (PVA)" (pág. 250 g)
+    sustrato_apto: madera, aglomerados y laminados   # página: "Sustratos tales aglomerados y laminados"; melamina NO se menciona
+    apto_melamina: PENDIENTE
+    secado_final_min: 30               # ficha "Secado final 30 min"
+    tiempo_prensado_min: PENDIENTE     # pág. 1 kg: "Tiempo de prensado corto" sin valor; la pág. 250 g dice "30 minutos" (confirmar)
+    resistencia_agua: false            # ficha "Cuenta con resistencia al agua: No"; "Antimoho: No"
+    presentacion: botella 1 kg
+    precio_cop: 25900                  # oferta "desde 11/27/2026 hasta 12/3/2026"; precio normal 32.900
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/203374/pegante-carpincol-para-madera-1-kilo/203374/
+    fuente_2: https://www.homecenter.com.co/homecenter-co/product/203373/pegante-para-madera-aplicador-x-250-gramos/203373/
+
+  - codigo: PEG-TOPEX-500G             # ALTERNATIVA
+    descripcion: Pegante para madera 500 g uso profesional (cola fría)
+    sku_proveedor: "675510"
+    marca: Topex
+    tipo: cola fría                    # base química no publicada en la ficha
+    sustrato_apto: madera y aglomerados   # página: "Ideal para madera, aglomerados y más"; "maderas porosas y aglomerados"; melamina NO se menciona
+    apto_melamina: PENDIENTE
+    secado_final_min: 30               # ficha
+    tiempo_prensado_min: PENDIENTE
+    resistencia_agua: false            # ficha "No"; "Antimoho: No"
+    presentacion: tarro 500 g
+    precio_cop: 18900
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/675510/pegante-para-madera-500-gramos-uso-profesional/675510/
+
+# Supuestos y pendientes
+# - Ningún anclaje de Homecenter publica broca, carga ni espesor máximo de fijación: PENDIENTE (confirmar con empaque o Fixser).
+# - CHZ-COL-516x2 no declara concreto; si la columna es de concreto, usar CHZ-14x158 (ya en catálogo) o confirmar en tienda.
+# - Taladro: config/proyecto.yaml solo dice "taladro"; no consta si tiene percutor. La guía de Homecenter pide "taladro en modo percutor" y "broca de concreto" para concreto y ladrillo macizo, y "broca de madera" para ladrillo hueco.
+# - Ningún pegante de Homecenter encontrado declara resistencia al agua ni uso sobre melamina; Titebond II/III no aparece en homecenter.com.co.

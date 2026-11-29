@@ -15,3 +15,110 @@ items:
     precio_cop: 4200          # por paquete de 10
     proveedor: Homecenter Colombia
     fuente: https://www.homecenter.com.co/homecenter-co/product/86570/
+  - codigo: TOR-AGL-6x1
+    descripcion: Tornillo aglomerado autoperforante 6x1" cabeza trompeta, para uniones cara contra cara (15 + 15)
+    sku_proveedor: "76278"    # la URL también muestra 89659
+    marca: Fixser
+    diametro_pulg: 0.140      # ficha; ~3,56 mm (conversión)
+    largo_pulg: 1             # ficha; 25,4 mm (conversión)
+    cabeza: trompeta
+    punta: aguda              # tipo de ranura no publicado
+    material: acero pavonado
+    unidades_paquete: 100     # también en presentación de 10, 500 y 1000
+    precio_cop: 3800          # por paquete de 100 según la página ("$3.800"; también "$38,00 UNIDAD"); confirmar en tienda
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/89659/tornillo-aglomerado-autoperforante-6x1-100-und-fixser/76278/
+    nota: Dato aportado por el usuario el 2026-11-29 (revisión de diseño, hallazgo 3)
+  - codigo: CHZ-14x158
+    descripcion: Chazo de impacto ("chazo puntilla") 1/4" x 1-5/8" para concreto y mampostería maciza
+    sku_proveedor: "76314"
+    marca: Fixser
+    diametro_pulg: 0.25       # ficha "1/4 pulgadas"; ~6,35 mm (conversión)
+    largo_pulg: 1.625         # ficha "1-5/8 pulgadas"; ~41 mm (conversión)
+    material: PENDIENTE       # la ficha dice "Acero"; el nombre y la descripción dicen nylon
+    base_apta: concreto y mampostería maciza   # página: "concreto y materiales sólidos de mamposteía"; ladrillo hueco no se menciona
+    incluye_tornillo: PENDIENTE   # ficha "Tornillo para superficie mazisa"; no lo confirma
+    broca_mm: PENDIENTE
+    espesor_max_fijacion_mm: PENDIENTE
+    carga_kg: PENDIENTE       # solo "apto para todo tipo de esfuerzos estáticos"
+    unidades_paquete: 6       # también en presentación de 100
+    precio_cop: 5400          # página: "$5.400und" y "$900,00 UNIDAD" (6 x 900 = 5.400); confirmar en tienda
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/76314/chazo-concreto-impacto-nylon-1-4x1-5-8-6-und-fixser/76314/
+    nota: Aportado por el usuario el 2026-11-29 para anclar el separador SEP al muro (concreto o ladrillo)
+  # Aprobados por el usuario el 2026-11-29 (camino A: colapsible si el muro es hueco, CHZ-14x158 si es concreto o macizo)
+  - codigo: CHZ-COL-516x2              # muro hueco o macizo; tornillo: ver nota
+    descripcion: Chazo colapsible nylon 5/16" x 2" para mampostería hueca o sólida
+    sku_proveedor: "76307"             # presentación 6 und; la de 100 und es 37151
+    marca: Fixser
+    diametro_pulg: 0.3125              # ficha "5/16 pulgadas"; ~7,94 mm (conversión)
+    largo_pulg: 2                      # título "5/16X2" y ficha "5/16 pulgadas x 2 pulgadas" (pág. 100 und); ~50,8 mm (conversión); la página no lo rotula como "largo"
+    material: nylon                    # ficha "Nylon"; característica "Anclaje colapsible en poliamida"
+    base_apta: mampostería hueca o sólida   # página: "paredes de mampostería, ya sean huecas o sólidas" / "materiales huecos o sólidos de mampostería"; CONCRETO no se menciona
+    incluye_tornillo: false            # no se indica; la página sugiere complementarlo con "tornillos para madera"
+    tornillo_recomendado: PENDIENTE    # Fixser no publica diámetro ni largo; se propone TOR-MAD-10x212 (sin confirmar compatibilidad)
+    broca_mm: PENDIENTE
+    espesor_max_fijacion_mm: PENDIENTE
+    carga_kg: PENDIENTE
+    unidades_paquete: 6                # también en presentación de 100 (código 37151, $39.900, "$399,00 UNIDAD")
+    precio_cop: 5700                   # por paquete de 6 ("$950" por unidad)
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/76307/
+    fuente_2: https://www.homecenter.com.co/homecenter-co/product/76307/chazo-colapsible-nylon-bloque-hueco-5-16x2-100-und-fixser/37151/
+    nota: "La página de 100 und dice '6 Und' en la descripción (inconsistencia). Confirmar en tienda/empaque: broca, tornillo, carga y si sirve en concreto."
+  # Pegante aprobado por el usuario el 2026-11-29; lijar la melamina de las caras a pegar
+  - codigo: PEG-CARPINCOL-1KG          
+    descripcion: Pegante Carpincol para madera (PVA, cola fría), 1 kg
+    sku_proveedor: "203374"            # misma línea en 250 g (203373, $18.900) y 4 kg (60579, $79.900)
+    marca: Afix
+    tipo: cola fría PVA                # "adhesivo a base de poliacetato de vinilo (PVA)" (pág. 250 g)
+    sustrato_apto: madera, aglomerados y laminados   # página: "Sustratos tales aglomerados y laminados"; melamina NO se menciona
+    apto_melamina: PENDIENTE
+    secado_final_min: 30               # ficha "Secado final 30 min"
+    tiempo_prensado_min: PENDIENTE     # pág. 1 kg: "Tiempo de prensado corto" sin valor; la pág. 250 g dice "30 minutos" (confirmar)
+    resistencia_agua: false            # ficha "Cuenta con resistencia al agua: No"; "Antimoho: No"
+    presentacion: botella 1 kg
+    precio_cop: 25900                  # oferta "desde 11/27/2026 hasta 12/3/2026"; precio normal 32.900
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/203374/pegante-carpincol-para-madera-1-kilo/203374/
+    fuente_2: https://www.homecenter.com.co/homecenter-co/product/203373/pegante-para-madera-aplicador-x-250-gramos/203373/
+  # Aprobados por el usuario el 2026-11-29: tornillo del colapsible (muro hueco) y chazo de impacto largo (concreto/macizo)
+  - codigo: TOR-MAD-12x312             # RECOMENDADO caso A
+    descripcion: Tornillo madera avellanado irizado 12 x 3-1/2" cabeza trompeta (el título dice "12x3")
+    sku_proveedor: "09096"             # presentación 10 und; la de 100 und es 37145
+    marca: Fixser
+    diametro_pulg: 0.210               # ficha "0.210 pulgadas"; ~5,33 mm (conversión)
+    largo_pulg: 3.5                    # ficha "Largo: 3-1/2 pulgadas"; 88,9 mm (conversión). Título de la pág. 37145: "12x3" (76,2 mm). Confirmar en tienda
+    cabeza: trompeta                   # ficha "Trompeta"; queda a ras en MDP (avellanar)
+    punta: aguda                       # características "Punta Aguda, Irizado, Rosca Ordinaria"; tipo de ranura/mando no publicado
+    material: acero irizado            # ficha "Acero"; color ficha "Verde" (el título dice "Irizado")
+    unidades_paquete: 10               # ficha pág. 09096 "10 unidad(es)"
+    precio_cop: 7500                   # pág. 09096: "$7.500und" y "$750,00 UNIDAD" (10 x 750 = 7.500)
+    presentacion_2: "100 und, código 37145, $22.900 ('$229,00 UNIDAD'); la pág. dice '12x3' en el título y '12X3-1/2 10und' en las migas"
+    para_chazo: CHZ-COL-516x2
+    compatibilidad_chazo: PENDIENTE    # Fixser no publica el tornillo del colapsible 5/16"; no confirmado
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/09096/
+    fuente_2: https://www.homecenter.com.co/homecenter-co/product/09096/tornillo-madera-avellanado-irizado-12x3-100-und-fixser/37145/
+    nota: "Si el largo real es 88,9 mm: 88,9 - 15 = 73,9 mm dentro del muro, ~23 mm más allá del fondo del chazo (cálculo). Cumple el criterio (>= 70,8 mm) y la regla fischer (50,8 + 15 + 5,3 = 71,1 mm). En ladrillo hueco la punta debe quedar en la cavidad; si topa con una pared interna, no colapsa bien. Si en tienda resulta ser de 3\" (76,2 mm): 61,2 mm en muro, también cumple."
+  - codigo: CHZ-14x278                 # RECOMENDADO caso B (reemplaza a CHZ-14x158 para SEP-01)
+    descripcion: Chazo de impacto ("chazo puntilla") 1/4" x 2-7/8" para concreto y mampostería
+    sku_proveedor: "76318"             # presentación 6 und; la de 50 und es 76319
+    marca: Fixser
+    diametro_pulg: 0.25                # ficha "1/4 pulgadas"; ~6,35 mm (conversión)
+    largo_pulg: 2.875                  # ficha "Medidas: 1/4 pulgadas, 2-7/8 pulgadas"; ~73 mm (conversión); no se rotula como "largo"
+    material: PENDIENTE                # ficha "Acero"; descripción "Fabricado en nylon" (posible: camisa nylon + puntilla acero; no publicado)
+    base_apta: concreto y mampostería  # descripción; ladrillo hueco no se menciona
+    incluye_tornillo: PENDIENTE        # ficha "Tipo: Tornillo para superficie mazisa" y "chazo puntilla"; no dice que traiga tornillo-puntilla
+    tornillo_incluido: PENDIENTE       # medidas, cabeza y mando no publicados
+    broca_mm: PENDIENTE
+    profundidad_min_anclaje_mm: PENDIENTE
+    espesor_max_fijacion_mm: PENDIENTE
+    carga_kg: PENDIENTE                # solo "apto para todo tipo de esfuerzos estáticos"
+    unidades_paquete: 6                # título y ficha "Talla: 6 Unidades"
+    precio_cop: 8700                   # "$8.700und" y "$1.450,00 UNIDAD" (6 x 1.450 = 8.700)
+    presentacion_2: "50 und, código 76319, $20.900 ('$418,00 UNIDAD'); la descripción de esa pág. dice '6 Und'"
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/76318/
+    fuente_2: https://www.homecenter.com.co/homecenter-co/product/76318/chazo-concreto-impacto-nylon-1-4x2-7-8-50-und-fixser/76319/
+    nota: "Si 2-7/8\" es el largo total: 73 - 15 = 58 mm en el muro (cálculo), frente a ~26 mm con CHZ-14x158."

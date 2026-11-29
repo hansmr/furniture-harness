@@ -130,6 +130,8 @@ PARAMETROS = [
     # Niveladores (catalogos/herrajes.yaml NIV-516)
     ("diam_niv", "40", "mm", "NIV-516 diametro_base_mm"),
     ("inset_niv", "40", "mm", "PROPUESTA: centro del nivelador a 40 de los bordes del casco"),
+    ("x_niv_div", "x_div + esp + inset_niv", "mm",
+     "NIV-09/10 corridos al lado MD-A de DIV-01 (usuario 2026-11-29, revisión 2 N2): la rosca no pincha su canto"),
 ]
 
 # Representación de herrajes no publicada en catálogo: solo visual, no se usa en medidas.
@@ -329,7 +331,7 @@ def construir():
            ("x_mi + inset_niv", "y_trasera - inset_niv"), ("x_mi_fin - inset_niv", "y_trasera - inset_niv"),
            ("x_md + inset_niv", "y_casco + inset_niv"), ("x_md_fin - inset_niv", "y_casco + inset_niv"),
            ("x_md + inset_niv", "y_trasera - inset_niv"), ("x_md_fin - inset_niv", "y_trasera - inset_niv"),
-           ("x_div + esp / 2", "y_casco + inset_niv"), ("x_div + esp / 2", "y_trasera - inset_niv")]
+           ("x_niv_div", "y_casco + inset_niv"), ("x_niv_div", "y_trasera - inset_niv")]
     for k, (cx, cy) in enumerate(pos, 1):
         cilindro_z(doc, G["Herrajes"], f"NIV-{k:02d}", cx, cy, "0", "diam_niv", "altura_niveladores", "herraje",
                    "polietileno / acero (NIV-516)", catalogo="NIV-516",
@@ -413,6 +415,11 @@ def verificaciones(doc):
     chk(VALS["niv_min"] <= VALS["altura_niveladores"] and VALS["altura_niveladores"] + acunar <= VALS["niv_max"],
         f"Niveladores: {VALS['altura_niveladores']:.0f} al montar y {VALS['altura_niveladores'] + acunar:.0f} acuñado, "
         f"dentro del rango estimado {VALS['niv_min']:.0f}-{VALS['niv_max']:.0f}")
+    bd = obj(doc, "DIV-01").Shape.BoundBox
+    bajo = [f"NIV-{k:02d}" for k in range(1, 11)
+            if bd.XMin - VALS["diam_niv"] / 2 < obj(doc, f"NIV-{k:02d}").Shape.BoundBox.Center.x
+            < bd.XMax + VALS["diam_niv"] / 2]
+    chk(not bajo, "Ningún nivelador bajo DIV-01 (la rosca no pincha su canto)" + (f": {bajo}" if bajo else ""))
 
     piezas = [o for o in solidos(doc) if o.Categoria == "pieza"]
     mueble = [o for o in solidos(doc) if o.Categoria in ("pieza", "herraje")]

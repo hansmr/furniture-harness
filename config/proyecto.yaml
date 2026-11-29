@@ -15,7 +15,7 @@ freecad:
   ruta_freecadcmd: "C:\\Program Files\\FreeCAD 1.1\\bin\\freecadcmd.exe"  # nombre del ejecutable por verificar en el equipo
   workbenches: [Part, PartDesign, TechDraw, Spreadsheet]
 materiales_habilitados: [contrachapado, aglomerado_melaminico, mdf, pvc]
-herramientas_disponibles: [sierra_circular, sierra_caladora, router, taladro_percutor]   # percutor confirmado por el usuario 2026-11-29
+herramientas_disponibles: [sierra_circular, sierra_caladora, router, taladro_percutor, martillo, lija, nivel, llave_12mm, brocas_mamposteria]   # confirmado por el usuario 2026-11-29
 fabricacion: corte_por_proveedor   # el usuario puede hacer cortes menores con sus herramientas
 corte_proveedor:
   kerf_mm: 4

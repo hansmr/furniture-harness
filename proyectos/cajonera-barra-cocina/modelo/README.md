@@ -171,7 +171,8 @@ Se modeló como una envolvente de 440 × 240 × 240, con el mango hacia el costa
 ## Supuestos y pendientes
 - **Rango de regulación de `NIV-516`: ESTIMADO 15–38** (`niv_min`/`niv_max`, dato del usuario a partir de la ficha). Con
   `alto_casco` = 810 se usan 25 al montar y 30 acuñado. Hay que comprobarlo con una pieza y `TUE-516` antes de cortar.
-  - La rosca de 35 sobresale sobre PIS: bajo DIV-01 (NIV-09/10) la punta pincharía su canto (revisión 2, N2). Pendiente de decidir.
+  - La rosca de 35 sobresale sobre PIS: NIV-09/10 se corrieron al lado MD-A de DIV-01 (a 40 de su cara) para que no pinchen
+    su canto (revisión 2, N2, aprobado por el usuario 2026-11-29).
 - **Anclaje al muro (SEP-01..05, opción A):** tipo de muro sin confirmar (camino A). Carga, broca y espesor de fijación de
   `CHZ-COL-516x2` y `CHZ-14x278` sin publicar; largo real de `TOR-MAD-12x312` (3" o 3-1/2"); si el chazo de impacto trae puntilla;
   `apto_melamina` del pegante; material de la calza de 3,5; número de tornillos LAT-04 → SEP (PROPUESTA: 4) y de FON-01.

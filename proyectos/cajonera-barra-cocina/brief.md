@@ -27,8 +27,9 @@
   - El mueble la integra y esa zona queda sin uso.
 - Espacio libre del lado de la cocina, frente a los cajones: 1100 mm, de la barra a la nevera.
 - Parte trasera: queda a la vista desde la sala y debe ir terminada.
-- Retranqueo: frentes y parte trasera 10 mm por dentro del canto del granito, para que este
-  los proteja.
+- Retranqueo: frentes y parte trasera 5 mm por dentro del canto del granito. Al principio
+  eran 10 mm; el usuario lo cambió a 5 mm el 2026-11-28 para que quepan las correderas de 350 mm
+  (ver `diseno.md`).
 - Medidas exteriores máximas del mueble: PENDIENTE (se definen a partir del espacio y las holguras).
 - Carga esperada: olla a presión y alimentos en paquetes de unos 1 kg (arroz y similares),
   entre 6 y 15 kg en total. Reparto por cajón: PENDIENTE

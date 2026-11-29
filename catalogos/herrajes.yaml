@@ -59,3 +59,25 @@ items:
     precio_cop: 3750        # por paquete de 2
     proveedor: Homecenter Colombia
     fuente: https://www.homecenter.com.co/homecenter-co/product/592868/tuercaancl-mueble-5-16x107-mm-2u/592868/
+  - codigo: CAN-OLMO-22
+    descripcion: Canto flexible PVC 22 mm olmo pardo
+    sku_proveedor: "341255"
+    marca: Rehau
+    ancho_mm: 22
+    espesor_mm: 0.45
+    largo_rollo_m: 50          # ficha "Largo 50 m"; se vende por metro
+    color: olmo pardo          # comparar con el tablero en la tienda
+    pegante_preaplicado: PENDIENTE   # la ficha no lo indica
+    precio_cop_m: 300
+    stock: sin stock al 2026-11-28
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/341255/canto-flexible-22mm-x-1-metro-olmo-pardo/341255/
+  - codigo: TAP-OLMO-12
+    descripcion: Tapatornillos adhesivo olmo 12 mm
+    sku_proveedor: "300603"
+    marca: Fixser
+    diametro_mm: 12
+    unidades_paquete: PENDIENTE   # no publicado; $4.300 und vs $215 UNIDAD sugiere 20
+    precio_cop: 4300
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/300603/tapa-tornillo-adhesivo-olmo/300603/

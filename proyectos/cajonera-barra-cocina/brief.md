@@ -14,6 +14,11 @@
 - Tipo de mueble: cajonera (varios cajones).
 - Medidas del espacio disponible (dadas por el usuario):
   - Ancho: 1550 mm, del extremo izquierdo de la barra hasta la pared de la derecha.
+    **Izquierda y derecha vistas desde la sala.** Desde la cocina, la pared queda a la izquierda y
+    la pata a la derecha (aclarado por el usuario el 2026-11-29).
+  - Margen junto a la pared: 80 mm de la pared al borde de los cajones, en todas las filas.
+    Arriba está la manija del horno y abajo la de un gabinete de la cocina; los 80 mm ya incluyen
+    ~10 mm de holgura (usuario, 2026-11-29).
   - Alto: 840 mm, del piso a la cara inferior del granito. El soporte metálico de la barra
     está a la misma altura que esa cara, así que no resta altura.
   - Fondo: 400 mm, el fondo total de la barra visto desde arriba (de canto a canto).

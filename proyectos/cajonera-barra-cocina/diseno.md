@@ -1,8 +1,10 @@
 # Propuesta de diseño: Cajonera bajo barra (`cajonera-barra-cocina`)
 
 > Estado: APROBADO por el usuario el 2026-11-28. Decisiones del usuario del 2026-11-28 en la sección 7.
+> **Rev. B APROBADA por el usuario el 2026-11-29:** orientación corregida y margen de 80 mm a la pared (§7, puntos 7 y 8).
 > Fuentes: `brief.md` aprobado, `config/proyecto.yaml`, `catalogos/`.
-> Unidades: mm. Ejes: X = ancho, desde el extremo izquierdo de la barra hacia la pared;
+> Unidades: mm. Ejes: X = ancho, de izquierda a derecha visto desde la cocina: pared en X = 0,
+> extremo libre de la barra en X = 1550. (En el brief, "izquierdo"/"derecha" están vistos desde la sala.)
 > Y = fondo, desde el canto del granito del lado de la cocina; Z = alto, desde el piso.
 > Z de los frentes con el casco apoyado a ~25 mm del piso (niveladores; rango por medir).
 
@@ -12,22 +14,28 @@ tapas de relleno al frente y atrás, y una vez instalados funcionan como un solo
 
 - La pata va de piso a granito y no se puede quitar. Por eso un mueble de una sola pieza no se
   puede colocar: tendría que pasar "alrededor" de la pata.
-- **Módulo izquierdo (MI):** de X = s a X = 310. Tiene una columna de cajones angostos.
-- **Zona de la pata:** de X = 310 a 410. Queda sin uso y se tapa con `REL-01` (lado cocina) y
-  `REL-02` (lado sala). Hay 10 mm de holgura a cada lado del Ø80 de la pata.
-- **Módulo derecho (MD):** de X = 410 a 1540. Tiene dos columnas de cajones separadas por un
-  divisor central. Quedan 10 mm de holgura a la pared, porque los muros no suelen estar a plomo.
+- Los nombres MI y MD vienen del brief (vistos desde la sala). **Desde la cocina, MD queda a la
+  izquierda, junto a la pared, y MI a la derecha, en el extremo libre.**
+- **Módulo MD:** de X = 78,5 a 1140. Tiene dos columnas de cajones separadas por un divisor:
+  - MD-B, junto a la pared: vano de 474.
+  - MD-A, junto a la pata: vano de 542,5, para la olla.
+  - El frente de MD-B empieza a 80 mm de la pared, para librar la manija del horno (arriba) y
+    la de un gabinete (abajo). Ese hueco se tapa con `REL-03` (74 × 810), en el plano de los frentes.
+- **Zona de la pata:** de X = 1140 a 1240 (pata de 1150 a 1230). Queda sin uso y se tapa con
+  `REL-01` (lado cocina) y la trasera única `FON-01` (lado sala). Hay 10 mm de holgura a cada lado del Ø80 de la pata.
+- **Módulo MI:** de X = 1240 a 1545 (s = 5 al extremo libre). Tiene una columna de cajones angostos.
 
 ```
- Vista desde la cocina (frentes)                              pared
- ┌──────┐┌─┐┌────────────────────┬────────────────────┐          │
- │ MI-1 ││ ││       MD-A1        │       MD-B1        │  fila 1  │  olla a presión / diario
- ├──────┤│R│├────────────────────┼────────────────────┤          │
- │ MI-2 ││E││       MD-A2        │       MD-B2        │  fila 2  │  ollas medianas / alimentos
- ├──────┤│L│├────────────────────┼────────────────────┤          │
- │ MI-3 ││ ││       MD-A3        │       MD-B3        │  fila 3  │  liviano / poco uso
- └──────┘└─┘└────────────────────┴────────────────────┘          │
-   ▲ ▲      ▲ ▲          ▲            ▲         ▲ ▲   niveladores NIV-516
+ Vista desde la cocina (frentes)
+ pared
+   │  80  ┌─────────────────┬────────────────────┐┌─┐┌──────┐
+   │ hueco│  FRE-01 (MD-B1) │  FRE-04 (MD-A1)    ││ ││FRE-07│  fila 1  olla a presión (CAJ-04) / diario
+   │ libre├─────────────────┼────────────────────┤│R│├──────┤
+   │      │  FRE-02 (MD-B2) │  FRE-05 (MD-A2)    ││E││FRE-08│  fila 2  ollas medianas / alimentos
+   │      ├─────────────────┼────────────────────┤│L│├──────┤
+   │      │  FRE-03 (MD-B3) │  FRE-06 (MD-A3)    ││ ││FRE-09│  fila 3  liviano / poco uso
+   │      └─────────────────┴────────────────────┘└─┘└──────┘
+                                                   pata
 ```
 
 ## 2. Decisión clave: fondo disponible y largo de corredera
@@ -45,8 +53,8 @@ El usuario eligió la opción A: unos 50 mm más de fondo por cajón (≈ +17 % 
 el granito sobresaliendo 5 mm. El brief quedó actualizado.
 
 ## 3. Ergonomía (usuaria de 156 cm, problema de cadera)
-Alturas de frente propuestas (parámetros, con casco de 810 y juntas de 3 mm). Los cajones del MD
-tienen unos 485 de ancho interior × 320 de fondo interior.
+Alturas de frente propuestas (parámetros, con casco de 810 y juntas de 3 mm). Fondo interior de
+todos los cajones: 320. Ancho interior: MD-A 485,5; MD-B 417 (rev. B); MI 218.
 
 | Fila | Frente | Z aprox. | Alto interior cajón | Contenido |
 |---|---|---|---|---|
@@ -55,7 +63,7 @@ tienen unos 485 de ancho interior × 320 de fondo interior.
 | 3 (abajo) | 243 | 25–268 | ~195 | solo cosas livianas y de poco uso |
 
 - **La olla a presión va en la fila de arriba.** Mide unos 240 de alto y 440 con el mango.
-  - Entra en el cajón del MD con el mango hacia el costado: 440 < 485.
+  - Entra en el cajón MD-A (CAJ-04) con el mango hacia el costado: 440 < 485,5. En MD-B (417) no cabe.
   - Así se saca a la altura de la cintura, sin agacharse ni cargar peso desde abajo. Va en la
     línea del brief: "los cajones superiores son los más importantes".
   - No cabe en el MI (unos 218 de ancho interior). Ese módulo queda para paquetes y utensilios.
@@ -68,10 +76,11 @@ tienen unos 485 de ancho interior × 320 de fondo interior.
    superior (`TEC`) quede apretada contra la cara inferior del granito. Así el mueble queda
    trabado entre el piso y la barra y no puede inclinarse hacia adelante. Para esto se usa la
    holgura de ~10 mm prevista en el brief.
-2. **Módulos unidos.** `REL-01`/`REL-02` atornillados a ambos módulos los convierten en una sola
-   pieza de 1530 mm. La pata de acero queda encerrada entre los dos y limita además cualquier
+2. **Módulos unidos.** `REL-01` y la trasera única `FON-01` atornillados a ambos módulos los convierten en una sola
+   pieza de 1466,5 mm. La pata de acero queda encerrada entre los dos y limita además cualquier
    desplazamiento lateral.
-3. **Respaldo (opcional):** atornillar el costado derecho del MD al muro. El brief lo deja
+3. **Respaldo (opcional):** fijar al muro el costado del MD junto a la pared (`LAT-04`). Con la
+   rev. B queda a 78,5 mm del muro, así que haría falta un separador. El brief lo deja
    aprobado como alternativa. Los tacos y tornillos de muro aún no están en catálogo.
 
 La verificación numérica del vuelco (cajones abiertos con carga) se hace en `/revision-diseno`
@@ -91,18 +100,18 @@ Medidas nominales. Las cotas finales se leerán del modelo.
 
 | Código | Pieza | Cant. | Medida (mm) | Unión |
 |---|---|---|---|---|
-| LAT-01..02 | Costados MI | 2 | 810 × 373 | `TOR-AGL-7x158` a TEC/PIS/FON |
-| LAT-03..04 | Costados MD | 2 | 810 × 373 | ídem |
+| LAT-01..02 | Costados MI | 2 | 810 × 358 | `TOR-AGL-7x158` a TEC/PIS/FON |
+| LAT-03..04 | Costados MD | 2 | 810 × 358 | ídem |
 | TEC-01 | Techo MI | 1 | 275 × 358 | entre costados |
-| TEC-02 | Techo MD | 1 | 1100 × 358 | entre costados |
+| TEC-02 | Techo MD | 1 | 1031,5 × 358 | entre costados |
 | PIS-01 | Piso MI | 1 | 275 × 358 | entre costados; lleva tuercas `TUE-516` |
-| PIS-02 | Piso MD | 1 | 1100 × 358 | ídem |
+| PIS-02 | Piso MD | 1 | 1031,5 × 358 | ídem |
 | DIV-01 | Divisor central MD | 1 | 780 × 358 | entre TEC-02 y PIS-02 |
-| FON-01 | Trasera MI (a la vista) | 1 | 275 × 810 | embutida entre costados |
-| FON-02 | Trasera MD (a la vista) | 1 | 1100 × 810 | embutida entre costados |
-| REL-01..02 | Tapas de la zona de la pata | 2 | ~130 × 810 | a costados de MI y MD con tacos de retazo |
-| FRE-01..09 | Frentes de cajón | 9 | MI ≈ 302 ancho; MD ≈ 562 ancho; alto 318 / 243 / 243 | tornillo desde el cajón |
-| CAJ-01..09 | Cajones: 2 costados + delantera + trasera + fondo, 15 mm | 9 | largo 350; ancho = vano − 27 (MI ≈ 248, MD ≈ 515); alto por fila | `TOR-AGL-7x158` |
+| FON-01 | Trasera única a la vista (MD + pata + MI + hueco a la pared) | 1 | 1542 × 810 | sobrepuesta a los cantos traseros, al final del montaje |
+| REL-01 | Tapa de la zona de la pata (lado cocina) | 1 | 97 × 810 | a LAT-03 y LAT-02 con los tacos TAC-01/02 |
+| REL-03 | Tapa del hueco junto a la pared (lado cocina) | 1 | 74 × 810 | a `LAT-04` con el taco `TAC-03` |
+| FRE-01..09 | Frentes de cajón (01–03 MD-B, 04–06 MD-A, 07–09 MI, de izq. a der. desde la cocina) | 9 | MD-B 493,5; MD-A 562; MI 302 de ancho; alto 318 / 243 / 243 | tornillo desde el cajón |
+| CAJ-01..09 | Cajones: 2 costados + delantera + trasera + fondo, 15 mm | 9 | largo 350; ancho = vano − 27 (MD-B 447, MD-A 515,5, MI 248); alto por fila | `TOR-AGL-7x158` |
 
 Herrajes:
 - 9 pares de `COR-350-CL`
@@ -120,16 +129,31 @@ Herrajes:
    diámetro × 240 de alto. Por confirmar. El usuario mencionó antes la ref. L27630 (LPC), un
    modelo distinto.
 3. Antivuelco: acuñado contra el granito y los dos módulos unidos.
-4. Zona de la pata: tapada con `REL-01`/`REL-02`.
+4. Zona de la pata: tapada con `REL-01` y, desde la rev. B, con la trasera única `FON-01`.
 5. Canto: `CAN-OLMO-22` (Rehau 341255), aprobado.
 6. Tapatornillos: `TAP-OLMO-12` (Fixser 300603), aprobado.
+
+### Rev. B (2026-11-29)
+7. **Orientación.** Parado en la cocina, la pata queda a la derecha y la pared a la izquierda
+   (confirmado por el usuario). El esquema anterior estaba en espejo. Se renumeraron los frentes y
+   cajones de izquierda a derecha desde la cocina. La olla sigue en CAJ-04 (MD-A, fila 1).
+8. **Margen de 80 mm a la pared** (usuario), de la pared al borde del frente más cercano, en todas
+   las filas: arriba hay una manija de horno y abajo una manija de gabinete. Ya incluye ~10 mm de
+   holgura. Se absorbe angostando solo MD-B (aprobado por el usuario); MD-A y MI no cambian.
+   El hueco se tapa con `REL-03` para que quede estético (usuario).
+9. **Trasera única `FON-01`** (propuesta del usuario): reemplaza a FON-01/FON-02 y REL-02, y llega
+   hasta la pared para que no se vea el hueco desde la sala. Va sobrepuesta: los costados bajan a 358.
+10. **Modelo aprobado** (2026-11-29), con estos ajustes de modelado: `REL-01` de 97 de ancho, 5 mm de
+    holgura al granito (se cierra al acuñar) y manijas que sobresalen ~32 mm del canto del granito.
 
 ## Supuestos y pendientes
 - Rango de regulación de `NIV-516`: no publicado. El alto H = 810 es provisional y se mide antes
   de cortar.
-- Retranqueo del extremo izquierdo: lo tomo igual a s (5 mm), por coherencia con el frente y el
+- Retranqueo del extremo libre de la barra: lo tomo igual a s (5 mm), por coherencia con el frente y el
   fondo. Por confirmar.
-- Holguras de 10 mm a la pata y a la pared: valores de diseño propuestos, ajustables.
+- Holguras de 10 mm a la pata: valores de diseño propuestos, ajustables.
+- `REL-03`: falta confirmar que las manijas del horno y del gabinete quedan por delante del canto del
+  granito, para que no choquen con la tapa. Desde la sala lo tapa la trasera única FON-01 (pedido del usuario). Interpretación de la foto IMG_3720: las manijas quedan del lado cocina, por delante del canto de la barra.
 - `CAN-OLMO-22`: sin stock al 2026-11-28. La ficha no dice si trae pegante (si no, falta
   registrar el pegamento). Comparar el tono con el tablero en la tienda.
 - `TAP-OLMO-12`: unidades por paquete no publicadas.

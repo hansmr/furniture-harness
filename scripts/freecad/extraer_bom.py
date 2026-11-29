@@ -10,7 +10,9 @@ with open(ruta_csv, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["codigo", "material", "largo", "ancho", "grosor", "volumen"])
     for o in doc.Objects:
-        if not hasattr(o, "Shape") or o.Shape.Volume <= 0:
+        # Solo sólidos reales (en FreeCAD 1.1 los grupos tienen Shape compuesto); EnBOM=False excluye
+        # herrajes y geometría de referencia.
+        if not o.isDerivedFrom("Part::Feature") or o.Shape.Volume <= 0 or not getattr(o, "EnBOM", True):
             continue
         bb = o.Shape.BoundBox
         l, a, g = sorted([bb.XLength, bb.YLength, bb.ZLength], reverse=True)

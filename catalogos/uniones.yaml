@@ -1,9 +1,17 @@
 # Catálogo: uniones
 # Solo datos verificados con proveedor o ficha técnica. Cada entrada lleva 'fuente'.
-# Ejemplo de forma (NO son datos reales):
-# - codigo: XXX
-#   descripcion: ...
-#   dimensiones: {...}
-#   proveedor: ...
-#   fuente: URL o "medido por usuario"
-items: []
+# Datos tomados el 2026-11-28 y aprobados por el usuario. Precio puede cambiar.
+items:
+  - codigo: TOR-AGL-7x158
+    descripcion: Tornillo aglomerado autoperforante 7x1-5/8" cabeza trompeta (reemplaza confirmat)
+    sku_proveedor: "86570"
+    marca: Fixser
+    diametro_pulg: 0.150
+    largo_pulg: 1.625         # ~41 mm (conversión)
+    cabeza: trompeta
+    punta: aguda
+    material: acero pavonado
+    unidades_paquete: 10      # también en presentación de 100 y 400
+    precio_cop: 4200          # por paquete de 10
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/86570/

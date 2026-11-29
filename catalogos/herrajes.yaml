@@ -1,9 +1,61 @@
 # Catálogo: herrajes
 # Solo datos verificados con proveedor o ficha técnica. Cada entrada lleva 'fuente'.
-# Ejemplo de forma (NO son datos reales):
-# - codigo: XXX
-#   descripcion: ...
-#   dimensiones: {...}
-#   proveedor: ...
-#   fuente: URL o "medido por usuario"
-items: []
+# Datos tomados el 2026-11-28 y aprobados por el usuario. Precio puede cambiar.
+items:
+  - codigo: COR-350-CL
+    descripcion: Riel extensión total cierre lento 45x350 mm 30 kg (par)
+    sku_proveedor: "468703"
+    marca: Bonuit
+    largo_mm: 350
+    extension: total
+    cierre: lento
+    material: acero zincado
+    carga_kg: 30          # la ficha no indica si es por par o por riel
+    ciclos: 25000
+    descuento_vano_total_mm: 27   # 13.5 mm por lado (ficha: "27 MM EN TOTAL")
+    alto_riel_mm: 45      # del nombre del producto "45X350mm"
+    contenido: 1 par + 12 tornillos
+    precio_cop: 45900     # por par
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/468703/riel-extension-total-cierre-lento-45x350mm-30-kg/468703/
+  - codigo: MAN-192
+    descripcion: Manija acero 201 cilíndrica hueca cc 192 mm
+    sku_proveedor: "468825"
+    marca: Mobile
+    distancia_entre_tornillos_mm: 192
+    largo_total_mm: PENDIENTE   # la línea no publica el largo total
+    material: acero 201, acabado mate   # según ficha de la misma línea (468834)
+    contenido: 1 manija + 2 tornillos   # según ficha de la misma línea (468834)
+    precio_cop: 8900
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/468825/manija-acero-201-cilindrica-hueca-cc-192-mm/468825/
+  - codigo: NIV-516
+    descripcion: Nivelador tornillo 5/16" x 35 mm con base plástica (x4)
+    sku_proveedor: "80780"
+    marca: Industrias Plasticas GR
+    rosca: 5/16"            # ficha: "5/16 de pulgada o 8 mm"
+    altura_tornillo_mm: 35  # ficha: "Altura tornillo 35 mm" (la tabla dice "Alto 5 cm": contradicción de la ficha)
+    diametro_base_mm: 40
+    material_base: polietileno
+    llave_mm: 12
+    carga_max_kg: 200
+    rango_regulacion_mm: PENDIENTE   # no publicado; medir con la tuerca TUE-516 montada
+    incluye_tuerca: no
+    unidades_paquete: 4
+    precio_cop: 10900       # por paquete de 4
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/80780/nivelador-5-16x35mm-4und-industrias-plasticas-gr/80780/
+  - codigo: TUE-516
+    descripcion: Tuerca de anclaje para mueble 5/16" con 4 puntas (x2), para niveladores
+    sku_proveedor: "592868"
+    marca: Fixser
+    medida: 5/16"
+    dato_titulo: "10.7 mm"  # el título lo menciona sin decir a qué corresponde
+    material: acero zincado brillante
+    sujecion: 4 puntas en la cara inferior
+    diametro_brida_mm: PENDIENTE
+    broca_mm: PENDIENTE
+    unidades_paquete: 2
+    precio_cop: 3750        # por paquete de 2
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/592868/tuercaancl-mueble-5-16x107-mm-2u/592868/

@@ -33,7 +33,7 @@ items:
     resistencia_humedad: RH
     peso_kg: 47
     precio_cop: 219900   # promoción válida 2026-10-28 a 2026-12-03; normal 249900
-    caras_melamina: PENDIENTE
+    caras_melamina: 2   # confirmado por el usuario 2026-11-28
     proveedor: Homecenter Colombia
     fuente: https://www.homecenter.com.co/homecenter-co/product/254615/
   - codigo: MDF-RH-12

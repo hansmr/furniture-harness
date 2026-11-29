@@ -1,6 +1,6 @@
 # Lista de materiales y despiece: Organizador de lavadora
 
-Generado 2026-11-23 desde `modelo/geometria.py`. Rev. B.
+Generado 2026-11-29 desde `modelo/geometria.py`. Rev. C.
 
 ## Materiales
 
@@ -14,6 +14,7 @@ Generado 2026-11-23 desde `modelo/geometria.py`. Rev. B.
 | TOR-1 | Tornillo madera 1-3/4" (44,5 mm) + arandela, tubo a listón; recorrido disponible 51.4 mm (entra ~11 mm en el listón) | 8 | und | PENDIENTE |  |
 | TOR-2 | Tornillo madera 1-1/4" (31,8 mm) estante a listón; recorrido disponible 33.0 mm | 8 | und | PENDIENTE |  |
 | TOR-3 | Tornillo madera 2" (50,8 mm) panel/diagonal a paral; atraviesa 48.4 mm y la punta asoma ~2.4 mm | 8 | und | PENDIENTE |  |
+| TOR-4 | Tornillo madera 1-1/4" (31,8 mm) estante a lateral, desde abajo; entra ~17 mm en el canto del lateral (hacer hueco guía) | 12 | und | PENDIENTE |  |
 | ESC-1 | Escuadra metálica antivuelco paral trasero a pared, con tornillos y chazos para el muro | 2 | und | PENDIENTE |  |
 | ARA-1 | Arandela para TOR-1 | 8 | und | PENDIENTE |  |
 | SOL-PVC-946 | Soldadura PVC Soldaya 1/4 gal (946 cc), Soldacol; rinde ~215 uniones de 1" | 1 | tarro | 53.900 | 53.900 |
@@ -52,6 +53,10 @@ Optimización en barras de 6000 mm con 4 mm por corte:
 |---|---|---|---|---|
 | EST-01 | 800 | 649 | 15 | muescas |
 | EST-02 | 800 | 665 | 15 |  |
+| LAT-01 | 552 | 100 | 15 |  |
+| LAT-02 | 552 | 100 | 15 |  |
+| LAT-03 | 665 | 100 | 15 |  |
+| LAT-04 | 665 | 100 | 15 |  |
 | PAN-01 | 800 | 490 | 15 |  |
 | LIS-01 | 646 | 30 | 18 |  |
 | LIS-02 | 646 | 30 | 18 |  |
@@ -68,3 +73,4 @@ Muescas EST-01: 59 x 59 mm en las esquinas delanteras y 59 x 38 mm en las traser
 - Campana del codo 1" supuesta igual a la tee (22 mm); brazo del codo tomado del menor medido. Armar en seco y recortar.
 - Kerf de 4 mm aplicado también al corte de tubo (valor de la config para el proveedor).
 - El triplex ya lo tiene el usuario: costo 0 en el total.
+- Laterales LAT-01 a LAT-04 de 100 mm (rango pedido 80-100 mm); 3 tornillos TOR-4 por lateral: propuesta.

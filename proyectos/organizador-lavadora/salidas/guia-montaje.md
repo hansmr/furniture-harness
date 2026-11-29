@@ -1,6 +1,6 @@
 # Guía de montaje e instalación: Organizador de lavadora
 
-Rev. B, 2026-11-23. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
+Rev. C, 2026-11-29. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## Antes de empezar
 
@@ -19,6 +19,7 @@ Rev. B, 2026-11-23. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 - Corta EST-01 (800 x 649), EST-02 (800 x 665) y PAN-01 (800 x 490) del triplex de 15 mm.
 - En EST-01 corta con la caladora las muescas: 59 x 59 mm en las esquinas delanteras y 59 x 38 mm en las traseras (ver plano hoja 2).
 - Corta los 4 listones (LIS-01 a LIS-04) según el plano hoja 2.
+- Corta los 4 laterales: LAT-01 y LAT-02 de 552 x 100 mm (estante 1) y LAT-03 y LAT-04 de 665 x 100 mm (estante 2).
 - Lija, aplica sellador y luego barniz a todas las piezas de madera ANTES de armar (zona húmeda). Deja secar según el fabricante.
 
 ## 3. Armado en seco de la estructura
@@ -32,6 +33,7 @@ Rev. B, 2026-11-23. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 ## 4. Soldar las uniones
 
 - Desarma unión por unión, aplica soldadura PVC en el tubo y en la campana, y encaja girando un cuarto de vuelta.
+- Suelda ahora solo la parte de abajo: base, parales inferiores, tees y largueros del estante 1. Retira los parales superiores, los codos de arriba y sus largueros; se montan después de poner EST-01 (con sus laterales no pasa por el marco de arriba).
 - Vuelve a medir diagonales mientras la soldadura está fresca. Deja curar según el fabricante antes de cargar.
 
 ## 5. Listones sobre los largueros
@@ -41,8 +43,14 @@ Rev. B, 2026-11-23. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## 6. Estante 1
 
-- Baja EST-01 desde arriba: las muescas rodean los parales y el estante queda sobre las tees y los listones.
+- En la mesa, pon LAT-01 y LAT-02 de canto sobre los bordes izquierdo y derecho de EST-01, entre las muescas, al ras del borde. Atorníllalos desde abajo con 3 tornillos TOR-4 cada uno (extremos y centro), con hueco guía en el canto.
+- Baja EST-01 sobre las tees y los listones: las muescas rodean los parales.
 - Atornilla desde arriba al listón: 2 tornillos TOR-2 (1-1/4") por listón.
+
+## 6b. Marco de arriba
+
+- Mete los parales superiores en las tees, pon los codos de arriba y sus largueros (con sus listones), y suelda esas uniones.
+- Vuelve a medir las diagonales antes de que seque.
 
 ## 7. Panel trasero
 
@@ -57,6 +65,7 @@ Rev. B, 2026-11-23. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## 8. Estante 2
 
+- En la mesa, atornilla LAT-03 y LAT-04 de canto sobre los bordes izquierdo y derecho de EST-02, de frente a fondo, con 3 tornillos TOR-4 cada uno desde abajo.
 - Pon EST-02 encima de los codos y listones de arriba, tapando el borde superior del panel.
 - Atornilla desde arriba al listón: 2 tornillos TOR-2 por listón.
 
@@ -75,5 +84,6 @@ Rev. B, 2026-11-23. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 - Campana del codo 1" supuesta en 22 mm (igual a la tee).
 - Material del listón de 18 mm, modelo exacto de tornillos, arandelas y soldadura: PENDIENTE.
 - Posición de tornillos (1/4 y 3/4 del listón) es una propuesta, no está modelada.
+- Laterales de 100 mm (rango pedido 80-100 mm) y 3 tornillos por lateral: propuesta. El tornillo al canto de triplex de 15 mm aguanta empujones leves, no para colgar peso.
 - Carga recomendada de 15-20 kg por estante: estimación a mano con módulo típico de PVC (no del fabricante); confirmar con la prueba de carga.
 - Modelo de escuadra, tornillos y chazos: PENDIENTE (depende del tipo de muro).

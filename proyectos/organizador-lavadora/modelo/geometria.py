@@ -39,6 +39,9 @@ HOLGURA_ENVASE = 20
 DIAGONAL = dict(ancho=60, espesor=TRIPLEX, z_bajo=110, z_alto_margen=70)  # tira de triplex 15 mm por fuera de cada costado
 TORNILLOS_DIAGONAL = 2           # uno en cada paral, atravesando el tubo
 ESCUADRAS_PARED = 2              # antivuelco: confirmado por el usuario 2026-11-22
+# Laterales de estante (usuario 2026-11-28: "8-10 cm" para que no se caigan los envases de lado)
+ALTO_LATERAL = 100               # dentro del rango pedido (80-100); se toma el máximo
+TORNILLOS_LATERAL = 3            # PROPUESTA: desde abajo, a través del estante al canto del lateral (extremos y centro)
 Z_PISO = TEE["de"] / 2   # eje de los codos del piso
 HOLGURA_MANO = 100       # sobre la tapa abierta
 
@@ -109,6 +112,19 @@ def piezas():
             largo = 2 * (CX - brazo) - 2 * HOLGURA_PARAL   # entre las bocas de tees (est. 1) o codos (est. 2)
             p.append(dict(codigo=f"LIS-{l:02d}", tipo="liston", origen=(-largo/2, sy*CY - LISTON["ancho"]/2, z + r_run - LISTON["alto"]),
                           dims=(largo, LISTON["ancho"], LISTON["alto"]), perforaciones=[])); l += 1
+    # Laterales: tira de triplex de canto sobre los bordes izquierdo y derecho de cada estante, por dentro.
+    # En el estante 1 van entre las muescas (no pisan el paral); en el estante 2 cubren todo el fondo.
+    n = 1
+    for i, z in enumerate((Z_EST1, Z_EST2), 1):
+        y_fr, y_fo = y_estante(i)
+        if VARIANTE_ESTANTE == "muescas" and i == 1:
+            _, mf, mb = muesca()
+            y_fr, y_fo = y_fr + mf, y_fo - mb
+        for sx in (-1, 1):
+            x_ext = sx * lx / 2
+            x0 = x_ext if sx < 0 else x_ext - TRIPLEX
+            p.append(dict(codigo=f"LAT-{n:02d}", tipo="tablero", origen=(x0, y_fr, z + r_run + TRIPLEX),
+                          dims=(TRIPLEX, y_fo - y_fr, ALTO_LATERAL), perforaciones=[], estante=i)); n += 1
     y0 = y_panel()
     pan_x = 2 * (CX + MARGEN_ESTANTE)
     p.append(dict(codigo="PAN-01", tipo="tablero", origen=(-pan_x/2, y0, Z_EST1), dims=(pan_x, TRIPLEX, Z_EST2 - Z_EST1 + r_run), perforaciones=[]))
@@ -155,6 +171,8 @@ def herrajes():
              cantidad=n_lis * TORNILLOS_ESTANTE_POR_LISTON, modelo="PENDIENTE"),
         dict(codigo="TOR-3", descripcion=f'Tornillo madera 2" (50,8 mm) panel/diagonal a paral; atraviesa {pan_tubo:.1f} mm y la punta asoma ~{50.8 - pan_tubo:.1f} mm',
              cantidad=TORNILLOS_PANEL + 2 * TORNILLOS_DIAGONAL, modelo="PENDIENTE"),
+        dict(codigo="TOR-4", descripcion=f'Tornillo madera 1-1/4" (31,8 mm) estante a lateral, desde abajo; entra ~{31.8 - TRIPLEX:.0f} mm en el canto del lateral (hacer hueco guía)',
+             cantidad=sum(1 for p in piezas() if p["codigo"].startswith("LAT")) * TORNILLOS_LATERAL, modelo="PENDIENTE"),
         dict(codigo="ESC-1", descripcion="Escuadra metálica antivuelco paral trasero a pared, con tornillos y chazos para el muro",
              cantidad=ESCUADRAS_PARED, modelo="PENDIENTE: modelo según tipo de muro"),
     ]
@@ -204,7 +222,11 @@ def verificaciones():
     libre1 = (Z_EST2 - r_run) - top_est1
     r.append((libre1 >= ENVASE_MAX + HOLGURA_ENVASE, f"Altura libre estante 1 {libre1:.0f} >= envase {ENVASE_MAX} + {HOLGURA_ENVASE}"))
     top_est2 = Z_EST2 + r_run + TRIPLEX
-    tope = top_est2
+    tope = top_est2 + ALTO_LATERAL
+    lat1 = top_est1 + ALTO_LATERAL
+    r.append((lat1 < Z_EST2 - r_run - LISTON["alto"], f"Lateral estante 1 termina a {lat1:.0f}, por debajo de los listones del estante 2 ({Z_EST2 - r_run - LISTON['alto']:.0f})"))
+    libre_lat = lx - 2 * TRIPLEX
+    r.append((True, f"Ancho útil entre laterales: {libre_lat:.0f} mm; laterales de {ALTO_LATERAL} mm (INFORMATIVO)"))
     r.append((tope < ESPACIO["alto"], f"Altura total {tope:.0f} < techo {ESPACIO['alto']}"))
     r.append((True, f"Altura libre sobre estante 2 hasta el techo: {ESPACIO['alto'] - top_est2:.0f} mm (INFORMATIVO)"))
     return r

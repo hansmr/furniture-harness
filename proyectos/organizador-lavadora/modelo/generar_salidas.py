@@ -28,7 +28,7 @@ SAL = os.path.join(AQUI, "..", "salidas")
 os.makedirs(SAL, exist_ok=True)
 HOY = datetime.date.today().isoformat()
 PROYECTO = "Organizador de lavadora"
-REV = "B"
+REV = "C"
 KERF_TUBO = 4          # mm, mismo valor que config (kerf proveedor); conservador para corte manual
 LARGO_TUBO = 6000      # PVC-T-1, catálogo
 PRECIO_TUBO = 38900    # PVC-T-1, catálogo (Homecenter, 2026-11-22)
@@ -166,7 +166,8 @@ def generar_bom():
            "- Precio de tee 1\", listón (material), tornillos, arandelas, escuadras y acabado: PENDIENTE.",
            f"- Campana del codo 1\" supuesta igual a la tee ({g.CAMPANA_CODO} mm); brazo del codo tomado del menor medido. Armar en seco y recortar.",
            f"- Kerf de {KERF_TUBO} mm aplicado también al corte de tubo (valor de la config para el proveedor).",
-           "- El triplex ya lo tiene el usuario: costo 0 en el total."]
+           "- El triplex ya lo tiene el usuario: costo 0 en el total.",
+           f"- Laterales LAT-01 a LAT-04 de {g.ALTO_LATERAL} mm (rango pedido 80-100 mm); {g.TORNILLOS_LATERAL} tornillos TOR-4 por lateral: propuesta."]
     with open(os.path.join(SAL, "despiece.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(md) + "\n")
     return filas, barras, madera, total_conocido
@@ -306,7 +307,7 @@ def generar_planos():
     xmin = -W / 2
     y_fr, _ = g.y_estante(1)
     y_back = g.y_panel() + g.TRIPLEX
-    alto = g.Z_EST2 + R_RUN + g.TRIPLEX
+    alto = g.Z_EST2 + R_RUN + g.TRIPLEX + g.ALTO_LATERAL
     with PdfPages(os.path.join(SAL, "planos.pdf")) as pdf:
         # Hoja 1: conjunto
         esc = 1 / 15
@@ -383,6 +384,17 @@ def generar_planos():
         ax.text(dx, dy + 12, "DIA-01 / DIA-02  Diagonal lateral (2 und, triplex 15)", fontsize=8, weight="bold")
         ax.text(dx, dy - 8, f"Largo total {Ld:.0f} x ancho {A_d} mm. Extremos a plomo: {90 - ang:.1f}° respecto al largo "
                 f"(desfase {off:.0f} mm).", fontsize=6.5)
+        # Laterales
+        lx0, ly0 = 40, 35
+        ax.text(lx0, ly0 + 22, f"LAT-01 a LAT-04  Laterales de estante (4 und, triplex 15, alto {g.ALTO_LATERAL})", fontsize=8, weight="bold")
+        for k, c in enumerate(("LAT-01", "LAT-03")):
+            d = est[c]["dims"]; xx = lx0 + k * 72
+            ax.add_patch(Rectangle((xx, ly0), d[1] * e5, d[2] * e5, fc=COLORES["tablero"], ec="k", lw=0.4))
+            cota(ax, (xx, ly0), (xx + d[1] * e5, ly0), -5, f"{d[1]:.0f}")
+            cota(ax, (xx + d[1] * e5, ly0), (xx + d[1] * e5, ly0 + d[2] * e5), 4, f"{d[2]:.0f}", vertical=True)
+            ax.text(xx, ly0 + d[2] * e5 + 3, ("LAT-01/02 (estante 1)" if k == 0 else "LAT-03/04 (estante 2)"), fontsize=6.5)
+        ax.text(lx0, ly0 - 12, f"Van de canto sobre el borde izq./der. del estante, por dentro, fijos desde abajo con {g.TORNILLOS_LATERAL} tornillos TOR-4 c/u.",
+                fontsize=6.2)
         pdf.savefig(fig); plt.close(fig)
 
         # Hoja 3: tubos
@@ -447,6 +459,8 @@ def desplazamiento(p):
         return {g.Z_PISO: 0, g.Z_EST1: 250, g.Z_EST2: 600}[z]
     if p["tipo"] == "liston":
         return 330 if p["origen"][2] < g.Z_EST2 else 680
+    if p["codigo"].startswith("LAT"):
+        return 480 if p["estante"] == 1 else 840
     if p["codigo"] == "EST-01":
         return 420
     if p["codigo"] == "EST-02":
@@ -490,12 +504,12 @@ def generar_explotado():
             etiquetas.append((o + np.array(p["dims"]) * [0.5, 0.5, 1], p["codigo"]))
     # globos a la izquierda (piezas de estructura) o a la derecha (madera), con línea guía
     for pos, txt in etiquetas:
-        lado = 1 if txt[:3] in ("EST", "PAN", "LIS", "DIA") else -1
+        lado = 1 if txt[:3] in ("EST", "PAN", "LIS", "DIA", "LAT") else -1
         tx = np.array([lado * 750, pos[1], pos[2]])
         ax.plot([pos[0], tx[0]], [pos[1], tx[1]], [pos[2], tx[2]], color="#b71c1c", lw=0.4)
         ax.text(*tx, txt, fontsize=8, color="#b71c1c", ha="left" if lado > 0 else "right", va="center",
                 bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#b71c1c", lw=0.5))
-    ax.set_xlim(-800, 800); ax.set_ylim(-500, 800); ax.set_zlim(0, 2700); ax.set_box_aspect((1600, 1300, 2700))
+    ax.set_xlim(-800, 800); ax.set_ylim(-500, 800); ax.set_zlim(0, 2900); ax.set_box_aspect((1600, 1300, 2900))
     ax.view_init(18, -58); ax.set_axis_off()
     fig.suptitle(f"{PROYECTO}: vista explotada de montaje (Rev. {REV})\nCódigos iguales a planos, lista de materiales y guía", fontsize=12)
     fig.savefig(os.path.join(SAL, "explotado.png"), bbox_inches="tight")
@@ -522,6 +536,7 @@ def pasos_guia():
           f"y PAN-01 ({PIEZAS_D['PAN-01'][0]:.0f} x {PIEZAS_D['PAN-01'][2]:.0f}) del triplex de 15 mm.",
           f"En EST-01 corta con la caladora las muescas: {mx} x {mf} mm en las esquinas delanteras y {mx} x {mb} mm en las traseras (ver plano hoja 2).",
           "Corta los 4 listones (LIS-01 a LIS-04) según el plano hoja 2.",
+          f"Corta los 4 laterales: LAT-01 y LAT-02 de {PIEZAS_D['LAT-01'][1]:.0f} x {g.ALTO_LATERAL} mm (estante 1) y LAT-03 y LAT-04 de {PIEZAS_D['LAT-03'][1]:.0f} x {g.ALTO_LATERAL} mm (estante 2).",
           "Lija, aplica sellador y luego barniz a todas las piezas de madera ANTES de armar (zona húmeda). Deja secar según el fabricante."]),
         ("3. Armado en seco de la estructura",
          ["Base: une cada larguero del piso (TUB-09, TUB-10) con dos codos del piso, con las bocas libres hacia arriba.",
@@ -531,13 +546,20 @@ def pasos_guia():
           "Comprueba que no esté torcida: mide las dos diagonales de cada cara; deben ser iguales. Ajusta antes de soldar."]),
         ("4. Soldar las uniones",
          ["Desarma unión por unión, aplica soldadura PVC en el tubo y en la campana, y encaja girando un cuarto de vuelta.",
+          "Suelda ahora solo la parte de abajo: base, parales inferiores, tees y largueros del estante 1. "
+          "Retira los parales superiores, los codos de arriba y sus largueros; se montan después de poner EST-01 (con sus laterales no pasa por el marco de arriba).",
           "Vuelve a medir diagonales mientras la soldadura está fresca. Deja curar según el fabricante antes de cargar."]),
         ("5. Listones sobre los largueros",
          [f"En cada larguero de estante haz 2 huecos pasantes de {g.BROCA_PASO_TUBO} mm, de abajo hacia arriba, a 1/4 y 3/4 del largo.",
           f"Apoya el listón encima (entre las bocas de las tees o codos) y atorníllalo desde abajo con {h['TOR-1']['cantidad']} tornillos TOR-1 en total (1-3/4\" con arandela)."]),
         ("6. Estante 1",
-         ["Baja EST-01 desde arriba: las muescas rodean los parales y el estante queda sobre las tees y los listones.",
+         [f"En la mesa, pon LAT-01 y LAT-02 de canto sobre los bordes izquierdo y derecho de EST-01, entre las muescas, al ras del borde. "
+          f"Atorníllalos desde abajo con {g.TORNILLOS_LATERAL} tornillos TOR-4 cada uno (extremos y centro), con hueco guía en el canto.",
+          "Baja EST-01 sobre las tees y los listones: las muescas rodean los parales.",
           "Atornilla desde arriba al listón: 2 tornillos TOR-2 (1-1/4\") por listón."]),
+        ("6b. Marco de arriba",
+         ["Mete los parales superiores en las tees, pon los codos de arriba y sus largueros (con sus listones), y suelda esas uniones.",
+          "Vuelve a medir las diagonales antes de que seque."]),
         ("7. Panel trasero",
          ["Apoya PAN-01 detrás de los parales del fondo, desde el estante 1 hasta los codos de arriba.",
           f"Atorníllalo a los parales con {h['TOR-3']['cantidad']} tornillos TOR-3 (2\"), 2 por paral. La punta asoma ~2 mm por delante del paral."]),
@@ -546,7 +568,8 @@ def pasos_guia():
           "Colócalas por fuera de cada costado, de abajo adelante hacia arriba atrás, apoyadas contra tees y codos.",
           f"Atornilla cada extremo al paral con un tornillo TOR-3 que atraviese el tubo (hueco previo de {g.BROCA_PASO_TUBO} mm en el PVC)."]),
         ("8. Estante 2",
-         ["Pon EST-02 encima de los codos y listones de arriba, tapando el borde superior del panel.",
+         [f"En la mesa, atornilla LAT-03 y LAT-04 de canto sobre los bordes izquierdo y derecho de EST-02, de frente a fondo, con {g.TORNILLOS_LATERAL} tornillos TOR-4 cada uno desde abajo.",
+          "Pon EST-02 encima de los codos y listones de arriba, tapando el borde superior del panel.",
           "Atornilla desde arriba al listón: 2 tornillos TOR-2 por listón."]),
         ("9. Instalación",
          ["Coloca el mueble sobre la lavadora sin que la toque en ningún punto.",
@@ -560,6 +583,7 @@ def pasos_guia():
          ["Campana del codo 1\" supuesta en 22 mm (igual a la tee).",
           "Material del listón de 18 mm, modelo exacto de tornillos, arandelas y soldadura: PENDIENTE.",
           "Posición de tornillos (1/4 y 3/4 del listón) es una propuesta, no está modelada.",
+          f"Laterales de {g.ALTO_LATERAL} mm (rango pedido 80-100 mm) y {g.TORNILLOS_LATERAL} tornillos por lateral: propuesta. El tornillo al canto de triplex de 15 mm aguanta empujones leves, no para colgar peso.",
           "Carga recomendada de 15-20 kg por estante: estimación a mano con módulo típico de PVC (no del fabricante); confirmar con la prueba de carga.",
           "Modelo de escuadra, tornillos y chazos: PENDIENTE (depende del tipo de muro)."]),
     ]

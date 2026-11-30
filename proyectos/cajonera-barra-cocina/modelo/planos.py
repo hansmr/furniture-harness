@@ -622,7 +622,7 @@ def main():
         for fi, cod, col, fila, span in h:
             dibujar_pieza(ax, x0 + col * cw, ytop - (fila + 1) * ch, cw * span - 2, ch - 2, fi, cod)
             for c in cod:
-                for tp, (ph, pv), nota, cara in fi["perf"]:
+                for tp, (ph, pv), nota, cara in ficha(c)["perf"]:   # nota propia de cada pieza
                     filas_csv.append([c, tp, f(ph), f(pv), fi["vista"], cara, nota])
         leyenda(ax, 14, 64, compacta=True)
         notas_hoja(ax, ["Medidas de corte = medidas finales (el canto de 0,45 no se descuenta). h: horizontal, v: "

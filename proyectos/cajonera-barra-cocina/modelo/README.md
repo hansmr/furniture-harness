@@ -16,6 +16,9 @@
 | `../salidas/vista-sala.png` | Isométrica desde la sala y alzado trasero con códigos. |
 | `../salidas/vista-codigos.png` | Planta, ampliaciones y alzado con la ubicación de cada código de pieza. |
 | `explotado.py` | Lee el `.FCStd` y genera la vista explotada: `../salidas/explotado.pdf` (4 hojas A3) y `explotado-1..4.png`. Direcciones en diseno §8. |
+| `planos.py` | Lee el `.FCStd` y genera `../salidas/planos.pdf` (A3, ISO 128, primer diedro) y `planos-perforaciones.csv`. Reglas en diseno §9. |
+| `lista_materiales.py` | Sin FreeCAD: `bom.csv`, `bom.xlsx`, `despiece.md` y diagramas de corte, desde `piezas-modelo.csv` y `planos-perforaciones.csv`. |
+| `guia_pdf.py` | Convierte `../salidas/guia-montaje.md` en `guia-montaje.pdf` (A4) con Chrome/Edge sin interfaz. |
 
 Comandos (Windows, desde esta carpeta):
 ```

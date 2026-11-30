@@ -5,12 +5,12 @@ LAT-01;TOR-AGL-7x158;179;7,5;"vista desde +X; cotas desde el canto delantero y e
 LAT-01;TOR-AGL-7x158;179;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-01
 LAT-01;TOR-AGL-7x158;308;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de PIS-01
 LAT-01;TOR-AGL-7x158;308;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-01
-LAT-03;TOR-AGL-7x158;50;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de PIS-01
-LAT-03;TOR-AGL-7x158;50;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-01
-LAT-03;TOR-AGL-7x158;179;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de PIS-01
-LAT-03;TOR-AGL-7x158;179;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-01
-LAT-03;TOR-AGL-7x158;308;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de PIS-01
-LAT-03;TOR-AGL-7x158;308;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-01
+LAT-03;TOR-AGL-7x158;50;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de PIS-02
+LAT-03;TOR-AGL-7x158;50;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-02
+LAT-03;TOR-AGL-7x158;179;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de PIS-02
+LAT-03;TOR-AGL-7x158;179;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-02
+LAT-03;TOR-AGL-7x158;308;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de PIS-02
+LAT-03;TOR-AGL-7x158;308;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de TEC-02
 LAT-02;TOR-AGL-7x158;50;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de PIS-01
 LAT-02;TOR-AGL-7x158;50;802,5;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de TEC-01
 LAT-02;TOR-AGL-7x158;179;7,5;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de PIS-01
@@ -166,74 +166,74 @@ CAJ-01-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y
 CAJ-01-CD;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-DE
 CAJ-01-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-TR
 CAJ-01-CD;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-TR
-CAJ-04-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-DE
-CAJ-04-CD;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-DE
-CAJ-04-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-TR
-CAJ-04-CD;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-TR
-CAJ-07-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-DE
-CAJ-07-CD;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-DE
-CAJ-07-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-TR
-CAJ-07-CD;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-01-TR
+CAJ-04-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-04-DE
+CAJ-04-CD;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-04-DE
+CAJ-04-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-04-TR
+CAJ-04-CD;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-04-TR
+CAJ-07-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-07-DE
+CAJ-07-CD;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-07-DE
+CAJ-07-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-07-TR
+CAJ-07-CD;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-07-TR
 CAJ-02-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
 CAJ-02-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
 CAJ-02-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
 CAJ-02-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-03-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-03-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-03-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-03-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-05-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-05-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-05-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-05-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-06-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-06-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-06-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-06-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-08-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-08-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-08-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-08-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-09-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-09-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-DE
-CAJ-09-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
-CAJ-09-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-02-TR
+CAJ-03-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-03-DE
+CAJ-03-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-03-DE
+CAJ-03-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-03-TR
+CAJ-03-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-03-TR
+CAJ-05-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-05-DE
+CAJ-05-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-05-DE
+CAJ-05-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-05-TR
+CAJ-05-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-05-TR
+CAJ-06-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-06-DE
+CAJ-06-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-06-DE
+CAJ-06-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-06-TR
+CAJ-06-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-06-TR
+CAJ-08-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-08-DE
+CAJ-08-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-08-DE
+CAJ-08-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-08-TR
+CAJ-08-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-08-TR
+CAJ-09-CD;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-09-DE
+CAJ-09-CD;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-09-DE
+CAJ-09-CD;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-09-TR
+CAJ-09-CD;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";vista;pasante hacia el canto de CAJ-09-TR
 CAJ-01-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-DE
 CAJ-01-CI;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-DE
 CAJ-01-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-TR
 CAJ-01-CI;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-04-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-04-CI;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-04-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-04-CI;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-07-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-07-CI;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-07-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-07-CI;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-01-TR
+CAJ-04-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-04-DE
+CAJ-04-CI;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-04-DE
+CAJ-04-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-04-TR
+CAJ-04-CI;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-04-TR
+CAJ-07-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-07-DE
+CAJ-07-CI;TOR-AGL-7x158;7,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-07-DE
+CAJ-07-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-07-TR
+CAJ-07-CI;TOR-AGL-7x158;342,5;220;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-07-TR
 CAJ-02-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
 CAJ-02-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
 CAJ-02-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
 CAJ-02-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-03-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-03-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-03-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-03-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-05-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-05-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-05-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-05-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-06-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-06-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-06-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-06-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-08-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-08-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-08-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-08-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-09-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-09-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-DE
-CAJ-09-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
-CAJ-09-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-02-TR
+CAJ-03-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-03-DE
+CAJ-03-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-03-DE
+CAJ-03-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-03-TR
+CAJ-03-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-03-TR
+CAJ-05-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-05-DE
+CAJ-05-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-05-DE
+CAJ-05-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-05-TR
+CAJ-05-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-05-TR
+CAJ-06-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-06-DE
+CAJ-06-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-06-DE
+CAJ-06-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-06-TR
+CAJ-06-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-06-TR
+CAJ-08-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-08-DE
+CAJ-08-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-08-DE
+CAJ-08-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-08-TR
+CAJ-08-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-08-TR
+CAJ-09-CI;TOR-AGL-7x158;7,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-09-DE
+CAJ-09-CI;TOR-AGL-7x158;7,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-09-DE
+CAJ-09-CI;TOR-AGL-7x158;342,5;50;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-09-TR
+CAJ-09-CI;TOR-AGL-7x158;342,5;145;"vista desde +X; cotas desde el canto delantero y el inferior";oculta;pasante hacia el canto de CAJ-09-TR
 CAJ-01-DE;MAN-192;108,8;252;"vista desde la cocina; cotas desde el canto izquierdo y el inferior";oculta;manija, cc 192: el tornillo cruza delantera + frente (30 mm)
 CAJ-01-DE;MAN-192;300,8;252;"vista desde la cocina; cotas desde el canto izquierdo y el inferior";oculta;manija, cc 192: el tornillo cruza delantera + frente (30 mm)
 CAJ-01-DE;TOR-AGL-6x1;50;50;"vista desde la cocina; cotas desde el canto izquierdo y el inferior";oculta;frente FRE desde dentro del cajón
@@ -300,30 +300,30 @@ CAJ-01-PI;TOR-AGL-7x158;382;342,5;"vista desde arriba (cocina abajo); cotas desd
 CAJ-01-PI;TOR-AGL-7x158;439,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
 CAJ-01-PI;TOR-AGL-7x158;439,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
 CAJ-01-PI;TOR-AGL-7x158;439,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
-CAJ-02-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CI
-CAJ-02-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CI
-CAJ-02-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CI
-CAJ-02-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-02-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-02-PI;TOR-AGL-7x158;223,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-02-PI;TOR-AGL-7x158;223,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-02-PI;TOR-AGL-7x158;382;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-02-PI;TOR-AGL-7x158;382;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-02-PI;TOR-AGL-7x158;439,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
-CAJ-02-PI;TOR-AGL-7x158;439,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
-CAJ-02-PI;TOR-AGL-7x158;439,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
-CAJ-03-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CI
-CAJ-03-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CI
-CAJ-03-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CI
-CAJ-03-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-03-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-03-PI;TOR-AGL-7x158;223,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-03-PI;TOR-AGL-7x158;223,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-03-PI;TOR-AGL-7x158;382;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-DE
-CAJ-03-PI;TOR-AGL-7x158;382;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-TR
-CAJ-03-PI;TOR-AGL-7x158;439,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
-CAJ-03-PI;TOR-AGL-7x158;439,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
-CAJ-03-PI;TOR-AGL-7x158;439,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-01-CD
+CAJ-02-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-CI
+CAJ-02-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-CI
+CAJ-02-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-CI
+CAJ-02-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-DE
+CAJ-02-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-TR
+CAJ-02-PI;TOR-AGL-7x158;223,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-DE
+CAJ-02-PI;TOR-AGL-7x158;223,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-TR
+CAJ-02-PI;TOR-AGL-7x158;382;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-DE
+CAJ-02-PI;TOR-AGL-7x158;382;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-TR
+CAJ-02-PI;TOR-AGL-7x158;439,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-CD
+CAJ-02-PI;TOR-AGL-7x158;439,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-CD
+CAJ-02-PI;TOR-AGL-7x158;439,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-02-CD
+CAJ-03-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-CI
+CAJ-03-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-CI
+CAJ-03-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-CI
+CAJ-03-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-DE
+CAJ-03-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-TR
+CAJ-03-PI;TOR-AGL-7x158;223,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-DE
+CAJ-03-PI;TOR-AGL-7x158;223,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-TR
+CAJ-03-PI;TOR-AGL-7x158;382;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-DE
+CAJ-03-PI;TOR-AGL-7x158;382;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-TR
+CAJ-03-PI;TOR-AGL-7x158;439,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-CD
+CAJ-03-PI;TOR-AGL-7x158;439,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-CD
+CAJ-03-PI;TOR-AGL-7x158;439,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-03-CD
 CAJ-04-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
 CAJ-04-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
 CAJ-04-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
@@ -336,30 +336,30 @@ CAJ-04-PI;TOR-AGL-7x158;450,5;342,5;"vista desde arriba (cocina abajo); cotas de
 CAJ-04-PI;TOR-AGL-7x158;508;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
 CAJ-04-PI;TOR-AGL-7x158;508;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
 CAJ-04-PI;TOR-AGL-7x158;508;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
-CAJ-05-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
-CAJ-05-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
-CAJ-05-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
-CAJ-05-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-DE
-CAJ-05-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-TR
-CAJ-05-PI;TOR-AGL-7x158;257,8;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-DE
-CAJ-05-PI;TOR-AGL-7x158;257,8;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-TR
-CAJ-05-PI;TOR-AGL-7x158;450,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-DE
-CAJ-05-PI;TOR-AGL-7x158;450,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-TR
-CAJ-05-PI;TOR-AGL-7x158;508;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
-CAJ-05-PI;TOR-AGL-7x158;508;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
-CAJ-05-PI;TOR-AGL-7x158;508;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
-CAJ-06-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
-CAJ-06-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
-CAJ-06-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CI
-CAJ-06-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-DE
-CAJ-06-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-TR
-CAJ-06-PI;TOR-AGL-7x158;257,8;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-DE
-CAJ-06-PI;TOR-AGL-7x158;257,8;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-TR
-CAJ-06-PI;TOR-AGL-7x158;450,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-DE
-CAJ-06-PI;TOR-AGL-7x158;450,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-TR
-CAJ-06-PI;TOR-AGL-7x158;508;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
-CAJ-06-PI;TOR-AGL-7x158;508;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
-CAJ-06-PI;TOR-AGL-7x158;508;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-04-CD
+CAJ-05-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-CI
+CAJ-05-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-CI
+CAJ-05-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-CI
+CAJ-05-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-DE
+CAJ-05-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-TR
+CAJ-05-PI;TOR-AGL-7x158;257,8;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-DE
+CAJ-05-PI;TOR-AGL-7x158;257,8;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-TR
+CAJ-05-PI;TOR-AGL-7x158;450,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-DE
+CAJ-05-PI;TOR-AGL-7x158;450,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-TR
+CAJ-05-PI;TOR-AGL-7x158;508;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-CD
+CAJ-05-PI;TOR-AGL-7x158;508;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-CD
+CAJ-05-PI;TOR-AGL-7x158;508;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-05-CD
+CAJ-06-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-CI
+CAJ-06-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-CI
+CAJ-06-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-CI
+CAJ-06-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-DE
+CAJ-06-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-TR
+CAJ-06-PI;TOR-AGL-7x158;257,8;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-DE
+CAJ-06-PI;TOR-AGL-7x158;257,8;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-TR
+CAJ-06-PI;TOR-AGL-7x158;450,5;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-DE
+CAJ-06-PI;TOR-AGL-7x158;450,5;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-TR
+CAJ-06-PI;TOR-AGL-7x158;508;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-CD
+CAJ-06-PI;TOR-AGL-7x158;508;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-CD
+CAJ-06-PI;TOR-AGL-7x158;508;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-06-CD
 CAJ-07-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
 CAJ-07-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
 CAJ-07-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
@@ -370,23 +370,23 @@ CAJ-07-PI;TOR-AGL-7x158;183;342,5;"vista desde arriba (cocina abajo); cotas desd
 CAJ-07-PI;TOR-AGL-7x158;240,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
 CAJ-07-PI;TOR-AGL-7x158;240,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
 CAJ-07-PI;TOR-AGL-7x158;240,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
-CAJ-08-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
-CAJ-08-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
-CAJ-08-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
-CAJ-08-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-DE
-CAJ-08-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-TR
-CAJ-08-PI;TOR-AGL-7x158;183;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-DE
-CAJ-08-PI;TOR-AGL-7x158;183;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-TR
-CAJ-08-PI;TOR-AGL-7x158;240,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
-CAJ-08-PI;TOR-AGL-7x158;240,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
-CAJ-08-PI;TOR-AGL-7x158;240,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
-CAJ-09-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
-CAJ-09-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
-CAJ-09-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CI
-CAJ-09-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-DE
-CAJ-09-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-TR
-CAJ-09-PI;TOR-AGL-7x158;183;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-DE
-CAJ-09-PI;TOR-AGL-7x158;183;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-TR
-CAJ-09-PI;TOR-AGL-7x158;240,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
-CAJ-09-PI;TOR-AGL-7x158;240,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
-CAJ-09-PI;TOR-AGL-7x158;240,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-07-CD
+CAJ-08-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-CI
+CAJ-08-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-CI
+CAJ-08-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-CI
+CAJ-08-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-DE
+CAJ-08-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-TR
+CAJ-08-PI;TOR-AGL-7x158;183;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-DE
+CAJ-08-PI;TOR-AGL-7x158;183;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-TR
+CAJ-08-PI;TOR-AGL-7x158;240,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-CD
+CAJ-08-PI;TOR-AGL-7x158;240,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-CD
+CAJ-08-PI;TOR-AGL-7x158;240,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-08-CD
+CAJ-09-PI;TOR-AGL-7x158;7,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-CI
+CAJ-09-PI;TOR-AGL-7x158;7,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-CI
+CAJ-09-PI;TOR-AGL-7x158;7,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-CI
+CAJ-09-PI;TOR-AGL-7x158;65;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-DE
+CAJ-09-PI;TOR-AGL-7x158;65;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-TR
+CAJ-09-PI;TOR-AGL-7x158;183;7,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-DE
+CAJ-09-PI;TOR-AGL-7x158;183;342,5;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-TR
+CAJ-09-PI;TOR-AGL-7x158;240,5;50;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-CD
+CAJ-09-PI;TOR-AGL-7x158;240,5;175;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-CD
+CAJ-09-PI;TOR-AGL-7x158;240,5;300;"vista desde arriba (cocina abajo); cotas desde el canto izquierdo y el delantero";oculta;pasante hacia el canto de CAJ-09-CD

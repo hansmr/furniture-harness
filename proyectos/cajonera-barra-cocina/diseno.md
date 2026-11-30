@@ -125,7 +125,9 @@ Herrajes:
 - Tornillos `TOR-AGL-7x158` (casco) y `TOR-AGL-6x1` (uniones cara contra cara 15 + 15): la cantidad sale del modelo
 - Anclaje al muro: 2 `CHZ-COL-516x2` + 2 `TOR-MAD-12x312` (muro hueco) o 2 `CHZ-14x278` (concreto o macizo)
 - Pegante `PEG-CARPINCOL-1KG` para las capas de SEP (lijar la melamina)
-- Calza de 3,5 entre SEP-05 y LAT-04: material PENDIENTE
+- Calza de 3,5 entre SEP-05 y LAT-04: 3 o 4 tiras de unos 15 × 150 cortadas en obra del canto de un MDF de 15
+  del usuario (decisión del usuario 2026-11-29). El grueso se corta a la medida real del hueco (rango 0–5) y
+  las tiras van junto a los tornillos LAT-04 → SEP. Corte con sierra circular y guía, con la tira del lado libre.
 
 ## 7. Decisiones del usuario (2026-11-28)
 1. Opción A: retranqueo de 5 mm delante y atrás, correderas `COR-350-CL`. Cambia el retranqueo

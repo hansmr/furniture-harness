@@ -1,0 +1,81 @@
+# DECISIÓN DEL USUARIO 2026-11-29: no se compra; la calza sale de tiras de un MDF de 15 propio, cortadas en obra.
+# PROPUESTA (no aprobada). Proyecto: cajonera-barra-cocina. Investigación 2026-11-29.
+# Destino: catalogos/tableros.yaml (mismo esquema).
+# Todas las fuentes se consultaron el 2026-11-29 en homecenter.com.co. Precios pueden cambiar.
+# Los "cálculos" no son datos publicados.
+#
+# REQUISITO DEL DISEÑO (dado por el agente principal, NO es un dato verificado):
+#   calza entre SEP-05 (MDP 15 mm) y LAT-04; área 200 x 150 mm; espesor nominal ~3,5 mm,
+#   rango útil 0-5 mm (ajuste en obra); la cruzan 4 tornillos TOR-AGL-7x158; rígida, cortable con
+#   caladora o cuchilla; de preferencia apilable.
+#
+# Revisión previa de catalogos/: no hay ningún material de 2-5 mm (tableros.yaml solo tiene 12-18 mm).
+# No se encontró en homecenter.com.co: triplex de 4 mm, HDF de 3 mm, lámina de PVC espumado de
+# 1-5 mm ni cuñas/calzas plásticas para nivelar muebles (solo búsquedas; sin página de producto).
+
+items:
+  - codigo: TRX-3.2                     # RECOMENDADA (capa principal, ~3,5 mm)
+    descripcion: Tablero Triplex 3.2mm 1.22x2.44m Kingply
+    sku_proveedor: "241021"
+    marca: Timbermac                    # ficha "Marca: Timbermac"; el nombre dice "Kingply" (inconsistencia)
+    grosor_mm: 3.2                      # ficha "Espesor 3.2 mm"
+    formato_mm: [1220, 2440]            # ficha "Ancho 1.22 m", "Largo 2.44 m"
+    acabado: PENDIENTE                  # no publicado
+    color: natural                      # ficha
+    resistencia_humedad: PENDIENTE      # no publicado
+    peso_kg: PENDIENTE                  # no publicado
+    precio_cop: 39500                   # por unidad (lámina completa); la página también dice "$13.255,03 METRO CUADRADO"
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/241021/tablero-triplex-32mm-122x244m-kingply/241021/
+    nota: "Solo se vende la lámina completa según la página ('Dimensionable: Si', sin precio de corte). Especie de madera no publicada. Contra lo pedido: 3,2 mm, 0,3 mm menos que 3,5 (cálculo)."
+
+  - codigo: MDF-ESC-2.5-400             # ALTERNATIVA / COMPLEMENTO para apilar (2,5 o 5,0 mm)
+    descripcion: Tablero MDF Escolar 40x40cm 2.5mm para Manualidades y Maquetas Trupan
+    sku_proveedor: "306118"
+    marca: Trupan
+    grosor_mm: 2.5                      # ficha "Espesor 2.5 mm"
+    formato_mm: [400, 400]              # ficha 40 x 40 cm; la descripción dice "20x20cm" (inconsistencia): confirmar en tienda
+    acabado: bruto                      # ficha
+    color: natural
+    resistencia_humedad: PENDIENTE      # no publicado (no dice RH)
+    peso_kg: PENDIENTE
+    precio_cop: 4900                    # por unidad
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/306116/tablero-mdf-escolar-40x40cm-25mm-para-manualidades-y-maquetas-trupan/306118/
+    nota: "Si mide 400x400: salen 2 calzas de 200x150 por tablero (cálculo: 150+4+150 = 304 <= 400 y 200+4+200 = 404 > 400 con kerf 4 mm). Si mide 200x200: 1 calza por tablero. Variantes 20x20 y 30x30 sin código ni precio publicados."
+
+  - codigo: MDF-4                       # ALTERNATIVA (una sola capa más gruesa)
+    descripcion: Tablero MDF 4mm 183x244cm Borde Recto Trupan
+    sku_proveedor: "884235"
+    marca: Trupan
+    grosor_mm: 4                        # ficha "Espesor 4 mm"; el encabezado y las características dicen 2,5 mm (inconsistencia): confirmar en tienda
+    formato_mm: [1830, 2440]            # ficha
+    acabado: bruto                      # ficha
+    color: natural
+    resistencia_humedad: PENDIENTE      # no publicado
+    peso_kg: 16.91                      # ficha; no dice a qué espesor corresponde
+    precio_cop: 49900                   # por unidad (lámina); la página también dice "$11.361,57 por metro cuadrado" (no cuadra exacto con 4,4652 m2)
+    proveedor: Homecenter Colombia
+    fuente: https://www.homecenter.com.co/homecenter-co/product/884212/tablero-mdf-4mm-183x244m-trupan/884235/
+    nota: "Lámina completa para una pieza de 200x150. 4 mm queda 0,5 mm por encima de 3,5 (cálculo); dentro del rango 0-5."
+
+# RECOMENDACIÓN
+# - Calza principal: 1 capa de TRX-3.2 (3,2 mm). Triplex: capas cruzadas, menos propenso a partirse
+#   o aplastarse junto a los tornillos que el MDF delgado (criterio general, no dato del fabricante).
+# - Para ajustar en obra, comprar además 1-2 MDF-ESC-2.5-400 ($4.900 c/u): espesores posibles
+#   0 / 2,5 / 3,2 / 5,0 (2,5+2,5) / 5,7 mm (3,2+2,5) (cálculo). No da pasos finos (p. ej. 1 mm).
+# - Si se prefiere no comprar una lámina completa de triplex: 2 MDF-ESC-2.5-400 = $9.800, pero solo
+#   da 2,5 o 5,0 mm.
+# - MDF-4 solo si se confirma en tienda que es 4 mm (la página se contradice).
+
+# Supuestos y pendientes
+# - Resistencia a compresión / aplastamiento: no publicada para ninguno. PENDIENTE.
+# - Resistencia a humedad: ninguno declara RH. En Homecenter hay "Tablero Fondo MDF Blanco RH 3mm 183x244cm
+#   Timbermac" (código 663320, $124.900, visto solo en listado, ficha no leída) si la humedad lo exige.
+# - Largo de tornillo: TOR-AGL-7x158 mide ~41 mm (conversión, catalogos/uniones.yaml). Con LAT-04 15 mm
+#   + calza 3,5 mm quedan ~22,5 mm de rosca después de la calza (cálculo); el agente principal debe
+#   comprobarlo contra el espesor real del separador (SEP-05 15 mm y capas siguientes) en el modelo.
+# - No hay en homecenter.com.co (por búsqueda, sin abrir página de producto): triplex 4 mm, HDF 3 mm,
+#   PVC espumado delgado, cuñas plásticas para nivelar. Las cuñas de porcelanato (vistas en Falabella
+#   "por Homecenter") no se evaluaron: forma de cuña, no lámina plana.
+# - Venta por cortes o retazos: no publicada; confirmar en tienda.

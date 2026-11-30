@@ -84,7 +84,7 @@ Cada cajón tiene 5 piezas: `CAJ-nn-CI` (costado izq.), `-CD` (costado der.), `-
 | TAC-01, 02 | 2 | 780 × 50 × 15 | tacos de retazo en la cara exterior de LAT-03 (01) y LAT-02 (02), para REL-01 |
 | REL-03 | 1 | 810 × 74 × 15 | tapa del hueco junto a la pared, lado cocina, X 3–77, Y 5–20 (junta 3 a la pared y a FRE-01..03; ajustar en obra) |
 | TAC-03 | 1 | 780 × 50 × 15 | taco de retazo en la cara exterior de LAT-04, para REL-03 |
-| SEP-01..05 | 5 | 200 × 150 × 15 | separador de anclaje al muro (grupo `Anclaje`), de retazo: X 0–75, Y 225–375, Z 615–815 (opción A de la 2.ª revisión, elegida por el usuario). SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; capas pegadas y atornilladas; LAT-04 a SEP-05 desde dentro con `TOR-AGL-7x158` y calza de 3,5. Medidas PROPUESTA |
+| SEP-01..05 | 5 | 200 × 150 × 15 | separador de anclaje al muro (grupo `Anclaje`), de retazo: X 0–75, Y 225–375, Z 615–815 (opción A de la 2.ª revisión, elegida por el usuario). SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; capas pegadas y atornilladas; LAT-04 a SEP-05 desde dentro con `TOR-AGL-7x158` y calza de 3,5 (tiras de MDF 15 del usuario cortadas en obra). Medidas PROPUESTA |
 | FRE-01 | 1 | 493,5 × 315 × 15 | MD-B fila 1 |
 | FRE-02, 03 | 2 | 493,5 × 243 × 15 | MD-B filas 2 y 3 |
 | FRE-04 | 1 | 562 × 315 × 15 | MD-A fila 1 |
@@ -175,7 +175,7 @@ Se modeló como una envolvente de 440 × 240 × 240, con el mango hacia el costa
     su canto (revisión 2, N2, aprobado por el usuario 2026-11-29).
 - **Anclaje al muro (SEP-01..05, opción A):** tipo de muro sin confirmar (camino A). Carga, broca y espesor de fijación de
   `CHZ-COL-516x2` y `CHZ-14x278` sin publicar; largo real de `TOR-MAD-12x312` (3" o 3-1/2"); si el chazo de impacto trae puntilla;
-  `apto_melamina` del pegante; material de la calza de 3,5; número de tornillos LAT-04 → SEP (PROPUESTA: 4) y de FON-01.
+  `apto_melamina` del pegante; número de tornillos LAT-04 → SEP (PROPUESTA: 4) y de FON-01.
   - Orden de montaje obligatorio: anclar SEP, meter los módulos, nivelar y acuñar, calzar, atornillar LAT-04 → SEP y,
     al final, FON-01.
   - Falta el diámetro de la brida de `TUE-516` y la broca. Puede limitar la posición de los niveladores

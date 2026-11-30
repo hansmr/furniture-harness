@@ -378,4 +378,6 @@ def main():
     print("ok: explotado.pdf y explotado-1..4.png")
 
 
-main()
+import builtins  # noqa: E402
+if not getattr(builtins, "_SOLO_IMPORTAR", False):   # planos.py importa las funciones de dibujo
+    main()

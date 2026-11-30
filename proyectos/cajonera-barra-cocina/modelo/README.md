@@ -15,12 +15,14 @@
 | `../salidas/vista-cocina.png` | Isométrica desde la cocina y alzado frontal con códigos. La olla va en rojo discontinuo. |
 | `../salidas/vista-sala.png` | Isométrica desde la sala y alzado trasero con códigos. |
 | `../salidas/vista-codigos.png` | Planta, ampliaciones y alzado con la ubicación de cada código de pieza. |
+| `explotado.py` | Lee el `.FCStd` y genera la vista explotada: `../salidas/explotado.pdf` (4 hojas A3) y `explotado-1..4.png`. Direcciones en diseno §8. |
 
 Comandos (Windows, desde esta carpeta):
 ```
 "C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" cajonera_barra_cocina.py
 "C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" ..\..\..\scripts\freecad\validar.py "<ruta absoluta>\cajonera-barra-cocina.FCStd"
 "C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" vista_previa.py
+"C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" explotado.py
 ```
 
 ## Cómo está armado el modelo

@@ -166,6 +166,20 @@ Vistas desde la cocina:
 
 Salida: `salidas/explotado.pdf` (4 hojas A3), generado por `modelo/explotado.py` desde el `.FCStd`.
 
+## 9. Canteado y tornillería (decisiones del usuario del 2026-11-29, para planos y lista de materiales)
+- **Canteado `CAN-OLMO-22` en los cantos vistos:**
+  - frentes `FRE` y tapas `REL-01`/`REL-03`: los 4 cantos;
+  - `FON-01`: todo el perímetro;
+  - `LAT`, `TEC`, `PIS` y `DIV`: el canto delantero;
+  - cajones: el canto superior de los costados, la delantera y la trasera.
+  - `TAC`, `SEP` y los fondos de cajón no llevan canto.
+  - El canto (0,45 mm, catálogo) no se descuenta de la medida de corte: queda dentro de la tolerancia de ±1.
+- **Ubicación de tornillos:**
+  - Uniones canto contra cara: uno a 50 mm de cada extremo de la unión y los intermedios repartidos a no más de
+    200 mm, sobre el eje del tablero que recibe el tornillo.
+  - Frentes: 4 `TOR-AGL-6x1` desde dentro del cajón, a 50 mm de las esquinas de la delantera.
+  - El resto de uniones cara contra cara (tacos, capas de SEP) siguen la misma regla de 50 / ≤ 200.
+
 ## Supuestos y pendientes
 - Rango de regulación de `NIV-516`: ESTIMADO 15–38 a partir de la ficha (usuario, 2026-11-29). H = 810 lo cumple:
   25 al montar y 30 acuñado. Verificar con una pieza real antes de cortar.

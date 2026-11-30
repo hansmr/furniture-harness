@@ -73,7 +73,7 @@ def prop(lbl, nombre):
 def fila_tabla(lbls, desc=None):
     """Una fila de tabla para piezas iguales (misma medida)."""
     l0 = lbls[0]
-    cod = l0 if len(lbls) == 1 else f"{l0}..{lbls[-1].split('-')[-1]}"
+    cod = l0 if len(lbls) == 1 else (" + ".join(lbls) if len(lbls) == 2 else f"{l0}..{lbls[-1].split('-')[-1]}")
     cat = prop(l0, "CodigoCatalogo")
     mat = cat if cat else ("MDP-RH-OLMO-15" if prop(l0, "Categoria") == "pieza" else prop(l0, "Material"))
     return [cod, desc or prop(l0, "Nota"), str(len(lbls)), medida(l0), mat]
@@ -281,8 +281,9 @@ def main():
     piezas += [(l, dMI) for l in visibles(cMI + rMI)] + [(l, dMI + dN) for l in nMI]
     piezas += [("FON-01", V(0, 600, 0))]
     # Tacos: se alejan del costado al que van atornillados (cara exterior); tapas REL hacia la cocina.
-    piezas += [("REL-01", V(0, -300, 0)), ("TAC-01", dMD + V(110, 0, 0)), ("TAC-02", dMI + V(-110, 0, 0))]
-    piezas += [("REL-03", dMD + V(-170, -300, 0)), ("TAC-03", dMD + V(-80, 0, 0))]
+    piezas += [("REL-01", V(0, -300, 0)), ("TAC-01", dMD + V(90, 0, 0)), ("TAC-02", dMI + V(-90, 0, 0))]
+    piezas += [("TAC-04", dMD + V(150, 0, 0)), ("TAC-05", dMI + V(-150, 0, 0))]   # segunda capa (taco doble)
+    piezas += [("REL-03", dMD + V(-170, -300, 0)), ("TAC-03", dMD + V(-60, 0, 0)), ("TAC-06", dMD + V(-110, 0, 0))]
     sep = labels("SEP", range(1, 6))
     piezas += [(l, V(-520 - 45 * (5 - k), 0, 0)) for k, l in enumerate(sep, 1)]
     off = dict(piezas)
@@ -292,9 +293,9 @@ def main():
         ("FON-01", "FON-01", off["FON-01"], (-0.10, 0.06), (0.7, 0.5, 0.95)),
         ("REL-01", "REL-01", off["REL-01"], (0.02, -0.12), (0.5, 0, 0.15)),
         ("REL-03", "REL-03", off["REL-03"], (-0.05, -0.08), (0.5, 0, 0.2)),
-        ("TAC-01", "TAC-01", off["TAC-01"], (0.0, 0.17), (0.5, 0, 0.9)),
-        ("TAC-02", "TAC-02", off["TAC-02"], (0.02, 0.15), (0.5, 0, 0.9)),
-        ("TAC-03", "TAC-03", off["TAC-03"], (-0.06, 0.06), (0, 0.5, 0.85)),
+        ("TAC-01+04", "TAC-04", off["TAC-04"], (0.0, 0.17), (0.5, 0, 0.9)),
+        ("TAC-02+05", "TAC-05", off["TAC-05"], (0.02, 0.15), (0.5, 0, 0.9)),
+        ("TAC-03+06", "TAC-06", off["TAC-06"], (-0.06, 0.06), (0, 0.5, 0.85)),
         ("SEP-01..05", "SEP-03", off["SEP-03"], (-0.03, 0.12)),
         ("NIV-05..10", "NIV-05", off["NIV-05"], (-0.06, -0.06)),
         ("NIV-01..04", "NIV-02", off["NIV-02"], (0.06, -0.05)),
@@ -306,15 +307,16 @@ def main():
         fila_tabla(["FON-01"], "trasera única a la vista (lado sala); se atornilla al final"),
         fila_tabla(["REL-01"], "tapa de la zona de la pata (lado cocina)"),
         fila_tabla(["REL-03"], "tapa del hueco junto a la pared (lado cocina)"),
-        fila_tabla(["TAC-01"], "taco en LAT-03 para REL-01"),
-        fila_tabla(["TAC-02"], "taco en LAT-02 para REL-01"),
-        fila_tabla(["TAC-03"], "taco en LAT-04 para REL-03"),
+        fila_tabla(["TAC-01", "TAC-04"], "taco doble (2 capas pegadas) en LAT-03 para REL-01"),
+        fila_tabla(["TAC-02", "TAC-05"], "taco doble (2 capas pegadas) en LAT-02 para REL-01"),
+        fila_tabla(["TAC-03", "TAC-06"], "taco doble (2 capas pegadas) en LAT-04 para REL-03"),
         fila_tabla(sep, "separador de anclaje al muro (capas pegadas y atornilladas)"),
         fila_tabla(sorted(nMD + nMI), "nivelador (envolvente) en tuerca TUE-516"),
     ]
     notas = ["Vista desde la cocina (pared a la izquierda, pata a la derecha del MD).",
-             "Orden: anclar SEP al muro → meter MD y MI a cada lado de la pata → nivelar y acuñar contra el granito →",
-             "calzar y atornillar LAT-04 → SEP → TAC + REL-01/REL-03 → FON-01 al final.", "", SUP]
+             "Orden: tacos dobles atornillados a sus costados ANTES de meter los módulos (instalados no cabe el taladro) →",
+             "anclar SEP al muro → meter MD y MI desde la cocina a cada lado de la pata → nivelar y acuñar contra el granito →",
+             "calzar y atornillar LAT-04 → SEP → REL-01/REL-03 a los tacos → FON-01 al final.", "", SUP]
     hoja(pdf, 1, total, "conjunto e instalación", piezas, marcas, filas, notas)
 
     # ---------------- Hoja 2 y 3: cascos
@@ -344,8 +346,8 @@ def main():
         c0 = cors[-1]   # una corredera del costado de la derecha (libre de otros globos)
         marcas.append(("COR (pares)", c0, off[c0], (0.07, -0.04)))
         filas = [fila_tabla([l]) for l in casco]
-        filas.append(fila_tabla(cors, "corredera cierre lento, par por cajón (envolvente)")[:2] +
-                     [f"{len(cors) // 2} pares", medida(cors[0]), "COR-350-CL"])
+        filas.append([f"{cors[0]} … {cors[-1]}", "corredera cierre lento, par por cajón (envolvente)",
+                      f"{len(cors) // 2} pares", medida(cors[0]), "COR-350-CL"])
         filas.append(fila_tabla(nivs, "nivelador (envolvente) en tuerca TUE-516 del piso"))
         notas = [f"Casco {mod}: los costados se atornillan a techo, piso{' y divisor' if mod == 'MD' else ''} con TOR-AGL-7x158.",
                  "Las correderas se atornillan a los costados" + (" y al divisor" if mod == "MD" else "") + " antes de cerrar el casco.",
@@ -365,6 +367,7 @@ def main():
     desc = {f"COR-{n:02d}-I": "corredera izquierda (envolvente)", f"COR-{n:02d}-D": "corredera derecha (envolvente)",
             f"FRE-{n:02d}": "frente del cajón, sobrepuesto", f"MAN-{n:02d}": "manija (largo total no publicado)"}
     filas = [fila_tabla([l], desc.get(l)) for l, _ in piezas]
+    filas = [f[:3] + ["PENDIENTE (envolvente visual)"] + f[4:] if f[0] == f"MAN-{n:02d}" else f for f in filas]
     for k in range(1, 10):
         filas.append([f"CAJ-{k:02d}", f"cajón ({prop(f'FRE-{k:02d}', 'Nota')})", "1",
                       f"{bb(f'CAJ-{k:02d}-PI').XLength:g} × {bb(f'CAJ-{k:02d}-PI').YLength:g} × "

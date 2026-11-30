@@ -4,7 +4,7 @@ Uso (desde cualquier carpeta, con Python normal; NO necesita FreeCAD):
     python lista_materiales.py
 
 Lee (no modifica):
-  - ../salidas/piezas-modelo.csv          74 tableros (scripts/freecad/extraer_bom.py)
+  - ../salidas/piezas-modelo.csv          77 tableros (scripts/freecad/extraer_bom.py)
   - ../salidas/planos-perforaciones.csv   perforaciones por pieza (modelo/planos.py)
   - cajonera-barra-cocina.FCStd           solo Document.xml (zip), para saber la orientación X/Y/Z
                                           de cada Part::Box (veta y cantos); no se usa FreeCAD
@@ -177,6 +177,9 @@ def tramos_canto(r):
         # canto superior = el lado horizontal (X o Y) que no es el grosor
         e = [x for x in otros if x != "Z"][0]
         return [lado(r, e)], f"canto superior (lado en {e})"
+    if c in ("TAC-01", "TAC-02", "TAC-03"):
+        # canto delantero de la primera capa del taco: se ve por la junta entre REL y FRE (revisión de planos B6)
+        return [lado(r, "Z")], "canto delantero (se ve por la junta)"
     return [], "sin canto"
 
 
@@ -344,7 +347,8 @@ def main():
     tapas = Counter(p["pieza"] for p in perf if p["pieza"] in PIEZAS_TAPA and p["tipo"].startswith("TOR-"))
     n_tapas = sum(tapas.values())
     # verificaciones contra diseno §6
-    assert cuenta["MAN-192"] == 2 * CANT_DISENO["MAN-192"], "MAN-192: perforaciones != 2 por manija"
+    n_man_fre = sum(1 for p in perf if p["tipo"] == "MAN-192" and p["pieza"].startswith("FRE-"))
+    assert n_man_fre == 2 * CANT_DISENO["MAN-192"], "MAN-192: perforaciones en frentes != 2 por manija"
     assert cuenta["TUE-516"] == CANT_DISENO["TUE-516"], "TUE-516 distinto del diseño"
     assert cuenta["ANCLAJE"] == 2, "anclajes distinto de 2"
 
@@ -385,7 +389,8 @@ def main():
     linea("Herrajes", "COR-350-CL", CANT_DISENO["COR-350-CL"], "pares", "incluye 12 tornillos por par (catálogo)",
           cant_compra=CANT_DISENO["COR-350-CL"], unidad_compra="pares")
     linea("Herrajes", "MAN-192", CANT_DISENO["MAN-192"], "und",
-          f"incluye 2 tornillos por manija (catálogo): cubre las {cuenta['MAN-192']} perforaciones MAN-192",
+          f"incluye 2 tornillos por manija (catálogo); cada tornillo cruza delantera + frente "
+          f"({cuenta['MAN-192']} perforaciones: 2 en el frente y 2 en la delantera por manija). Largo PENDIENTE (>= 30 + rosca)",
           cant_compra=CANT_DISENO["MAN-192"], unidad_compra="und")
     for cod in ("NIV-516", "TUE-516"):
         n, upaq = por_paquete(cod, CANT_DISENO[cod])
@@ -460,7 +465,7 @@ def main():
     xlsx_ok = escribir_xlsx(bom, piezas, laminas, filas_canto, rubros, total, W, H)
     escribir_md(locals())
     # ---------- verificación final
-    assert len(piezas) == 74, f"se esperaban 74 piezas, hay {len(piezas)}"
+    assert len(piezas) == 77, f"se esperaban 77 piezas, hay {len(piezas)}"
     print(f"Piezas: {len(piezas)} | láminas: {len(laminas)} | aprovechamiento {aprov:.1%} | "
           f"canto neto {canto_m:.3f} m | total {cop(total)} {moneda} | heurística: {heur}")
     if not xlsx_ok:
@@ -592,7 +597,7 @@ def escribir_md(v):
     a("# Lista de materiales y despiece: Cajonera bajo barra (`cajonera-barra-cocina`)")
     a("")
     a(f"Generado el {date.today().isoformat()} por `modelo/lista_materiales.py` desde `salidas/piezas-modelo.csv` "
-      "(74 tableros del modelo), `salidas/planos-perforaciones.csv`, el `.FCStd` (orientación de cada pieza), "
+      "(77 tableros del modelo), `salidas/planos-perforaciones.csv`, el `.FCStd` (orientación de cada pieza), "
       "`config/proyecto.yaml` y `catalogos/`. Unidades: mm. Moneda: COP.")
     a("")
     a("## Resumen")
@@ -719,7 +724,7 @@ def escribir_md(v):
         a(f"| {c} | {d} | {' + '.join(mm(t) for t in tr)} | {mm(s)} |")
     a(f"| **Total** | | | **{mm(v['canto_mm'])} mm = {num(v['canto_m'], 3)} m** |")
     a("")
-    a("Sin canto (diseno §9): TAC, SEP y los fondos de cajón (CAJ-nn-PI). Canto delantero de LAT y DIV = lado vertical "
+    a("Sin canto (diseno §9): TAC-04..06, SEP y los fondos de cajón (CAJ-nn-PI). Canto delantero de LAT y DIV = lado vertical "
       "(Z); de TEC y PIS = lado en X. Canto superior de costados de cajón = lado en Y; de delantera y trasera = lado en X "
       "(orientación leída del `.FCStd`).")
     a("")
@@ -736,13 +741,13 @@ def escribir_md(v):
     a("")
     cods_csv = sorted(r["codigo"] for r in piezas)
     cods_desp = sorted(p[0]["codigo"] for l in laminas for p in l.puestas)
-    a(f"- Piezas en el despiece: {len(cods_desp)} (esperadas 74): {'OK' if len(cods_desp) == 74 else 'ERROR'}.")
+    a(f"- Piezas en el despiece: {len(cods_desp)} (esperadas 77): {'OK' if len(cods_desp) == 77 else 'ERROR'}.")
     a(f"- Códigos del despiece = códigos de `piezas-modelo.csv`: {'OK' if cods_desp == cods_csv else 'ERROR'}; "
       f"sin repetidos: {'OK' if len(set(cods_desp)) == len(cods_desp) else 'ERROR'}.")
     a("- Medidas de `piezas-modelo.csv` = cajas del `.FCStd` (largo, ancho, grosor): OK (el script se detiene si no).")
     c = v["cuenta"]
     a(f"- Perforaciones: TOR-AGL-7x158 = {c['TOR-AGL-7x158']}, TOR-AGL-6x1 = {c['TOR-AGL-6x1']}, "
-      f"MAN-192 = {c['MAN-192']} (2 por manija), TUE-516 = {c['TUE-516']}, ANCLAJE = {c['ANCLAJE']}.")
+      f"MAN-192 = {c['MAN-192']} (2 en el frente y 2 en la delantera por manija), TUE-516 = {c['TUE-516']}, ANCLAJE = {c['ANCLAJE']}.")
     a("")
 
     a("## Supuestos y pendientes")

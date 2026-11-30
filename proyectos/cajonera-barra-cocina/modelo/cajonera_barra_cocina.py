@@ -129,7 +129,9 @@ PARAMETROS = [
     ("dist_manija_borde", "40", "mm", "PROPUESTA: eje de la manija a 40 del borde superior del frente"),
     # Niveladores (catalogos/herrajes.yaml NIV-516)
     ("diam_niv", "40", "mm", "NIV-516 diametro_base_mm"),
-    ("inset_niv", "40", "mm", "PROPUESTA: centro del nivelador a 40 de los bordes del casco"),
+    ("inset_niv", "40", "mm", "PROPUESTA: centro del nivelador a 40 del canto delantero/trasero del casco"),
+    ("inset_niv_x", "70", "mm", "centro del nivelador a 70 del costado (usuario 2026-11-29, revisión de planos A3: "
+     "la tuerca TUE-516 queda lejos del tornillo LAT -> PIS)"),
     ("x_niv_div", "x_div + esp + inset_niv", "mm",
      "NIV-09/10 corridos al lado MD-A de DIV-01 (usuario 2026-11-29, revisión 2 N2): la rosca no pincha su canto"),
 ]
@@ -299,6 +301,11 @@ def construir():
                 if k == int(VALS["sep_capas"]) else ""))
     caja(doc, g, "TAC-03", "x_md - esp", "y_frente + esp_frente", "z_casco + esp", "esp", "ancho_taco", "largo_taco",
          nota="taco de retazo en LAT-04 para REL-03")
+    # Segunda capa de cada taco (taco doble de 30): el tornillo de REL queda a 13,5 del canto visto
+    # (usuario 2026-11-29, revisión de planos A2). Pegada y atornillada a la primera capa.
+    for k, x, capa1 in ((4, "x_md_fin + esp", "TAC-01"), (5, "x_mi - 2 * esp", "TAC-02"), (6, "x_md - 2 * esp", "TAC-03")):
+        caja(doc, g, f"TAC-{k:02d}", x, "y_frente + esp_frente", "z_casco + esp", "esp", "ancho_taco", "largo_taco",
+             nota=f"segunda capa del taco {capa1} (taco doble 30), pegada y atornillada a {capa1}")
 
     # Frentes, cajones, correderas y manijas
     for n, (col, fila) in mapa_cajones().items():
@@ -327,10 +334,10 @@ def construir():
         manija(doc, G["Herrajes"], f"MAN-{n:02d}", ev(xf) + ev(af) / 2, ev(zf) + ev(hf) - VALS["dist_manija_borde"])
 
     # Niveladores NIV-516 (envolvente Ø40 de piso a casco)
-    pos = [("x_mi + inset_niv", "y_casco + inset_niv"), ("x_mi_fin - inset_niv", "y_casco + inset_niv"),
-           ("x_mi + inset_niv", "y_trasera - inset_niv"), ("x_mi_fin - inset_niv", "y_trasera - inset_niv"),
-           ("x_md + inset_niv", "y_casco + inset_niv"), ("x_md_fin - inset_niv", "y_casco + inset_niv"),
-           ("x_md + inset_niv", "y_trasera - inset_niv"), ("x_md_fin - inset_niv", "y_trasera - inset_niv"),
+    pos = [("x_mi + inset_niv_x", "y_casco + inset_niv"), ("x_mi_fin - inset_niv_x", "y_casco + inset_niv"),
+           ("x_mi + inset_niv_x", "y_trasera - inset_niv"), ("x_mi_fin - inset_niv_x", "y_trasera - inset_niv"),
+           ("x_md + inset_niv_x", "y_casco + inset_niv"), ("x_md_fin - inset_niv_x", "y_casco + inset_niv"),
+           ("x_md + inset_niv_x", "y_trasera - inset_niv"), ("x_md_fin - inset_niv_x", "y_trasera - inset_niv"),
            ("x_niv_div", "y_casco + inset_niv"), ("x_niv_div", "y_trasera - inset_niv")]
     for k, (cx, cy) in enumerate(pos, 1):
         cilindro_z(doc, G["Herrajes"], f"NIV-{k:02d}", cx, cy, "0", "diam_niv", "altura_niveladores", "herraje",

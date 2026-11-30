@@ -105,6 +105,55 @@ def punto(k, plano, coords):
     return V(*p)
 
 
+# Huellas de correderas primero: se usan para que los tornillos de los tacos no caigan bajo un riel.
+def _huellas():
+    for l, o in S.items():
+        if l.startswith("COR-"):
+            bc = o.Shape.BoundBox
+            for t in TABLEROS:
+                lo, hi = caja(t)
+                if t[:3] in ("LAT", "DIV", "CAJ") and (abs(bc.XMin - hi[0]) < EPS or abs(bc.XMax - lo[0]) < EPS) \
+                        and bc.YMax > lo[1] and bc.YMin < hi[1] and bc.ZMax > lo[2] and bc.ZMin < hi[2]:
+                    cara = "+X" if abs(bc.XMin - hi[0]) < EPS else "-X"
+                    # se recorta a la pieza (el riel modelado arranca 2 mm por delante del costado: PROPUESTA)
+                    HUELLAS[t].append(((max(bc.XMin, lo[0]), max(bc.YMin, lo[1]), max(bc.ZMin, lo[2])),
+                                       (min(bc.XMax, hi[0]), min(bc.YMax, hi[1]), min(bc.ZMax, hi[2])), cara))
+
+
+_huellas()
+PAR_TACO = {"TAC-01": "TAC-04", "TAC-02": "TAC-05", "TAC-03": "TAC-06"}
+PAR_TACO.update({v: k for k, v in list(PAR_TACO.items())})
+# Patrones de tornillos del separador (usuario 2026-11-29, revisión de planos A1): 3 patrones desfasados >= 25 mm
+# que se alternan, porque cada tornillo cruza casi 3 capas. Coordenadas locales (h desde Y mín., v desde Z mín.).
+PATRON_SEP = {"A": [(35, 60), (115, 60), (35, 140), (115, 140)],
+              "B": [(75, 80), (75, 120), (20, 100), (130, 100)],
+              "C": [(35, 20), (115, 20), (35, 180), (115, 180)]}
+CAPA_SEP = {"SEP-02": "A", "SEP-03": "B", "SEP-04": "C", "SEP-05": "A", "LAT-04": "B"}
+_VISTOS = set()
+
+
+def agregar(host, tipo, p3, nota, cara):
+    clave = (host, tipo, round(p3.x, 1), round(p3.y, 1), round(p3.z, 1))
+    if clave in _VISTOS:
+        return
+    _VISTOS.add(clave)
+    PERF[host].append((tipo, p3, nota, cara))
+
+
+def cara_entrada(host, k, plano):
+    """El tornillo entra por la cara opuesta a la pieza que recibe."""
+    eje = "XYZ"[k]
+    return ("-" if abs(plano - caja(host)[1][k]) < EPS else "+") + eje
+
+
+def fuera_de_rieles(lat, z):
+    """Sube un tornillo de taco que caiga en la franja de una corredera del costado (con 10 mm de margen)."""
+    for lo, hi, _ in HUELLAS.get(lat, []):
+        if lo[2] - 10 <= z <= hi[2] + 10:
+            return hi[2] + 15
+    return z
+
+
 def anfitrion_cara_cara(a, b):
     """Tablero por el que pasa el tornillo en una unión cara contra cara (diseno §9 y notas del modelo)."""
     pa, pb = a[:3], b[:3]
@@ -113,8 +162,10 @@ def anfitrion_cara_cara(a, b):
     if pb == "FRE" and a.endswith("-DE"):
         return a, TOR6, "frente FRE desde dentro del cajón"
     if {pa, pb} == {"TAC", "LAT"}:
-        # desde el taco hacia el costado, antes de instalar: así no queda bajo las correderas del interior
-        return (a if pa == "TAC" else b), TOR6, "taco al costado, desde la cara del taco"
+        # desde el taco hacia el costado, antes de meter el módulo: así no queda bajo las correderas
+        return (a if pa == "TAC" else b), TOR6, "taco al costado, desde la cara del taco, antes de instalar"
+    if pa == pb == "TAC":
+        return max(a, b), TOR6, "segunda capa del taco a la primera (además pegada)"
     if pa == pb == "SEP":
         alto = max(a, b)
         return alto, (TOR6 if alto == "SEP-02" else TOR7), "capa de SEP a la anterior (además pegada)"
@@ -135,63 +186,68 @@ for i, a in enumerate(TABLEROS):
                 continue
             (i1, lo1, hi1), (i2, lo2, hi2) = ov
             if host.endswith("-DE"):                             # 4 a 50 de las esquinas de la delantera
-                xs, zs = [lo1 + 50, hi1 - 50], [lo2 + 50, hi2 - 50]
-                pts = [{i1: x, i2: z} for x in xs for z in zs]
-            elif hi1 - lo1 <= 300 and hi2 - lo2 <= 300:          # zona pequeña (SEP): 4 a 50 de las esquinas
                 pts = [{i1: x, i2: z} for x in (lo1 + 50, hi1 - 50) for z in (lo2 + 50, hi2 - 50)]
-            else:                                                # tira larga (TAC): una fila sobre su eje
+            elif host[:3] == "SEP":                              # patrón alterno por capa
+                lo, _ = caja(host)
+                pts = [{1: lo[1] + h, 2: lo[2] + v} for h, v in PATRON_SEP[CAPA_SEP[host]]]
+            else:                                                # tira larga (tacos): una fila sobre su eje
                 (il, lol, hil), (ic, loc, hic) = sorted(ov, key=lambda t: -(t[2] - t[1]))
-                pts = [{il: v, ic: (loc + hic) / 2} for v in reparto(lol, hil)]
+                vs = reparto(lol, hil)
+                if {a[:3], b[:3]} == {"TAC"}:                     # entre las del taco al costado
+                    vs = [(u + w) / 2 for u, w in zip(vs, vs[1:])]
+                elif "LAT" in (a[:3], b[:3]):
+                    lat = a if a[:3] == "LAT" else b
+                    vs = [fuera_de_rieles(lat, v) if il == 2 else v for v in vs]
+                pts = [{il: v, ic: (loc + hic) / 2} for v in vs]
             for p in pts:
-                PERF[host].append((tipo, punto(k, plano, p), nota))
+                agregar(host, tipo, punto(k, plano, p), nota, cara_entrada(host, k, plano))
         elif k == ta or k == tb:                                 # canto contra cara
             cara, canto = (a, b) if k == ta else (b, a)
             if cara[:3] == "FRE":
                 continue                                         # los frentes no se perforan pasante
             tc = eje_esp(canto)
             linea = [t for t in ov if t[0] != tc][0]
-            ancho = [t for t in ov if t[0] == tc][0]
-            centro = (caja(canto)[0][tc] + caja(canto)[1][tc]) / 2
-            if not (ancho[1] - EPS <= centro <= ancho[2] + EPS):
-                AVISOS.append(f"eje de {canto} fuera del contacto con {cara}")
+            if canto in PAR_TACO:                                # taco doble: eje de las dos capas juntas
+                l1, h1 = caja(canto); l2, h2 = caja(PAR_TACO[canto])
+                centro = (min(l1[tc], l2[tc]) + max(h1[tc], h2[tc])) / 2
+                receptor = f"{min(canto, PAR_TACO[canto])}+{max(canto, PAR_TACO[canto])}"
+            else:
+                centro = (caja(canto)[0][tc] + caja(canto)[1][tc]) / 2
+                receptor = canto
+            lo_c, hi_c = caja(cara)
+            if not (lo_c[tc] - EPS <= centro <= hi_c[tc] + EPS):
+                AVISOS.append(f"eje de {canto} fuera de {cara}")
                 continue
             for v in reparto(linea[1], linea[2]):
-                PERF[cara].append((TOR7, punto(k, plano, {linea[0]: v, tc: centro}),
-                                   f"pasante hacia el canto de {canto}"))
+                agregar(cara, TOR7, punto(k, plano, {linea[0]: v, tc: centro}), f"pasante hacia el canto de {receptor}",
+                        cara_entrada(cara, k, plano))
 
-# LAT-04 -> SEP-05 (con calza; no hay contacto en el modelo): 4 tornillos a 50 de las esquinas de la zona de SEP
+# LAT-04 -> SEP-05 (con calza; no hay contacto en el modelo): patrón B, desde dentro del cajón MD-B
 lo5, hi5 = caja("SEP-05")
 x_lat4 = caja("LAT-04")[0][0]
-for y in (lo5[1] + 50, hi5[1] - 50):
-    for z in (lo5[2] + 50, hi5[2] - 50):
-        PERF["LAT-04"].append((TOR7, V(x_lat4, y, z), "hacia SEP-05, con calza (desde dentro del cajón MD-B)"))
-# SEP-01: 2 anclajes al muro, uno sobre otro (~130 entre ejes, diseno §4)
+for h, v in PATRON_SEP[CAPA_SEP["LAT-04"]]:
+    agregar("LAT-04", TOR7, V(x_lat4, lo5[1] + h, lo5[2] + v), "hacia SEP-05, con calza (desde dentro del cajón MD-B)",
+            "+X")
+# SEP-01: 2 anclajes al muro, uno sobre otro (PROPUESTA del modelo: ~130 entre ejes, centrados)
 lo1, hi1 = caja("SEP-01")
 yc, zc = (lo1[1] + hi1[1]) / 2, (lo1[2] + hi1[2]) / 2
 for z in (zc - 65, zc + 65):
-    PERF["SEP-01"].append(("ANCLAJE", V(lo1[0], yc, z), "CHZ-COL-516x2 + TOR-MAD-12x312 (hueco) o CHZ-14x278 (concreto)"))
-# Manijas: 2 tornillos en el frente, en los ejes de los postes de MAN-192 (cc 192)
+    agregar("SEP-01", "ANCLAJE", V(lo1[0], yc, z), "CHZ-COL-516x2 + TOR-MAD-12x312 (hueco) o CHZ-14x278 (concreto)",
+            "+X")
+# Manijas: 2 tornillos por manija, en los ejes de los postes de MAN-192 (cc 192); atraviesan delantera y frente
 for n in range(1, 10):
     m = S[f"MAN-{n:02d}"].Shape.BoundBox
-    fr = f"FRE-{n:02d}"
-    for dx in (-96, 96):
-        PERF[fr].append(("MAN-192", V(m.Center.x + dx, caja(fr)[0][1], m.Center.z), "manija, cc 192"))
+    for pz in (f"FRE-{n:02d}", f"CAJ-{n:02d}-DE"):
+        for dx in (-96, 96):
+            agregar(pz, "MAN-192", V(m.Center.x + dx, caja(pz)[0][1], m.Center.z),
+                    "manija, cc 192: el tornillo cruza delantera + frente (30 mm)", "+Y")
 # Tuercas TUE-516 en los pisos, en el eje de cada nivelador
 for k in range(1, 11):
     nb = S[f"NIV-{k:02d}"].Shape.BoundBox
     for pis in ("PIS-01", "PIS-02"):
         lo, hi = caja(pis)
         if lo[0] < nb.Center.x < hi[0] and lo[1] < nb.Center.y < hi[1]:
-            PERF[pis].append(("TUE-516", V(nb.Center.x, nb.Center.y, lo[2]), f"tuerca para NIV-{k:02d}"))
-# Huellas de correderas (perforar según la plantilla del fabricante)
-for l, o in S.items():
-    if l.startswith("COR-"):
-        bc = o.Shape.BoundBox
-        for t in TABLEROS:
-            lo, hi = caja(t)
-            if t[:3] in ("LAT", "DIV", "CAJ") and (abs(bc.XMin - hi[0]) < EPS or abs(bc.XMax - lo[0]) < EPS) \
-                    and bc.YMax > lo[1] and bc.YMin < hi[1] and bc.ZMax > lo[2] and bc.ZMin < hi[2]:
-                HUELLAS[t].append(((bc.XMin, bc.YMin, bc.ZMin), (bc.XMax, bc.YMax, bc.ZMax)))
+            agregar(pis, "TUE-516", V(nb.Center.x, nb.Center.y, lo[2]), f"tuerca para NIV-{k:02d}", "-Z")
 
 # ------------------------------------------------------------------ vista de cada pieza
 VISTA = {0: (1, 2, "vista desde +X; cotas desde el canto delantero y el inferior"),
@@ -211,6 +267,8 @@ def canteado(l):
         return [("h", "min")] if ih == 1 else [("v", "min")]
     if p == "CAJ" and l[-2:] in ("CI", "CD", "DE", "TR"):          # canto superior (Z máxima)
         return [("v", "max")]
+    if l in ("TAC-01", "TAC-02", "TAC-03"):                        # canto delantero: se ve por la junta (revisión B6)
+        return [("h", "min")]
     return []
 
 
@@ -224,15 +282,18 @@ def ficha(l):
     t = eje_esp(l)
     ih, iv, txt = VISTA[t]
     d = dims(l)
-    perf = sorted({(tp, local(l, p), nota) for tp, p, nota in PERF[l]})
-    hu = sorted({(local(l, lo), local(l, hi)) for lo, hi in HUELLAS[l]})
-    hu = [((min(a[0], b[0]), min(a[1], b[1])), (max(a[0], b[0]), max(a[1], b[1]))) for a, b in hu]
+    cara_vista = {0: "+X", 1: "-Y", 2: "+Z"}[t]
+    perf = sorted({(tp, local(l, p), nota, "vista" if cara == cara_vista else "oculta")
+                   for tp, p, nota, cara in PERF[l]})
+    hu = sorted({(local(l, lo), local(l, hi), "vista" if cara == cara_vista else "oculta")
+                 for lo, hi, cara in HUELLAS[l]})
+    hu = [((min(a[0], b[0]), min(a[1], b[1])), (max(a[0], b[0]), max(a[1], b[1])), c) for a, b, c in hu]
     return dict(H=round(d[ih], 1), Vv=round(d[iv], 1), E=round(d[t], 1), vista=txt, perf=perf,
                 huellas=hu, canto=canteado(l))
 
 
 def firma(fi):
-    return (fi["H"], fi["Vv"], fi["E"], tuple((a, b) for a, b, _ in fi["perf"]), tuple(fi["huellas"]),
+    return (fi["H"], fi["Vv"], fi["E"], tuple((a, b, c) for a, b, _, c in fi["perf"]), tuple(fi["huellas"]),
             tuple(fi["canto"]))
 
 
@@ -274,12 +335,15 @@ def nueva_hoja(n, total, titulo, escala):
     ax.text(352, 36.2, f"Hoja {n} de {total}", fontsize=7.2, va="center")
     ax.text(352, 28.7, f"Escala: {escala}", fontsize=7.2, va="center")
     ax.text(352, 21.2, f"Rev. {REV} · {HOY}", fontsize=7.2, va="center")
-    ax.text(352, 13.7, f"Tolerancia general ±1 · origen: modelo FCStd", fontsize=6.0, va="center")
-    # símbolo de primer diedro
-    sx, sy = 395, 21
-    ax.add_patch(plt.Polygon([(sx - 9, sy - 2.5), (sx - 3, sy - 4), (sx - 3, sy + 4), (sx - 9, sy + 2.5)],
+    ax.text(352, 13.7, f"Tol. general ±1 · Plano CBC-{n:02d}", fontsize=6.0, va="center")
+    ax.add_patch(Rectangle((x0, 40), 160, 7.5, fill=False, lw=0.8))
+    ax.text(x0 + 2, 43.7, "Dibujó: Claude (harness, desde el modelo FCStd) · Aprobó: PENDIENTE (usuario)", fontsize=6.0,
+            va="center")
+    # símbolo de primer diedro (ISO 5456-2): tronco de cono con extremo angosto = círculo interior
+    sx, sy = 393, 21
+    ax.add_patch(plt.Polygon([(sx - 10, sy - 4), (sx - 3, sy - 2), (sx - 3, sy + 2), (sx - 10, sy + 4)],
                              fill=False, lw=0.5))
-    ax.add_patch(Circle((sx + 4, sy), 4, fill=False, lw=0.5)); ax.add_patch(Circle((sx + 4, sy), 1.8, fill=False, lw=0.5))
+    ax.add_patch(Circle((sx + 5, sy), 4, fill=False, lw=0.5)); ax.add_patch(Circle((sx + 5, sy), 2, fill=False, lw=0.5))
     return fig, ax
 
 
@@ -296,7 +360,7 @@ class Vista:
         self.ax.add_patch(Rectangle((min(a, c), min(b, d)), abs(c - a), abs(d - b), **kw))
 
 
-def cota(ax, p1, p2, desp, texto, fs=5.6, ext=True):
+def cota(ax, p1, p2, desp, texto, fs=7.0, ext=True):
     """Cota lineal (hoja en mm). desp: desplazamiento perpendicular de la línea de cota."""
     (x1, y1), (x2, y2) = p1, p2
     horiz = abs(y2 - y1) < abs(x2 - x1)
@@ -324,13 +388,17 @@ def notas_hoja(ax, lineas, x=14, y=40, ancho=150):
     out = []
     for t in lineas:
         out += textwrap.wrap(t, ancho) or [""]
-    ax.text(x, y, "\n".join(out), fontsize=5.6, va="top", linespacing=1.3)
+    ax.text(x, y, "\n".join(out), fontsize=6.4, va="top", linespacing=1.3)
 
 
 SUP = ("SUPUESTOS Y PENDIENTES: brocas piloto de TOR-AGL, broca de TUE-516, de los tornillos de MAN-192 y de los chazos "
-       "sin publicar (empaque/ficha). Perforaciones de correderas según plantilla del fabricante (se marca la huella). "
-       "Rango de NIV-516 estimado (15–38): verificar con una pieza antes de cortar. Tolerancia ±1 por confirmar con el "
-       "proveedor. Calza LAT-04 → SEP: tiras de MDF 15 cortadas en obra.")
+       "sin publicar (empaque/ficha). Largo del tornillo de MAN-192: debe cruzar delantera + frente (30 mm) más la rosca; "
+       "verificar el incluido. Correderas: perforar según la plantilla del fabricante; la huella dibujada es PROPUESTA "
+       "(riel a ras de la base del cajón; retranquearlo del canto según la plantilla). Rosca de NIV-516: puede asomar "
+       "~7–10 mm sobre el piso bajo los cajones de la fila 3 (holgura 10): verificar con la pieza y cortarla si hace falta. "
+       "Rango de NIV-516 estimado (15–38). Valores PROPUESTA del modelo: nivelador a 40 del canto delantero/trasero, "
+       "taco de 50, eje de manija a 40 del borde, REL-03 a 3 del muro, holgura de cajón 10, anclajes a ~130 entre ejes. "
+       "Tolerancia ±1 por confirmar con el proveedor. Calza LAT-04 → SEP: tiras de MDF 15 cortadas en obra.")
 
 # ------------------------------------------------------------------ hoja 1: conjunto
 def ortho(vista, eje_h, eje_v, eje_prof, cerca_menor, excluir=(), signo_h=1):
@@ -409,7 +477,7 @@ def hoja_conjunto(pdf, total):
     cota(ax, pl.p(xr, 0), pl.p(xr, fy0), 3, f(fy0), fs=5)
     cota(ax, pl.p(xr, fy0), pl.p(xr, fy1), 3, f"{f(fy1 - fy0)} fondo", fs=5)
     cota(ax, pl.p(xr, 0), pl.p(xr, g_hi[1]), 13, f"{f(g_hi[1])} granito", fs=5)
-    cota(ax, pl.p(pa_hi[0] + 30, 0), pl.p(pa_hi[0] + 30, pa_lo[1]), 2, f(pa_lo[1]), fs=5)
+    cota(ax, pl.p(pa_hi[0] + 30, 0), pl.p(pa_hi[0] + 30, pa_lo[1]), 2, f"{f(pa_lo[1])} granito → pata", fs=5.5)
     cota(ax, pl.p(0, -15), pl.p(s_lo[0], -15), 0, "", fs=5, ext=False) if False else None
     ax.text(*pl.p(s_hi[0] + 5, (s_lo[1] + s_hi[1]) / 2), f"SEP Y {f(s_lo[1])}–{f(s_hi[1])}", fontsize=4.8, va="center")
     # --- lateral izquierda (vista desde la pared, a la derecha del alzado, primer diedro): h = -Y, v = Z
@@ -440,7 +508,12 @@ def dibujar_pieza(ax, x, y, w, h, fi, codigos):
     """Celda de pieza: título, dibujo a escala, cotas, perforaciones, canto, lista de coordenadas."""
     l0 = codigos[0]
     notas = {getattr(S[c], "Nota", "") for c in codigos}
-    nota = notas.pop() if len(notas) == 1 else re.sub(r" cajón .*", " de cajón (ver códigos)", getattr(S[l0], "Nota", ""))
+    if len(notas) == 1:
+        nota = notas.pop()
+    elif l0[:3] == "CAJ":
+        nota = re.sub(r" cajón .*", " de cajón (ver códigos)", getattr(S[l0], "Nota", ""))
+    else:
+        nota = " / ".join(f"{c}: {getattr(S[c], 'Nota', '')}" for c in codigos)
     ax.add_patch(Rectangle((x, y), w, h, fill=False, lw=0.4, ec="#999"))
     tit = comprimir(codigos)
     ax.text(x + 2, y + h - 2, tit, fontsize=7 if len(tit) < 40 else 5.4, fontweight="bold", va="top")
@@ -454,9 +527,9 @@ def dibujar_pieza(ax, x, y, w, h, fi, codigos):
     ox = x + 12
     oy = y + 8 + (zona_h - 10 - fi["Vv"] * esc) / 2
     vi = Vista(ax, ox, oy, esc)
-    vi.rect(0, 0, fi["H"], fi["Vv"], fc="#fbf6ee", ec="k", lw=0.6)
-    for (lo, hi) in fi["huellas"]:
-        vi.rect(lo[0], lo[1], hi[0], hi[1], fill=False, ec="#757575", lw=0.5, ls="--")
+    vi.rect(0, 0, fi["H"], fi["Vv"], fc="#fbf6ee", ec="k", lw=1.4)
+    for (lo, hi, _c) in fi["huellas"]:
+        vi.rect(lo[0], lo[1], hi[0], hi[1], fill=False, ec="#757575", lw=0.7, ls="--")
     # canto: línea gruesa por fuera del borde
     off = 0.9
     for eje, lado in fi["canto"]:
@@ -467,10 +540,11 @@ def dibujar_pieza(ax, x, y, w, h, fi, codigos):
         else:
             yy = b - off if lado == "min" else d + off
             ax.plot([a, c], [yy, yy], color="#e65100", lw=1.6, solid_capstyle="butt")
-    for tp, (ph, pv), _ in fi["perf"]:
+    for tp, (ph, pv), _, cara in fi["perf"]:
         col, mk, _ = TIPOS[tp]
         px, py = vi.p(ph, pv)
-        ax.plot([px], [py], marker=mk, ms=2.4 if tp in (TOR7, TOR6) else 3, mfc="white", mec=col, mew=0.8)
+        ax.plot([px], [py], marker=mk, ms=2.6 if tp in (TOR7, TOR6) else 3.2, mfc="white" if cara == "vista" else col,
+                mec=col, mew=0.8)
     cota(ax, vi.p(0, 0), vi.p(fi["H"], 0), -4.5, f(fi["H"]))
     cota(ax, vi.p(0, 0), vi.p(0, fi["Vv"]), -4.5, f(fi["Vv"]))
     # lista de perforaciones (agrupadas por fila v)
@@ -483,26 +557,29 @@ def dibujar_pieza(ax, x, y, w, h, fi, codigos):
     else:
         lineas.append(("Sin canto", "#444"))
     por_tipo = {}
-    for tp, (ph, pv), _ in fi["perf"]:
-        por_tipo.setdefault(tp, {}).setdefault(pv, []).append(ph)
-    for tp, filas in por_tipo.items():
+    for tp, (ph, pv), _, cara in fi["perf"]:
+        por_tipo.setdefault((tp, cara), {}).setdefault(pv, []).append(ph)
+    for (tp, cara), filas in por_tipo.items():
         col = TIPOS[tp][0]
         n = sum(len(v) for v in filas.values())
-        lineas.append((f"{tp} ×{n} (h; v):", col))
+        lineas.append((f"{tp} ×{n}, entra por la cara {'vista' if cara == 'vista' else 'OCULTA'} (h; v):", col))
         for pv in sorted(filas):
             hs = "; ".join(f(v) for v in sorted(filas[pv]))
-            for parte in textwrap.wrap(f"v={f(pv)}: h={hs}", 46):
+            for parte in textwrap.wrap(f"v={f(pv)}: h={hs}", 44):
                 lineas.append(("  " + parte, "#222"))
     if fi["huellas"]:
-        vs = sorted({f"{f(lo[1])}–{f(hi[1])}" for lo, hi in fi["huellas"]})
-        for parte in textwrap.wrap(f"Corredera COR-350-CL: huella en v {', '.join(vs)}; perforar según plantilla", 50):
+        vs = sorted({f"{f(lo[1])}–{f(hi[1])}" for lo, hi, _c in fi["huellas"]})
+        caras = {c for *_x, c in fi["huellas"]}
+        donde = "AMBAS CARAS" if len(caras) == 2 else f"cara {caras.pop()}"
+        for parte in textwrap.wrap(f"Corredera COR-350-CL ({donde}): huella PROPUESTA en v {', '.join(vs)}; "
+                                   "perforar según plantilla del fabricante", 44):
             lineas.append((parte, "#616161"))
     yy = y + h - 15
-    for t, col in lineas[:22]:
-        ax.text(tx, yy, t, fontsize=4.7, color=col, va="top")
-        yy -= 2.7
-    if len(lineas) > 22:
-        ax.text(tx, yy, f"… {len(lineas) - 22} líneas más en planos-perforaciones.csv", fontsize=4.5, va="top")
+    for t, col in lineas[:30]:
+        ax.text(tx, yy, t, fontsize=5.6, color=col, va="top")
+        yy -= 2.9
+    if len(lineas) > 30:
+        ax.text(tx, yy, f"… {len(lineas) - 30} líneas más en planos-perforaciones.csv", fontsize=5.4, va="top")
 
 
 def paginar():
@@ -541,21 +618,23 @@ def main():
     for i, h in enumerate(hojas, 2):
         fig, ax = nueva_hoja(i, total, "Planos de piezas: cotas de corte, perforaciones y canteado", "indicada en cada pieza")
         ax.text(14, 281, f"Hoja {i}: piezas", fontsize=11, fontweight="bold", va="top")
-        cw, ch, x0, ytop = 132, 112, 14, 274
+        cw, ch, x0, ytop = 132, 104, 14, 274
         for fi, cod, col, fila, span in h:
             dibujar_pieza(ax, x0 + col * cw, ytop - (fila + 1) * ch, cw * span - 2, ch - 2, fi, cod)
             for c in cod:
-                for tp, (ph, pv), nota in fi["perf"]:
-                    filas_csv.append([c, tp, f(ph), f(pv), fi["vista"], nota])
-        leyenda(ax, 14, 47, compacta=True)
+                for tp, (ph, pv), nota, cara in fi["perf"]:
+                    filas_csv.append([c, tp, f(ph), f(pv), fi["vista"], cara, nota])
+        leyenda(ax, 14, 64, compacta=True)
         notas_hoja(ax, ["Medidas de corte = medidas finales (el canto de 0,45 no se descuenta). h: horizontal, v: "
                         "vertical, desde la esquina inferior izquierda de la vista indicada. Perforaciones de tornillo "
-                        "pasantes; avellanar en caras vistas y tapar con TAP-OLMO-12.", SUP], y=31.5, ancho=150)
+                        "pasantes. Marca hueca: entra por la cara dibujada; rellena: por la cara oculta. Avellanar en caras vistas y tapar con "
+                        "TAP-OLMO-12 (no en la cara superior de TEC: va contra el granito; ahí solo avellanar a ras).", SUP],
+                       y=50.5, ancho=165)
         pdf.savefig(fig); fig.savefig(os.path.join(SAL, f"planos-{i}.png"), dpi=130); plt.close(fig)
     pdf.close()
     with open(os.path.join(SAL, "planos-perforaciones.csv"), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh, delimiter=";")
-        w.writerow(["pieza", "tipo", "h_mm", "v_mm", "vista", "nota"])
+        w.writerow(["pieza", "tipo", "h_mm", "v_mm", "vista", "cara_de_entrada", "nota"])
         w.writerows(filas_csv)
     n_perf = sum(len(v) for v in PERF.values())
     print(f"ok: planos.pdf ({total} hojas), {len(GRUPOS)} grupos de piezas, {n_perf} perforaciones")

@@ -33,7 +33,7 @@ Comandos (Windows, desde esta carpeta):
   - Las manijas y la olla son `Part::Feature`: se regeneran al volver a correr el script.
 - **Grupos:** `Casco_MI`, `Casco_MD`, `Rellenos`, `Frentes`, `Cajones` (un subgrupo `CAJ-nn` por cajón), `Herrajes`, `Referencia`.
 - **Propiedades de cada objeto:** `Material`, `Grosor`, `Categoria` (`pieza` / `herraje` / `referencia`), `CodigoCatalogo`, `Nota` y `EnBOM`.
-  - Herrajes y referencias llevan `EnBOM = False`. `scripts/freecad/extraer_bom.py` ya los excluye: salen 74 tableros.
+  - Herrajes y referencias llevan `EnBOM = False`. `scripts/freecad/extraer_bom.py` ya los excluye: salen 77 tableros.
 - **Ejes:** X de izquierda a derecha visto desde la cocina: pared en X = 0, extremo libre de la barra en X = 1550.
   Y desde el canto del granito del lado cocina (los cajones abren hacia −Y). Z desde el piso.
   En el brief, "extremo izquierdo" y "pared de la derecha" están vistos desde la sala.
@@ -86,6 +86,7 @@ Cada cajón tiene 5 piezas: `CAJ-nn-CI` (costado izq.), `-CD` (costado der.), `-
 | TAC-01, 02 | 2 | 780 × 50 × 15 | tacos de retazo en la cara exterior de LAT-03 (01) y LAT-02 (02), para REL-01 |
 | REL-03 | 1 | 810 × 74 × 15 | tapa del hueco junto a la pared, lado cocina, X 3–77, Y 5–20 (junta 3 a la pared y a FRE-01..03; ajustar en obra) |
 | TAC-03 | 1 | 780 × 50 × 15 | taco de retazo en la cara exterior de LAT-04, para REL-03 |
+| TAC-04..06 | 3 | 780 × 50 × 15 | segunda capa de TAC-01..03 (taco doble 30, usuario 2026-11-29): el tornillo de REL queda a 13,5 del canto |
 | SEP-01..05 | 5 | 200 × 150 × 15 | separador de anclaje al muro (grupo `Anclaje`), de retazo: X 0–75, Y 225–375, Z 615–815 (opción A de la 2.ª revisión, elegida por el usuario). SEP-01 al muro con 2 anclajes: CHZ-COL-516x2 + TOR-MAD-12x312 si el muro es hueco, CHZ-14x278 si es concreto o macizo; capas pegadas y atornilladas; LAT-04 a SEP-05 desde dentro con `TOR-AGL-7x158` y calza de 3,5 (tiras de MDF 15 del usuario cortadas en obra). Medidas PROPUESTA |
 | FRE-01 | 1 | 493,5 × 315 × 15 | MD-B fila 1 |
 | FRE-02, 03 | 2 | 493,5 × 243 × 15 | MD-B filas 2 y 3 |
@@ -105,7 +106,7 @@ Cada cajón tiene 5 piezas: `CAJ-nn-CI` (costado izq.), `-CD` (costado der.), `-
 | CAJ-04..06-PI | 3 | 515,5 × 350 × 15 | fondos MD-A |
 | CAJ-07..09-PI | 3 | 350 × 248 × 15 | fondos MI |
 
-Total: 74 tableros (114 sólidos con herrajes y referencias; validación: 0 errores).
+Total: 77 tableros (117 sólidos con herrajes y referencias; validación: 0 errores).
 `../salidas/vista-codigos.png` muestra en planta y en alzado dónde va cada código. Interior de cajón: MD-B 417 × 320; MD-A 485,5 × 320; MI 218 × 320.
 Alto interior 270 en la fila 1 y 195 en las filas 2–3.
 
@@ -121,7 +122,7 @@ Referencias (grupo `Referencia`): `PATA-REF` (Ø80, de piso a granito), `GRANITO
 ## Decisiones de modelado y diferencias con lo indicado
 1. **REL-01 mide 97 de ancho y no ~130.** Va en el plano de los frentes (Y 5–20), así que con ~130
    chocaría con los frentes de MD-A (FRE-04..06) y de MI (FRE-07..09). Queda entre los frentes, con junta de 3 a cada lado (X 1141,5–1238,5).
-   Se fija desde el frente a los cantos de TAC-01/02 con `TOR-AGL-7x158` y las cabezas se tapan con `TAP-OLMO-12`.
+   Se fija desde el frente al eje de los tacos dobles TAC-01+04 / TAC-02+05 con `TOR-AGL-7x158` y las cabezas se tapan con `TAP-OLMO-12`.
    Los tacos asoman 2 mm del canto del casco (Y 20–70) para que REL-01 apoye sobre ellos.
 2. **Trasera única FON-01 (usuario 2026-11-29).** Reemplaza a FON-01/FON-02 embutidas y a REL-02 (y sus tacos).
    Va sobrepuesta a los cantos traseros, así que los costados bajan a 358 de fondo. Se atornilla al final y une los
@@ -143,7 +144,7 @@ Referencias (grupo `Referencia`): `PATA-REF` (Ø80, de piso a granito), `GRANITO
   - Todas las medidas de diseno §6 coinciden.
   - Retranqueos: 5 al extremo libre (X máx. 1545), 5 al frente y 5 atrás (Y máx. 395). 80 de la pared a FRE-01..03.
   - Fondo interior 358 ≥ 350.
-- `scripts/freecad/validar.py`: **114 piezas, 0 errores.** Todos los sólidos son válidos y no hay interferencias,
+- `scripts/freecad/validar.py`: **117 piezas, 0 errores.** Todos los sólidos son válidos y no hay interferencias,
   incluida la pata, el granito y la olla.
 - Prueba paramétrica: cambiar `alto_casco` en la hoja actualiza las piezas, sin objetos en error.
 

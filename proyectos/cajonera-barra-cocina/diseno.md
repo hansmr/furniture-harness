@@ -180,6 +180,23 @@ Salida: `salidas/explotado.pdf` (4 hojas A3), generado por `modelo/explotado.py`
   - Frentes: 4 `TOR-AGL-6x1` desde dentro del cajón, a 50 mm de las esquinas de la delantera.
   - El resto de uniones cara contra cara (tacos, capas de SEP) siguen la misma regla de 50 / ≤ 200.
 
+### Revisión de planos (2026-11-29): decisiones del usuario
+- **Separador SEP (A1).** Cada tornillo cruza casi 3 capas, así que se usan 3 patrones de 4 tornillos, desfasados
+  25 mm o más, que se alternan. Es una excepción a la regla 50/≤200. Coordenadas desde el canto delantero e
+  inferior de la capa:
+  - A: (35, 60), (115, 60), (35, 140), (115, 140)
+  - B: (75, 80), (75, 120), (20, 100), (130, 100)
+  - C: (35, 20), (115, 20), (35, 180), (115, 180)
+  - SEP-02 = A, SEP-03 = B, SEP-04 = C, SEP-05 = A, LAT-04 → SEP = B.
+- **Tacos dobles (A2).** `TAC-04..06` es una segunda capa pegada y atornillada a `TAC-01..03`.
+  - Los tornillos de `REL-01`/`REL-03` van al eje del taco doble, a 13,5 mm del canto visto.
+  - Los tacos se atornillan a los costados desde la cara del taco y **antes** de meter los módulos.
+  - El tornillo de taco que caiga en la franja de una corredera se sube por encima de ella.
+  - El canto delantero de `TAC-01..03` lleva canto, porque se ve por la junta.
+- **Niveladores (A3).** Centro a 70 mm del costado (`inset_niv_x`). En fondo siguen a 40.
+- **Manijas (A4).** El tornillo de `MAN-192` cruza la delantera y el frente (30 mm): se perforan los dos. El
+  largo del tornillo incluido está PENDIENTE.
+
 ## Supuestos y pendientes
 - Rango de regulación de `NIV-516`: ESTIMADO 15–38 a partir de la ficha (usuario, 2026-11-29). H = 810 lo cumple:
   25 al montar y 30 acuñado. Verificar con una pieza real antes de cortar.

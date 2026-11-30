@@ -155,6 +155,17 @@ Herrajes:
 10. **Modelo aprobado** (2026-11-29), con estos ajustes de modelado: `REL-01` de 97 de ancho, 5 mm de
     holgura al granito (se cierra al acuñar) y manijas que sobresalen ~32 mm del canto del granito.
 
+## 8. Direcciones de montaje (vista explotada; aprobadas por el usuario el 2026-11-29)
+Vistas desde la cocina:
+- Los módulos se alejan de la pata: MD hacia la pared (−X) y MI hacia el extremo libre (+X).
+- Costados hacia afuera (±X). Techos hacia arriba (+Z). Pisos y niveladores hacia abajo (−Z).
+- Cajones, frentes, manijas y tapas `REL` hacia la cocina (−Y). La trasera `FON-01` hacia la sala (+Y).
+- Separador `SEP` hacia el muro (−X).
+- Los tacos `TAC` se alejan de la cara del costado a la que van atornillados. Las correderas acompañan al costado
+  o al divisor donde van.
+
+Salida: `salidas/explotado.pdf` (4 hojas A3), generado por `modelo/explotado.py` desde el `.FCStd`.
+
 ## Supuestos y pendientes
 - Rango de regulación de `NIV-516`: ESTIMADO 15–38 a partir de la ficha (usuario, 2026-11-29). H = 810 lo cumple:
   25 al montar y 30 acuñado. Verificar con una pieza real antes de cortar.

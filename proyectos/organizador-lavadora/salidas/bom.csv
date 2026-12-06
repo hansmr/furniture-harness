@@ -1,5 +1,5 @@
 item,descripcion,cantidad,unidad,precio_unit_cop,subtotal_cop,fuente
-PVC-T-1,"Tubo PVC presión 1"" RDE 13.5 x 6 m (Pavco)",2,tubo,38900,77800,catalogos/tubos_pvc.yaml
+PVC-T-1,"Tubo PVC presión 1"" RDE 13.5 x 3 m (confirmar RDE en etiqueta)",4,tubo,19900,79600,catalogos/tubos_pvc.yaml
 PVC-TEE-1,"Tee 1"" presión, para soldar (4 de estante + 8 de esquina en lugar de codos)",12,und,PENDIENTE,,PENDIENTE precio (no encontrado en Homecenter web)
 TRX-15,Triplex Refopanel 15 mm 1220 x 2440 (ya disponible),1,hoja,0,0,usuario ya lo tiene; precio catálogo 130000
 LIS-18,Listón 18 x 30 mm (material PENDIENTE),4,und,PENDIENTE,,PENDIENTE

@@ -30,8 +30,8 @@ HOY = datetime.date.today().isoformat()
 PROYECTO = "Organizador de lavadora"
 REV = "E"
 KERF_TUBO = 4          # mm, mismo valor que config (kerf proveedor); conservador para corte manual
-LARGO_TUBO = 6000      # PVC-T-1, catálogo
-PRECIO_TUBO = 38900    # PVC-T-1, catálogo (Homecenter, 2026-11-22)
+LARGO_TUBO = 3000      # tubo de 3 m que el usuario encontró en el almacén (2026-12-06)
+PRECIO_TUBO = 19900    # tubo 1" x 3 m, precio dado por el usuario en tienda (2026-12-06)
 LARGO_LISTON_REF = None
 
 PIEZAS = g.piezas()
@@ -76,7 +76,7 @@ def generar_bom():
     tableros = [p for p in PIEZAS if p["tipo"] == "tablero"]
     listones = [p for p in PIEZAS if p["tipo"] == "liston"]
     filas = []
-    filas.append(dict(item="PVC-T-1", descripcion='Tubo PVC presión 1" RDE 13.5 x 6 m (Pavco)', cantidad=len(barras), unidad="tubo",
+    filas.append(dict(item="PVC-T-1", descripcion='Tubo PVC presión 1" RDE 13.5 x 3 m (confirmar RDE en etiqueta)', cantidad=len(barras), unidad="tubo",
                       precio_unit=PRECIO_TUBO, fuente="catalogos/tubos_pvc.yaml"))
     filas.append(dict(item="PVC-TEE-1", descripcion='Tee 1" presión, para soldar (4 de estante + 8 de esquina en lugar de codos)', cantidad=n_tee, unidad="und", precio_unit=None, fuente="PENDIENTE precio (no encontrado en Homecenter web)"))
     filas.append(dict(item="TRX-15", descripcion="Triplex Refopanel 15 mm 1220 x 2440 (ya disponible)", cantidad=1, unidad="hoja", precio_unit=0,

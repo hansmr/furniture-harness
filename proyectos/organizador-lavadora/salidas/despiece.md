@@ -6,7 +6,7 @@ Generado 2026-12-06 desde `modelo/geometria.py`. Rev. E.
 
 | Item | Descripción | Cant. | Unidad | Precio unit. COP | Subtotal COP |
 |---|---|---|---|---|---|
-| PVC-T-1 | Tubo PVC presión 1" RDE 13.5 x 6 m (Pavco) | 2 | tubo | 38.900 | 77.800 |
+| PVC-T-1 | Tubo PVC presión 1" RDE 13.5 x 3 m (confirmar RDE en etiqueta) | 4 | tubo | 19.900 | 79.600 |
 | PVC-TEE-1 | Tee 1" presión, para soldar (4 de estante + 8 de esquina en lugar de codos) | 12 | und | PENDIENTE |  |
 | TRX-15 | Triplex Refopanel 15 mm 1220 x 2440 (ya disponible) | 1 | hoja | 0 | 0 |
 | LIS-18 | Listón 18 x 30 mm (material PENDIENTE) | 4 | und | PENDIENTE |  |
@@ -19,7 +19,7 @@ Generado 2026-12-06 desde `modelo/geometria.py`. Rev. E.
 | SOL-PVC-946 | Soldadura PVC Soldaya 1/4 gal (946 cc), Soldacol; rinde ~215 uniones de 1" | 1 | tarro | 53.900 | 53.900 |
 | SEL-BAR | Sellador para madera + barniz (elección del usuario) | PENDIENTE | - | PENDIENTE |  |
 
-**Total con precios conocidos: $131.700 COP**
+**Total con precios conocidos: $133.500 COP**
 (faltan los precios marcados PENDIENTE).
 
 ## Cortes de tubo PVC 1"
@@ -41,10 +41,12 @@ Generado 2026-12-06 desde `modelo/geometria.py`. Rev. E.
 | TUB-13 | Larguero estante 2 (ancho) | 684 | TEE-09 | TEE-10 |
 | TUB-14 | Larguero estante 2 (ancho) | 684 | TEE-11 | TEE-12 |
 
-Optimización en barras de 6000 mm con 4 mm por corte:
+Optimización en barras de 3000 mm con 4 mm por corte:
 
-- Barra 1: TUB-01 (1299), TUB-03 (1299), TUB-05 (1299), TUB-07 (1299), TUB-11 (684). Sobrante 100 mm.
-- Barra 2: TUB-12 (684), TUB-13 (684), TUB-14 (684), TUB-09 (554), TUB-10 (554), TUB-02 (429), TUB-04 (429), TUB-06 (429), TUB-08 (429). Sobrante 1088 mm.
+- Barra 1: TUB-01 (1299), TUB-03 (1299). Sobrante 394 mm.
+- Barra 2: TUB-05 (1299), TUB-07 (1299). Sobrante 394 mm.
+- Barra 3: TUB-11 (684), TUB-12 (684), TUB-13 (684), TUB-14 (684). Sobrante 248 mm.
+- Barra 4: TUB-09 (554), TUB-10 (554), TUB-02 (429), TUB-04 (429), TUB-06 (429), TUB-08 (429). Sobrante 152 mm.
 
 ## Despiece de madera
 

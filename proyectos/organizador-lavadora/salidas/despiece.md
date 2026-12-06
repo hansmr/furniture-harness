@@ -1,6 +1,6 @@
 # Lista de materiales y despiece: Organizador de lavadora
 
-Generado 2026-12-06 desde `modelo/geometria.py`. Rev. D.
+Generado 2026-12-06 desde `modelo/geometria.py`. Rev. E.
 
 ## Materiales
 
@@ -26,25 +26,25 @@ Generado 2026-12-06 desde `modelo/geometria.py`. Rev. D.
 
 | Código | Descripción | Corte (mm) | Extremo A | Extremo B |
 |---|---|---|---|---|
-| TUB-01 | Paral piso-estante 1 | 1309 | TEE-05 | TEE-01 |
-| TUB-02 | Paral estante 1-estante 2 | 424 | TEE-01 | TEE-09 |
-| TUB-03 | Paral piso-estante 1 | 1309 | TEE-06 | TEE-02 |
-| TUB-04 | Paral estante 1-estante 2 | 424 | TEE-02 | TEE-10 |
-| TUB-05 | Paral piso-estante 1 | 1309 | TEE-07 | TEE-03 |
-| TUB-06 | Paral estante 1-estante 2 | 424 | TEE-03 | TEE-11 |
-| TUB-07 | Paral piso-estante 1 | 1309 | TEE-08 | TEE-04 |
-| TUB-08 | Paral estante 1-estante 2 | 424 | TEE-04 | TEE-12 |
-| TUB-09 | Larguero piso (fondo) | 564 | TEE-05 | TEE-07 |
-| TUB-10 | Larguero piso (fondo) | 564 | TEE-06 | TEE-08 |
+| TUB-01 | Paral piso-estante 1 | 1299 | TEE-05 | TEE-01 |
+| TUB-02 | Paral estante 1-estante 2 | 429 | TEE-01 | TEE-09 |
+| TUB-03 | Paral piso-estante 1 | 1299 | TEE-06 | TEE-02 |
+| TUB-04 | Paral estante 1-estante 2 | 429 | TEE-02 | TEE-10 |
+| TUB-05 | Paral piso-estante 1 | 1299 | TEE-07 | TEE-03 |
+| TUB-06 | Paral estante 1-estante 2 | 429 | TEE-03 | TEE-11 |
+| TUB-07 | Paral piso-estante 1 | 1299 | TEE-08 | TEE-04 |
+| TUB-08 | Paral estante 1-estante 2 | 429 | TEE-04 | TEE-12 |
+| TUB-09 | Larguero piso (fondo) | 554 | TEE-05 | TEE-07 |
+| TUB-10 | Larguero piso (fondo) | 554 | TEE-06 | TEE-08 |
 | TUB-11 | Larguero estante 1 (ancho) | 684 | TEE-01 | TEE-02 |
 | TUB-12 | Larguero estante 1 (ancho) | 684 | TEE-03 | TEE-04 |
-| TUB-13 | Larguero estante 2 (ancho) | 694 | TEE-09 | TEE-10 |
-| TUB-14 | Larguero estante 2 (ancho) | 694 | TEE-11 | TEE-12 |
+| TUB-13 | Larguero estante 2 (ancho) | 684 | TEE-09 | TEE-10 |
+| TUB-14 | Larguero estante 2 (ancho) | 684 | TEE-11 | TEE-12 |
 
 Optimización en barras de 6000 mm con 4 mm por corte:
 
-- Barra 1: TUB-01 (1309), TUB-03 (1309), TUB-05 (1309), TUB-07 (1309), TUB-13 (694). Sobrante 50 mm.
-- Barra 2: TUB-14 (694), TUB-11 (684), TUB-12 (684), TUB-09 (564), TUB-10 (564), TUB-02 (424), TUB-04 (424), TUB-06 (424), TUB-08 (424). Sobrante 1078 mm.
+- Barra 1: TUB-01 (1299), TUB-03 (1299), TUB-05 (1299), TUB-07 (1299), TUB-11 (684). Sobrante 100 mm.
+- Barra 2: TUB-12 (684), TUB-13 (684), TUB-14 (684), TUB-09 (554), TUB-10 (554), TUB-02 (429), TUB-04 (429), TUB-06 (429), TUB-08 (429). Sobrante 1088 mm.
 
 ## Despiece de madera
 
@@ -59,8 +59,8 @@ Optimización en barras de 6000 mm con 4 mm por corte:
 | PAN-01 | 800 | 490 | 15 |  |
 | LIS-01 | 636 | 30 | 18 |  |
 | LIS-02 | 636 | 30 | 18 |  |
-| LIS-03 | 646 | 30 | 18 |  |
-| LIS-04 | 646 | 30 | 18 |  |
+| LIS-03 | 636 | 30 | 18 |  |
+| LIS-04 | 636 | 30 | 18 |  |
 | DIA-01 | 1439 | 60 | 15 | extremos cortados a plomo (26.6° respecto al largo) |
 | DIA-02 | 1439 | 60 | 15 | extremos cortados a plomo (26.6° respecto al largo) |
 
@@ -70,7 +70,7 @@ Muescas EST-01: 59 x 59 mm en las esquinas delanteras y 59 x 38 mm en las traser
 
 - Precio de tee 1", listón (material), tornillos, arandelas, escuadras y acabado: PENDIENTE.
 - Esquinas con tee 1" en vez de codo (codo agotado); brazos de la tee: 35 mm línea recta y 40 mm salida lateral, campana 22 mm (medidas del usuario). Armar en seco y recortar.
-- Tapón 1" para las 8 bocas libres de las tees de esquina: opcional, sin precio ni referencia en catálogo.
+- Bocas libres de las tees de esquina: abajo miran al piso (la tee apoya en su borde) y arriba quedan tapadas por EST-02. No llevan tapón.
 - Kerf de 4 mm aplicado también al corte de tubo (valor de la config para el proveedor).
 - El triplex ya lo tiene el usuario: costo 0 en el total.
 - Laterales LAT-01 a LAT-04 de 100 mm (rango pedido 80-100 mm); 3 tornillos TOR-4 por lateral: propuesta.

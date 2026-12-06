@@ -27,8 +27,9 @@ MARGEN_ESTANTE = 40      # del eje del paral al borde del estante
 Z_EST1 = 1360            # eje de las tees del estante 1 (estante apoya en z+35)
 Z_EST2 = 1815            # eje de las tees del estante 2
 # Estante 2 es el remate superior: tees de esquina arriba, sin largueros por encima.
-# Esquinas de piso y de arriba: tee 1" en vez de codo (codo agotado, usuario 2026-12-06). El paral entra por la
-# salida lateral y el larguero por una boca de la línea recta; la otra boca queda libre (tapón opcional).
+# Esquinas de piso y de arriba: tee 1" en vez de codo (codo agotado, usuario 2026-12-06), montada igual que la del
+# estante 1: línea recta vertical (paral) y larguero en la salida lateral. La boca libre mira al piso (abajo, la tee
+# apoya en su borde; idea del usuario 2026-12-06) o queda tapada por el estante 2 (arriba). Sin tapones.
 # Estantes SIN perforaciones (usuario 2026-11-22): van entre parales, apoyados en listones
 # sobre los largueros. Fijación con tornillos que atraviesan el tubo (usuario 2026-11-22), sin abrazaderas.
 HOLGURA_PARAL = 2        # holgura del estante contra el tubo/tee, por lado
@@ -46,7 +47,7 @@ ESCUADRAS_PARED = 2              # antivuelco: confirmado por el usuario 2026-11
 # Laterales de estante (usuario 2026-11-28: "8-10 cm" para que no se caigan los envases de lado)
 ALTO_LATERAL = 100               # dentro del rango pedido (80-100); se toma el máximo
 TORNILLOS_LATERAL = 3            # PROPUESTA: desde abajo, a través del estante al canto del lateral (extremos y centro)
-Z_PISO = TEE["de"] / 2   # eje de las tees de esquina del piso
+Z_PISO = TEE["largo"] / 2   # eje de las tees del piso: la boca libre apoya en el piso
 HOLGURA_MANO = 100       # sobre la tapa abierta
 
 
@@ -99,14 +100,12 @@ def piezas():
     for (x, y) in esquinas:  # estante 1: línea recta vertical (parales), salida lateral al larguero
         p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_EST1), ramas=[(0, 0, 1), (0, 0, -1), (-1 if x > 0 else 1, 0, 0)],
                       brazos=[BRAZO_RUN, BRAZO_RUN, BRAZO_RAMAL])); t += 1
-    for (x, y) in esquinas:  # piso: salida lateral hacia arriba (paral), línea recta en Y (larguero + boca libre)
-        si = -1 if y > 0 else 1
-        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_PISO), ramas=[(0, 0, 1), (0, si, 0), (0, -si, 0)],
-                      brazos=[BRAZO_RAMAL, BRAZO_RUN, BRAZO_RUN], libre=2)); t += 1
-    for (x, y) in esquinas:  # arriba: salida lateral hacia abajo (paral), línea recta en X (larguero + boca libre)
-        si = -1 if x > 0 else 1
-        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_EST2), ramas=[(0, 0, -1), (si, 0, 0), (-si, 0, 0)],
-                      brazos=[BRAZO_RAMAL, BRAZO_RUN, BRAZO_RUN], libre=2)); t += 1
+    for (x, y) in esquinas:  # piso: paral arriba, boca libre al piso, larguero en Y por la salida lateral
+        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_PISO), ramas=[(0, 0, 1), (0, 0, -1), (0, -1 if y > 0 else 1, 0)],
+                      brazos=[BRAZO_RUN, BRAZO_RUN, BRAZO_RAMAL], libre=1)); t += 1
+    for (x, y) in esquinas:  # arriba: paral abajo, boca libre arriba (bajo el estante 2), larguero en X por la salida lateral
+        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_EST2), ramas=[(0, 0, -1), (0, 0, 1), (-1 if x > 0 else 1, 0, 0)],
+                      brazos=[BRAZO_RUN, BRAZO_RUN, BRAZO_RAMAL], libre=1)); t += 1
     lx, ly = dims_estante()
     l = 1
     for i, z in enumerate((Z_EST1, Z_EST2), 1):
@@ -116,7 +115,7 @@ def piezas():
         p.append(dict(codigo=f"EST-{i:02d}", tipo="tablero", origen=(-lx/2, y_fr, z + r_run), dims=(lx, y_fo - y_fr, TRIPLEX),
                       perforaciones=[], muesca=mus))
         for sy in (-1, 1):  # listones sobre largueros, entre las bocas de las tees
-            brazo = BRAZO_RAMAL if i == 1 else BRAZO_RUN   # est. 1: larguero en la salida lateral; est. 2: en la línea recta
+            brazo = BRAZO_RAMAL   # el larguero entra por la salida lateral en ambos estantes
             largo = 2 * (CX - brazo) - 2 * HOLGURA_PARAL
             p.append(dict(codigo=f"LIS-{l:02d}", tipo="liston", origen=(-largo/2, sy*CY - LISTON["ancho"]/2, z + r_run - LISTON["alto"]),
                           dims=(largo, LISTON["ancho"], LISTON["alto"]), perforaciones=[])); l += 1

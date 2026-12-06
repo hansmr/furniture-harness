@@ -28,7 +28,7 @@ SAL = os.path.join(AQUI, "..", "salidas")
 os.makedirs(SAL, exist_ok=True)
 HOY = datetime.date.today().isoformat()
 PROYECTO = "Organizador de lavadora"
-REV = "D"
+REV = "E"
 KERF_TUBO = 4          # mm, mismo valor que config (kerf proveedor); conservador para corte manual
 LARGO_TUBO = 6000      # PVC-T-1, catálogo
 PRECIO_TUBO = 38900    # PVC-T-1, catálogo (Homecenter, 2026-11-22)
@@ -162,7 +162,7 @@ def generar_bom():
            "## Supuestos y pendientes", "",
            "- Precio de tee 1\", listón (material), tornillos, arandelas, escuadras y acabado: PENDIENTE.",
            f"- Esquinas con tee 1\" en vez de codo (codo agotado); brazos de la tee: {g.BRAZO_RUN:.0f} mm línea recta y {g.BRAZO_RAMAL:.0f} mm salida lateral, campana {g.CAMPANA_1} mm (medidas del usuario). Armar en seco y recortar.",
-           "- Tapón 1\" para las 8 bocas libres de las tees de esquina: opcional, sin precio ni referencia en catálogo.",
+           "- Bocas libres de las tees de esquina: abajo miran al piso (la tee apoya en su borde) y arriba quedan tapadas por EST-02. No llevan tapón.",
            f"- Kerf de {KERF_TUBO} mm aplicado también al corte de tubo (valor de la config para el proveedor).",
            "- El triplex ya lo tiene el usuario: costo 0 en el total.",
            f"- Laterales LAT-01 a LAT-04 de {g.ALTO_LATERAL} mm (rango pedido 80-100 mm); {g.TORNILLOS_LATERAL} tornillos TOR-4 por lateral: propuesta."]
@@ -526,7 +526,7 @@ def pasos_guia():
         ("1. Cortar los tubos",
          [f"Corta los 14 tramos de tubo de 1\" según la tabla: {cortes_txt}.",
           "Marca cada tramo con su código (cinta o marcador). Lija las rebabas.",
-          "Ojo: en cada tee el tubo entra 13 mm por la línea recta y 18 mm por la salida lateral; por eso los largueros de arriba y del piso son más largos que los del estante 1."]),
+          "Ojo: en cada tee el tubo entra 13 mm por la línea recta y 18 mm por la salida lateral; los cortes de la tabla ya lo tienen en cuenta."]),
         ("2. Preparar la madera",
          [f"Corta EST-01 ({PIEZAS_D['EST-01'][0]:.0f} x {PIEZAS_D['EST-01'][1]:.0f}), EST-02 ({PIEZAS_D['EST-02'][0]:.0f} x {PIEZAS_D['EST-02'][1]:.0f}) "
           f"y PAN-01 ({PIEZAS_D['PAN-01'][0]:.0f} x {PIEZAS_D['PAN-01'][2]:.0f}) del triplex de 15 mm.",
@@ -535,10 +535,10 @@ def pasos_guia():
           f"Corta los 4 laterales: LAT-01 y LAT-02 de {PIEZAS_D['LAT-01'][1]:.0f} x {g.ALTO_LATERAL} mm (estante 1) y LAT-03 y LAT-04 de {PIEZAS_D['LAT-03'][1]:.0f} x {g.ALTO_LATERAL} mm (estante 2).",
           "Lija, aplica sellador y luego barniz a todas las piezas de madera ANTES de armar (zona húmeda). Deja secar según el fabricante."]),
         ("3. Armado en seco de la estructura",
-         ["Base: une cada larguero del piso (TUB-09, TUB-10, 564 mm) con dos tees de esquina (TEE-05 a TEE-08): el larguero entra por una boca de la línea recta, la salida lateral mira hacia arriba y la otra boca recta queda libre hacia afuera (adelante o atrás).",
-          "Mete los parales inferiores (1309 mm) en las salidas laterales de las tees del piso y pon una tee arriba de cada uno (TEE-01 a TEE-04), con la salida lateral hacia el centro del mueble.",
+         ["Base: une cada larguero del piso (TUB-09, TUB-10, 554 mm) con dos tees (TEE-05 a TEE-08) por su salida lateral. Las tees quedan paradas: una boca mira al piso (es el apoyo) y la otra hacia arriba.",
+          "Mete los parales inferiores (1299 mm) en la boca de arriba de las tees del piso y pon una tee arriba de cada uno (TEE-01 a TEE-04), con la salida lateral hacia el centro del mueble.",
           "Une las tees de adelante con un larguero de 684 mm (TUB-11) y las de atrás con otro (TUB-12).",
-          "Mete los parales superiores (424 mm) en las tees y remata con las tees de arriba (TEE-09 a TEE-12): el paral entra por la salida lateral, el larguero de 694 mm (TUB-13, TUB-14) por una boca recta y la otra boca queda libre hacia el costado.",
+          "Mete los parales superiores (429 mm) en las tees y remata con las tees de arriba (TEE-09 a TEE-12), paradas igual: el paral entra por abajo, el larguero de 684 mm (TUB-13, TUB-14) por la salida lateral y la boca de arriba queda libre, tapada luego por EST-02.",
           "Comprueba que no esté torcida: mide las dos diagonales de cada cara; deben ser iguales. Ajusta antes de soldar."]),
         ("4. Soldar las uniones",
          ["Desarma unión por unión, aplica soldadura PVC en el tubo y en la campana, y encaja girando un cuarto de vuelta.",
@@ -576,7 +576,7 @@ def pasos_guia():
           "Carga recomendada (estimación, no ensayo): hasta 15-20 kg por estante, lo pesado abajo.",
           "No la hales desde arriba, y no la uses cargada antes de fijar las escuadras: sin ellas, unos 6 kg de fuerza arriba la pueden volcar."]),
         ("Supuestos y pendientes",
-         ["Esquinas con tee 1\" en vez de codo (codo agotado). Las 8 bocas libres pueden taparse con tapón 1\" (opcional, sin referencia en catálogo).",
+         ["Esquinas con tee 1\" en vez de codo (codo agotado). Bocas libres: abajo miran al piso, arriba las tapa EST-02; no llevan tapón.",
           "Material del listón de 18 mm, modelo exacto de tornillos, arandelas y soldadura: PENDIENTE.",
           "Posición de tornillos (1/4 y 3/4 del listón) es una propuesta, no está modelada.",
           f"Laterales de {g.ALTO_LATERAL} mm (rango pedido 80-100 mm) y {g.TORNILLOS_LATERAL} tornillos por lateral: propuesta. El tornillo al canto de triplex de 15 mm aguanta empujones leves, no para colgar peso.",

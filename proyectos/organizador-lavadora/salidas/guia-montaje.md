@@ -1,6 +1,6 @@
 # Guía de montaje e instalación: Organizador de lavadora
 
-Rev. D, 2026-12-06. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
+Rev. E, 2026-12-06. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## Antes de empezar
 
@@ -10,9 +10,9 @@ Rev. D, 2026-12-06. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## 1. Cortar los tubos
 
-- Corta los 14 tramos de tubo de 1" según la tabla: TUB-01: 1309 mm; TUB-02: 424 mm; TUB-03: 1309 mm; TUB-04: 424 mm; TUB-05: 1309 mm; TUB-06: 424 mm; TUB-07: 1309 mm; TUB-08: 424 mm; TUB-09: 564 mm; TUB-10: 564 mm; TUB-11: 684 mm; TUB-12: 684 mm; TUB-13: 694 mm; TUB-14: 694 mm.
+- Corta los 14 tramos de tubo de 1" según la tabla: TUB-01: 1299 mm; TUB-02: 429 mm; TUB-03: 1299 mm; TUB-04: 429 mm; TUB-05: 1299 mm; TUB-06: 429 mm; TUB-07: 1299 mm; TUB-08: 429 mm; TUB-09: 554 mm; TUB-10: 554 mm; TUB-11: 684 mm; TUB-12: 684 mm; TUB-13: 684 mm; TUB-14: 684 mm.
 - Marca cada tramo con su código (cinta o marcador). Lija las rebabas.
-- Ojo: en cada tee el tubo entra 13 mm por la línea recta y 18 mm por la salida lateral; por eso los largueros de arriba y del piso son más largos que los del estante 1.
+- Ojo: en cada tee el tubo entra 13 mm por la línea recta y 18 mm por la salida lateral; los cortes de la tabla ya lo tienen en cuenta.
 
 ## 2. Preparar la madera
 
@@ -24,10 +24,10 @@ Rev. D, 2026-12-06. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## 3. Armado en seco de la estructura
 
-- Base: une cada larguero del piso (TUB-09, TUB-10, 564 mm) con dos tees de esquina (TEE-05 a TEE-08): el larguero entra por una boca de la línea recta, la salida lateral mira hacia arriba y la otra boca recta queda libre hacia afuera (adelante o atrás).
-- Mete los parales inferiores (1309 mm) en las salidas laterales de las tees del piso y pon una tee arriba de cada uno (TEE-01 a TEE-04), con la salida lateral hacia el centro del mueble.
+- Base: une cada larguero del piso (TUB-09, TUB-10, 554 mm) con dos tees (TEE-05 a TEE-08) por su salida lateral. Las tees quedan paradas: una boca mira al piso (es el apoyo) y la otra hacia arriba.
+- Mete los parales inferiores (1299 mm) en la boca de arriba de las tees del piso y pon una tee arriba de cada uno (TEE-01 a TEE-04), con la salida lateral hacia el centro del mueble.
 - Une las tees de adelante con un larguero de 684 mm (TUB-11) y las de atrás con otro (TUB-12).
-- Mete los parales superiores (424 mm) en las tees y remata con las tees de arriba (TEE-09 a TEE-12): el paral entra por la salida lateral, el larguero de 694 mm (TUB-13, TUB-14) por una boca recta y la otra boca queda libre hacia el costado.
+- Mete los parales superiores (429 mm) en las tees y remata con las tees de arriba (TEE-09 a TEE-12), paradas igual: el paral entra por abajo, el larguero de 684 mm (TUB-13, TUB-14) por la salida lateral y la boca de arriba queda libre, tapada luego por EST-02.
 - Comprueba que no esté torcida: mide las dos diagonales de cada cara; deben ser iguales. Ajusta antes de soldar.
 
 ## 4. Soldar las uniones
@@ -81,7 +81,7 @@ Rev. D, 2026-12-06. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## Supuestos y pendientes
 
-- Esquinas con tee 1" en vez de codo (codo agotado). Las 8 bocas libres pueden taparse con tapón 1" (opcional, sin referencia en catálogo).
+- Esquinas con tee 1" en vez de codo (codo agotado). Bocas libres: abajo miran al piso, arriba las tapa EST-02; no llevan tapón.
 - Material del listón de 18 mm, modelo exacto de tornillos, arandelas y soldadura: PENDIENTE.
 - Posición de tornillos (1/4 y 3/4 del listón) es una propuesta, no está modelada.
 - Laterales de 100 mm (rango pedido 80-100 mm) y 3 tornillos por lateral: propuesta. El tornillo al canto de triplex de 15 mm aguanta empujones leves, no para colgar peso.

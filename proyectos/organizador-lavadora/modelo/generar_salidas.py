@@ -28,7 +28,7 @@ SAL = os.path.join(AQUI, "..", "salidas")
 os.makedirs(SAL, exist_ok=True)
 HOY = datetime.date.today().isoformat()
 PROYECTO = "Organizador de lavadora"
-REV = "C"
+REV = "D"
 KERF_TUBO = 4          # mm, mismo valor que config (kerf proveedor); conservador para corte manual
 LARGO_TUBO = 6000      # PVC-T-1, catálogo
 PRECIO_TUBO = 38900    # PVC-T-1, catálogo (Homecenter, 2026-11-22)
@@ -37,7 +37,6 @@ LARGO_LISTON_REF = None
 PIEZAS = g.piezas()
 CORTES = dict(g.longitudes_corte())
 R_RUN = g.TEE["largo"] / 2
-BRAZO_CODO = min(g.CODO["extremos"]) - g.CODO["de"] / 2
 
 
 def desc_tubo(p):
@@ -74,14 +73,12 @@ def generar_bom():
     tubos = [(c, L) for c, L in CORTES.items()]
     barras = optimizar_barras(tubos, LARGO_TUBO, KERF_TUBO)
     n_tee = sum(1 for p in PIEZAS if p["tipo"] == "tee")
-    n_codo = sum(1 for p in PIEZAS if p["tipo"] == "codo")
     tableros = [p for p in PIEZAS if p["tipo"] == "tablero"]
     listones = [p for p in PIEZAS if p["tipo"] == "liston"]
     filas = []
     filas.append(dict(item="PVC-T-1", descripcion='Tubo PVC presión 1" RDE 13.5 x 6 m (Pavco)', cantidad=len(barras), unidad="tubo",
                       precio_unit=PRECIO_TUBO, fuente="catalogos/tubos_pvc.yaml"))
-    filas.append(dict(item="PVC-TEE-1", descripcion='Tee 1" presión, para soldar', cantidad=n_tee, unidad="und", precio_unit=None, fuente="PENDIENTE precio (no encontrado en Homecenter web)"))
-    filas.append(dict(item="PVC-COD-1", descripcion='Codo 90° 1" presión, para soldar (Pavco, 04755)', cantidad=n_codo, unidad="und", precio_unit=2100, fuente="catalogos/tubos_pvc.yaml (Homecenter 2026-11-23)"))
+    filas.append(dict(item="PVC-TEE-1", descripcion='Tee 1" presión, para soldar (4 de estante + 8 de esquina en lugar de codos)', cantidad=n_tee, unidad="und", precio_unit=None, fuente="PENDIENTE precio (no encontrado en Homecenter web)"))
     filas.append(dict(item="TRX-15", descripcion="Triplex Refopanel 15 mm 1220 x 2440 (ya disponible)", cantidad=1, unidad="hoja", precio_unit=0,
                       fuente="usuario ya lo tiene; precio catálogo 130000"))
     filas.append(dict(item="LIS-18", descripcion=f"Listón 18 x {g.LISTON['ancho']} mm (material PENDIENTE)", cantidad=len(listones), unidad="und",
@@ -164,7 +161,8 @@ def generar_bom():
     md += ["", f"Muescas EST-01: {mx} x {mf} mm en las esquinas delanteras y {mx} x {mb} mm en las traseras.", "",
            "## Supuestos y pendientes", "",
            "- Precio de tee 1\", listón (material), tornillos, arandelas, escuadras y acabado: PENDIENTE.",
-           f"- Campana del codo 1\" supuesta igual a la tee ({g.CAMPANA_CODO} mm); brazo del codo tomado del menor medido. Armar en seco y recortar.",
+           f"- Esquinas con tee 1\" en vez de codo (codo agotado); brazos de la tee: {g.BRAZO_RUN:.0f} mm línea recta y {g.BRAZO_RAMAL:.0f} mm salida lateral, campana {g.CAMPANA_1} mm (medidas del usuario). Armar en seco y recortar.",
+           "- Tapón 1\" para las 8 bocas libres de las tees de esquina: opcional, sin precio ni referencia en catálogo.",
            f"- Kerf de {KERF_TUBO} mm aplicado también al corte de tubo (valor de la config para el proveedor).",
            "- El triplex ya lo tiene el usuario: costo 0 en el total.",
            f"- Laterales LAT-01 a LAT-04 de {g.ALTO_LATERAL} mm (rango pedido 80-100 mm); {g.TORNILLOS_LATERAL} tornillos TOR-4 por lateral: propuesta."]
@@ -232,8 +230,7 @@ def proyectar(p, vista):
                 out.append(("rect", (x0, y0 - r), x1 - x0, 2 * r))
     elif p["tipo"] in ("tee", "codo"):
         c = np.array(p["centro"]); rr = 20
-        arm = R_RUN if p["tipo"] == "tee" else BRAZO_CODO
-        for d in p["ramas"]:
+        for d, arm in zip(p["ramas"], p["brazos"]):
             e = c + np.array(d) * arm
             u, v = (c[ix], c[iy]), (e[ix], e[iy])
             if abs(u[0] - v[0]) < 1e-6 and abs(u[1] - v[1]) < 1e-6:
@@ -421,7 +418,7 @@ def generar_planos():
                         fontsize=6.2, family="monospace"); ty -= 4.6
         ty -= 4
         ax.text(tx, ty, f"Corte = distancia entre centros - (centro a fondo de campana) en cada extremo.\n"
-                f"Tee: {R_RUN:.0f} - {g.CAMPANA_1} = {R_RUN - g.CAMPANA_1:.0f} mm.  Codo: {BRAZO_CODO:.0f} - {g.CAMPANA_CODO} = {BRAZO_CODO - g.CAMPANA_CODO:.0f} mm (campana supuesta).\n"
+                f"Tee, línea recta: {g.BRAZO_RUN:.0f} - {g.CAMPANA_1} = {g.BRAZO_RUN - g.CAMPANA_1:.0f} mm.  Tee, salida lateral: {g.BRAZO_RAMAL:.0f} - {g.CAMPANA_1} = {g.BRAZO_RAMAL - g.CAMPANA_1:.0f} mm.\n"
                 "Armar en seco antes de soldar; recortar si sobra.", fontsize=6.2, va="top")
         pdf.savefig(fig); plt.close(fig)
 
@@ -483,8 +480,7 @@ def generar_explotado():
                 etiquetas.append((m, p["codigo"]))
         elif p["tipo"] in ("tee", "codo"):
             c = np.array(p["centro"]) + [0, 0, dz]
-            arm = R_RUN if p["tipo"] == "tee" else BRAZO_CODO
-            for d in p["ramas"]:
+            for d, arm in zip(p["ramas"], p["brazos"]):
                 cil3d(ax, c, c + np.array(d) * arm, 20, "#90a4ae")
             if p["centro"][0] < 0 and p["centro"][1] < 0:
                 etiquetas.append((c, p["codigo"]))
@@ -530,7 +526,7 @@ def pasos_guia():
         ("1. Cortar los tubos",
          [f"Corta los 14 tramos de tubo de 1\" según la tabla: {cortes_txt}.",
           "Marca cada tramo con su código (cinta o marcador). Lija las rebabas.",
-          "Los cortes que llegan a un codo usan una campana supuesta de 22 mm: si sobra, recorta en el armado en seco."]),
+          "Ojo: en cada tee el tubo entra 13 mm por la línea recta y 18 mm por la salida lateral; por eso los largueros de arriba y del piso son más largos que los del estante 1."]),
         ("2. Preparar la madera",
          [f"Corta EST-01 ({PIEZAS_D['EST-01'][0]:.0f} x {PIEZAS_D['EST-01'][1]:.0f}), EST-02 ({PIEZAS_D['EST-02'][0]:.0f} x {PIEZAS_D['EST-02'][1]:.0f}) "
           f"y PAN-01 ({PIEZAS_D['PAN-01'][0]:.0f} x {PIEZAS_D['PAN-01'][2]:.0f}) del triplex de 15 mm.",
@@ -539,37 +535,37 @@ def pasos_guia():
           f"Corta los 4 laterales: LAT-01 y LAT-02 de {PIEZAS_D['LAT-01'][1]:.0f} x {g.ALTO_LATERAL} mm (estante 1) y LAT-03 y LAT-04 de {PIEZAS_D['LAT-03'][1]:.0f} x {g.ALTO_LATERAL} mm (estante 2).",
           "Lija, aplica sellador y luego barniz a todas las piezas de madera ANTES de armar (zona húmeda). Deja secar según el fabricante."]),
         ("3. Armado en seco de la estructura",
-         ["Base: une cada larguero del piso (TUB-09, TUB-10) con dos codos del piso, con las bocas libres hacia arriba.",
-          "Mete los parales inferiores (1309 mm) en los codos del piso y pon una tee arriba de cada uno, con la salida lateral hacia el centro del mueble.",
-          "Une las tees de adelante con un larguero de 694 mm y las de atrás con otro.",
-          "Mete los parales superiores (424 mm) en las tees y remata con los codos de arriba, unidos por los largueros de 684 mm.",
+         ["Base: une cada larguero del piso (TUB-09, TUB-10, 564 mm) con dos tees de esquina (TEE-05 a TEE-08): el larguero entra por una boca de la línea recta, la salida lateral mira hacia arriba y la otra boca recta queda libre hacia afuera (adelante o atrás).",
+          "Mete los parales inferiores (1309 mm) en las salidas laterales de las tees del piso y pon una tee arriba de cada uno (TEE-01 a TEE-04), con la salida lateral hacia el centro del mueble.",
+          "Une las tees de adelante con un larguero de 684 mm (TUB-11) y las de atrás con otro (TUB-12).",
+          "Mete los parales superiores (424 mm) en las tees y remata con las tees de arriba (TEE-09 a TEE-12): el paral entra por la salida lateral, el larguero de 694 mm (TUB-13, TUB-14) por una boca recta y la otra boca queda libre hacia el costado.",
           "Comprueba que no esté torcida: mide las dos diagonales de cada cara; deben ser iguales. Ajusta antes de soldar."]),
         ("4. Soldar las uniones",
          ["Desarma unión por unión, aplica soldadura PVC en el tubo y en la campana, y encaja girando un cuarto de vuelta.",
           "Suelda ahora solo la parte de abajo: base, parales inferiores, tees y largueros del estante 1. "
-          "Retira los parales superiores, los codos de arriba y sus largueros; se montan después de poner EST-01 (con sus laterales no pasa por el marco de arriba).",
+          "Retira los parales superiores, las tees de arriba y sus largueros; se montan después de poner EST-01 (con sus laterales no pasa por el marco de arriba).",
           "Vuelve a medir diagonales mientras la soldadura está fresca. Deja curar según el fabricante antes de cargar."]),
         ("5. Listones sobre los largueros",
          [f"En cada larguero de estante haz 2 huecos pasantes de {g.BROCA_PASO_TUBO} mm, de abajo hacia arriba, a 1/4 y 3/4 del largo.",
-          f"Apoya el listón encima (entre las bocas de las tees o codos) y atorníllalo desde abajo con {h['TOR-1']['cantidad']} tornillos TOR-1 en total (1-3/4\" con arandela)."]),
+          f"Apoya el listón encima (entre las bocas de las tees) y atorníllalo desde abajo con {h['TOR-1']['cantidad']} tornillos TOR-1 en total (1-3/4\" con arandela)."]),
         ("6. Estante 1",
          [f"En la mesa, pon LAT-01 y LAT-02 de canto sobre los bordes izquierdo y derecho de EST-01, entre las muescas, al ras del borde. "
           f"Atorníllalos desde abajo con {g.TORNILLOS_LATERAL} tornillos TOR-4 cada uno (extremos y centro), con hueco guía en el canto.",
           "Baja EST-01 sobre las tees y los listones: las muescas rodean los parales.",
           "Atornilla desde arriba al listón: 2 tornillos TOR-2 (1-1/4\") por listón."]),
         ("6b. Marco de arriba",
-         ["Mete los parales superiores en las tees, pon los codos de arriba y sus largueros (con sus listones), y suelda esas uniones.",
+         ["Mete los parales superiores en las tees, pon las tees de arriba y sus largueros (con sus listones), y suelda esas uniones.",
           "Vuelve a medir las diagonales antes de que seque."]),
         ("7. Panel trasero",
-         ["Apoya PAN-01 detrás de los parales del fondo, desde el estante 1 hasta los codos de arriba.",
+         ["Apoya PAN-01 detrás de los parales del fondo, desde el estante 1 hasta las tees de arriba.",
           f"Atorníllalo a los parales con {h['TOR-3']['cantidad']} tornillos TOR-3 (2\"), 2 por paral. La punta asoma ~2 mm por delante del paral."]),
         ("7b. Diagonales laterales",
          [f"Corta DIA-01 y DIA-02 del sobrante de triplex: {round(g.largo_diagonal([q for q in PIEZAS if q['tipo']=='diagonal'][0]))} x {g.DIAGONAL['ancho']} mm, con los extremos a plomo (plano hoja 2).",
-          "Colócalas por fuera de cada costado, de abajo adelante hacia arriba atrás, apoyadas contra tees y codos.",
+          "Colócalas por fuera de cada costado, de abajo adelante hacia arriba atrás, apoyadas contra las tees.",
           f"Atornilla cada extremo al paral con un tornillo TOR-3 que atraviese el tubo (hueco previo de {g.BROCA_PASO_TUBO} mm en el PVC)."]),
         ("8. Estante 2",
          [f"En la mesa, atornilla LAT-03 y LAT-04 de canto sobre los bordes izquierdo y derecho de EST-02, de frente a fondo, con {g.TORNILLOS_LATERAL} tornillos TOR-4 cada uno desde abajo.",
-          "Pon EST-02 encima de los codos y listones de arriba, tapando el borde superior del panel.",
+          "Pon EST-02 encima de las tees y listones de arriba, tapando el borde superior del panel.",
           "Atornilla desde arriba al listón: 2 tornillos TOR-2 por listón."]),
         ("9. Instalación",
          ["Coloca el mueble sobre la lavadora sin que la toque en ningún punto.",
@@ -580,7 +576,7 @@ def pasos_guia():
           "Carga recomendada (estimación, no ensayo): hasta 15-20 kg por estante, lo pesado abajo.",
           "No la hales desde arriba, y no la uses cargada antes de fijar las escuadras: sin ellas, unos 6 kg de fuerza arriba la pueden volcar."]),
         ("Supuestos y pendientes",
-         ["Campana del codo 1\" supuesta en 22 mm (igual a la tee).",
+         ["Esquinas con tee 1\" en vez de codo (codo agotado). Las 8 bocas libres pueden taparse con tapón 1\" (opcional, sin referencia en catálogo).",
           "Material del listón de 18 mm, modelo exacto de tornillos, arandelas y soldadura: PENDIENTE.",
           "Posición de tornillos (1/4 y 3/4 del listón) es una propuesta, no está modelada.",
           f"Laterales de {g.ALTO_LATERAL} mm (rango pedido 80-100 mm) y {g.TORNILLOS_LATERAL} tornillos por lateral: propuesta. El tornillo al canto de triplex de 15 mm aguanta empujones leves, no para colgar peso.",

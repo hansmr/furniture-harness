@@ -43,7 +43,7 @@ diámetro exterior del cuerpo de la tee, largo total de la tee, altura de la lav
 
 ## Supuestos y pendientes
 - Precio de la tee 1".
-- Medidas del codo 1" (el modelo usa las de la tee).
+- Codo 1" agotado (usuario 2026-12-06): las 8 esquinas usan tee 1" (paral por la salida lateral, larguero por la línea recta, una boca libre). Brazos de la tee: 35 mm recta, 40 mm lateral; campana 22 mm.
 - Material del listón de 18 mm.
 - Solo cabe un nivel con 350 mm libres; el estante 2 queda como remate con 215 mm hasta el techo (opción propuesta, pendiente de confirmar).
 - Fondo real de la lavadora (ficha dice 540 y 560 mm); se usa 560 para holguras.

@@ -13,10 +13,12 @@ TUBO_DE = 33.40          # 1" RDE 13.5, Pavco
 TEE = dict(de=40, largo=70, alto=60)   # tee 1", medido por el usuario (7 x 6 x 4 cm)
 CODO = dict(de=40, extremos=(60, 65))  # codo 90° 1", medido por el usuario: 6 x 4 x 6,5 cm
 # Brazo desde el eje = extremo - de/2 -> 40 y 45 mm. Se usa el menor (corte más largo; se ajusta en seco).
-CAMPANA_CODO = 22        # SUPUESTO: igual a la tee (misma serie). Confirmar en armado en seco.
+CAMPANA_CODO = 22        # (ya no se usa: codo agotado, reemplazado por tees, usuario 2026-12-06)
 TRIPLEX = 15             # TRX-15
 CAMPANA_1 = 22           # profundidad de campana tee 1", medido por el usuario
 ENVASE_MAX = 350         # altura máxima de envases, usuario
+BRAZO_RUN = TEE["largo"] / 2               # 35: del centro a la boca de la línea recta
+BRAZO_RAMAL = TEE["alto"] - TEE["de"] / 2  # 40: del centro a la boca de la salida lateral
 
 # --- PROPUESTA (para aprobar) ---
 CX = 360                 # mitad de distancia entre ejes de parales en X
@@ -24,7 +26,10 @@ CY = 295                 # mitad de distancia entre ejes de parales en Y
 MARGEN_ESTANTE = 40      # del eje del paral al borde del estante
 Z_EST1 = 1360            # eje de las tees del estante 1 (estante apoya en z+35)
 Z_EST2 = 1815            # eje de las tees del estante 2
-# Estante 2 es el remate superior: codos arriba, sin largueros por encima.
+# Estante 2 es el remate superior: tees de esquina arriba, sin largueros por encima.
+# Esquinas de piso y de arriba: tee 1" en vez de codo (codo agotado, usuario 2026-12-06), montada igual que la del
+# estante 1: línea recta vertical (paral) y larguero en la salida lateral. La boca libre mira al piso (abajo, la tee
+# apoya en su borde; idea del usuario 2026-12-06) o queda tapada por el estante 2 (arriba). Sin tapones.
 # Estantes SIN perforaciones (usuario 2026-11-22): van entre parales, apoyados en listones
 # sobre los largueros. Fijación con tornillos que atraviesan el tubo (usuario 2026-11-22), sin abrazaderas.
 HOLGURA_PARAL = 2        # holgura del estante contra el tubo/tee, por lado
@@ -39,7 +44,10 @@ HOLGURA_ENVASE = 20
 DIAGONAL = dict(ancho=60, espesor=TRIPLEX, z_bajo=110, z_alto_margen=70)  # tira de triplex 15 mm por fuera de cada costado
 TORNILLOS_DIAGONAL = 2           # uno en cada paral, atravesando el tubo
 ESCUADRAS_PARED = 2              # antivuelco: confirmado por el usuario 2026-11-22
-Z_PISO = TEE["de"] / 2   # eje de los codos del piso
+# Laterales de estante (usuario 2026-11-28: "8-10 cm" para que no se caigan los envases de lado)
+ALTO_LATERAL = 100               # dentro del rango pedido (80-100); se toma el máximo
+TORNILLOS_LATERAL = 3            # PROPUESTA: desde abajo, a través del estante al canto del lateral (extremos y centro)
+Z_PISO = TEE["largo"] / 2   # eje de las tees del piso: la boca libre apoya en el piso
 HOLGURA_MANO = 100       # sobre la tapa abierta
 
 
@@ -88,27 +96,42 @@ def piezas():
     for z in (Z_EST1, Z_EST2):  # largueros en X frente y fondo
         for sy in (-1, 1):
             p.append(dict(codigo=f"TUB-{n:02d}", tipo="tubo", a=(-CX, sy*CY, z), b=(CX, sy*CY, z), de=TUBO_DE)); n += 1
-    k = 1
-    for (x, y) in esquinas:
-        p.append(dict(codigo=f"COD-{k:02d}", tipo="codo", centro=(x, y, Z_PISO), ramas=[(0, 0, 1), (0, -1 if y > 0 else 1, 0)])); k += 1
-    for (x, y) in esquinas:
-        p.append(dict(codigo=f"COD-{k:02d}", tipo="codo", centro=(x, y, Z_EST2), ramas=[(0, 0, -1), (-1 if x > 0 else 1, 0, 0)])); k += 1
     t = 1
-    for (x, y) in esquinas:
-        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_EST1), ramas=[(0, 0, 1), (0, 0, -1), (-1 if x > 0 else 1, 0, 0)])); t += 1
+    for (x, y) in esquinas:  # estante 1: línea recta vertical (parales), salida lateral al larguero
+        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_EST1), ramas=[(0, 0, 1), (0, 0, -1), (-1 if x > 0 else 1, 0, 0)],
+                      brazos=[BRAZO_RUN, BRAZO_RUN, BRAZO_RAMAL])); t += 1
+    for (x, y) in esquinas:  # piso: paral arriba, boca libre al piso, larguero en Y por la salida lateral
+        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_PISO), ramas=[(0, 0, 1), (0, 0, -1), (0, -1 if y > 0 else 1, 0)],
+                      brazos=[BRAZO_RUN, BRAZO_RUN, BRAZO_RAMAL], libre=1)); t += 1
+    for (x, y) in esquinas:  # arriba: paral abajo, boca libre arriba (bajo el estante 2), larguero en X por la salida lateral
+        p.append(dict(codigo=f"TEE-{t:02d}", tipo="tee", centro=(x, y, Z_EST2), ramas=[(0, 0, -1), (0, 0, 1), (-1 if x > 0 else 1, 0, 0)],
+                      brazos=[BRAZO_RUN, BRAZO_RUN, BRAZO_RAMAL], libre=1)); t += 1
     lx, ly = dims_estante()
     l = 1
     for i, z in enumerate((Z_EST1, Z_EST2), 1):
-        # Estante 1: el paral sigue hacia arriba -> muescas. Estante 2: arriba solo hay codos -> sin muescas.
+        # Estante 1: el paral sigue hacia arriba -> muescas. Estante 2: arriba solo hay tees de esquina -> sin muescas.
         mus = muesca() if (VARIANTE_ESTANTE == "muescas" and i == 1) else None
         y_fr, y_fo = y_estante(i)
         p.append(dict(codigo=f"EST-{i:02d}", tipo="tablero", origen=(-lx/2, y_fr, z + r_run), dims=(lx, y_fo - y_fr, TRIPLEX),
                       perforaciones=[], muesca=mus))
-        for sy in (-1, 1):  # listones sobre largueros, entre tees/codos
-            brazo = TEE["largo"] / 2 if i == 1 else min(CODO["extremos"]) - CODO["de"] / 2
-            largo = 2 * (CX - brazo) - 2 * HOLGURA_PARAL   # entre las bocas de tees (est. 1) o codos (est. 2)
+        for sy in (-1, 1):  # listones sobre largueros, entre las bocas de las tees
+            brazo = BRAZO_RAMAL   # el larguero entra por la salida lateral en ambos estantes
+            largo = 2 * (CX - brazo) - 2 * HOLGURA_PARAL
             p.append(dict(codigo=f"LIS-{l:02d}", tipo="liston", origen=(-largo/2, sy*CY - LISTON["ancho"]/2, z + r_run - LISTON["alto"]),
                           dims=(largo, LISTON["ancho"], LISTON["alto"]), perforaciones=[])); l += 1
+    # Laterales: tira de triplex de canto sobre los bordes izquierdo y derecho de cada estante, por dentro.
+    # En el estante 1 van entre las muescas (no pisan el paral); en el estante 2 cubren todo el fondo.
+    n = 1
+    for i, z in enumerate((Z_EST1, Z_EST2), 1):
+        y_fr, y_fo = y_estante(i)
+        if VARIANTE_ESTANTE == "muescas" and i == 1:
+            _, mf, mb = muesca()
+            y_fr, y_fo = y_fr + mf, y_fo - mb
+        for sx in (-1, 1):
+            x_ext = sx * lx / 2
+            x0 = x_ext if sx < 0 else x_ext - TRIPLEX
+            p.append(dict(codigo=f"LAT-{n:02d}", tipo="tablero", origen=(x0, y_fr, z + r_run + TRIPLEX),
+                          dims=(TRIPLEX, y_fo - y_fr, ALTO_LATERAL), perforaciones=[], estante=i)); n += 1
     y0 = y_panel()
     pan_x = 2 * (CX + MARGEN_ESTANTE)
     p.append(dict(codigo="PAN-01", tipo="tablero", origen=(-pan_x/2, y0, Z_EST1), dims=(pan_x, TRIPLEX, Z_EST2 - Z_EST1 + r_run), perforaciones=[]))
@@ -155,18 +178,24 @@ def herrajes():
              cantidad=n_lis * TORNILLOS_ESTANTE_POR_LISTON, modelo="PENDIENTE"),
         dict(codigo="TOR-3", descripcion=f'Tornillo madera 2" (50,8 mm) panel/diagonal a paral; atraviesa {pan_tubo:.1f} mm y la punta asoma ~{50.8 - pan_tubo:.1f} mm',
              cantidad=TORNILLOS_PANEL + 2 * TORNILLOS_DIAGONAL, modelo="PENDIENTE"),
+        dict(codigo="TOR-4", descripcion=f'Tornillo madera 1-1/4" (31,8 mm) estante a lateral, desde abajo; entra ~{31.8 - TRIPLEX:.0f} mm en el canto del lateral (hacer hueco guía)',
+             cantidad=sum(1 for p in piezas() if p["codigo"].startswith("LAT")) * TORNILLOS_LATERAL, modelo="PENDIENTE"),
         dict(codigo="ESC-1", descripcion="Escuadra metálica antivuelco paral trasero a pared, con tornillos y chazos para el muro",
              cantidad=ESCUADRAS_PARED, modelo="PENDIENTE: modelo según tipo de muro"),
     ]
 
 
-def _desc_accesorio(punto):
-    """Distancia del centro del accesorio al fondo de su campana, según qué accesorio hay en ese punto."""
-    z = punto[2]
-    if abs(z - Z_EST1) < 1e-6:
-        return TEE["largo"] / 2 - CAMPANA_1
-    brazo = min(CODO["extremos"]) - CODO["de"] / 2
-    return brazo - CAMPANA_CODO
+def _desc_accesorio(punto, hacia):
+    """Distancia del centro del accesorio al fondo de la campana por la que entra el tubo que va de `punto` a `hacia`."""
+    d = [h - q for q, h in zip(punto, hacia)]
+    L = sum(v * v for v in d) ** 0.5
+    d = [v / L for v in d]
+    for p in piezas():
+        if p["tipo"] == "tee" and all(abs(u - v) < 1e-6 for u, v in zip(p["centro"], punto)):
+            for r, b in zip(p["ramas"], p["brazos"]):
+                if all(abs(u - v) < 1e-6 for u, v in zip(r, d)):
+                    return b - CAMPANA_1
+    raise ValueError(f"sin accesorio en {punto} hacia {hacia}")
 
 
 def longitudes_corte():
@@ -177,7 +206,7 @@ def longitudes_corte():
             continue
         a, b = p["a"], p["b"]
         L = sum((bi - ai) ** 2 for ai, bi in zip(a, b)) ** 0.5
-        out.append((p["codigo"], round(L - _desc_accesorio(a) - _desc_accesorio(b))))
+        out.append((p["codigo"], round(L - _desc_accesorio(a, b) - _desc_accesorio(b, a))))
     return out
 
 
@@ -204,7 +233,11 @@ def verificaciones():
     libre1 = (Z_EST2 - r_run) - top_est1
     r.append((libre1 >= ENVASE_MAX + HOLGURA_ENVASE, f"Altura libre estante 1 {libre1:.0f} >= envase {ENVASE_MAX} + {HOLGURA_ENVASE}"))
     top_est2 = Z_EST2 + r_run + TRIPLEX
-    tope = top_est2
+    tope = top_est2 + ALTO_LATERAL
+    lat1 = top_est1 + ALTO_LATERAL
+    r.append((lat1 < Z_EST2 - r_run - LISTON["alto"], f"Lateral estante 1 termina a {lat1:.0f}, por debajo de los listones del estante 2 ({Z_EST2 - r_run - LISTON['alto']:.0f})"))
+    libre_lat = lx - 2 * TRIPLEX
+    r.append((True, f"Ancho útil entre laterales: {libre_lat:.0f} mm; laterales de {ALTO_LATERAL} mm (INFORMATIVO)"))
     r.append((tope < ESPACIO["alto"], f"Altura total {tope:.0f} < techo {ESPACIO['alto']}"))
     r.append((True, f"Altura libre sobre estante 2 hasta el techo: {ESPACIO['alto'] - top_est2:.0f} mm (INFORMATIVO)"))
     return r

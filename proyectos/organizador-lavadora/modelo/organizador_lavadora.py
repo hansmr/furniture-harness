@@ -20,12 +20,12 @@ def tubo(a, b, de):
     return Part.makeCylinder(de / 2, (b - a).Length, a, (b - a).normalize())
 
 
-def cuerpo_accesorio(centro, de, largo, ramas):
-    """Aproximación visual: cilindro por cada dirección de rama desde el centro."""
+def cuerpo_accesorio(centro, de, brazos, ramas):
+    """Aproximación visual: cilindro por cada rama desde el centro, con el largo de brazo de esa rama."""
     c = V(*centro)
     sol = None
-    for d in ramas:
-        cil = Part.makeCylinder(de / 2, largo / 2, c, V(*d))
+    for d, b in zip(ramas, brazos):
+        cil = Part.makeCylinder(de / 2, b, c, V(*d))
         sol = cil if sol is None else sol.fuse(cil)
     return sol.removeSplitter()
 
@@ -50,11 +50,7 @@ def construir():
         if p["tipo"] == "tubo":
             shp = tubo(p["a"], p["b"], p["de"])
         elif p["tipo"] in ("tee", "codo"):
-            if p["tipo"] == "codo":
-                brazo = min(g.CODO["extremos"]) - g.CODO["de"] / 2
-                shp = cuerpo_accesorio(p["centro"], g.CODO["de"], 2 * brazo, p["ramas"])
-            else:
-                shp = cuerpo_accesorio(p["centro"], g.TEE["de"], g.TEE["largo"], p["ramas"])
+            shp = cuerpo_accesorio(p["centro"], g.TEE["de"], p["brazos"], p["ramas"])
         elif p["tipo"] == "diagonal":
             v = g.vertices_diagonal(p)
             cara = Part.Face(Part.makePolygon([V(*q) for q in v[:4]] + [V(*v[0])]))

@@ -1,6 +1,6 @@
 # Guía de montaje e instalación: Organizador de lavadora
 
-Rev. E, 2026-12-06. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
+Rev. E, 2026-12-16. Ver `planos.pdf`, `explotado.pdf` y `despiece.md`.
 
 ## Antes de empezar
 

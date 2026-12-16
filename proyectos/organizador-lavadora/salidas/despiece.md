@@ -1,6 +1,6 @@
 # Lista de materiales y despiece: Organizador de lavadora
 
-Generado 2026-12-06 desde `modelo/geometria.py`. Rev. E.
+Generado 2026-12-16 desde `modelo/geometria.py`. Rev. E.
 
 ## Materiales
 
